@@ -142,7 +142,7 @@ def test_page_theme_regression_200(rendered_pages, page_name, description, field
     elif field == "coral":
         assert value.lower() == "#d9796d", f"{page_name}: unexpected coral token {value}"
     elif field == "lastStylesheet":
-        assert value.split("?", 1)[0] == "/styles/lumina-theme.css", f"{page_name}: Lumina must be the final stylesheet, got {value}"
+        assert value.split("?", 1)[0] in ("/styles/lumina-theme.css", "./styles/lumina-theme.css"), f"{page_name}: Lumina must be the final stylesheet, got {value}"
 
 
 @pytest.mark.parametrize("description,case", GLOBAL_CASES, ids=[c for _, c in GLOBAL_CASES])

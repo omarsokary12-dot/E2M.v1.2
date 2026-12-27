@@ -25,9 +25,9 @@ const APP_SHELL = new Set(['analytics.html', 'dashboard.html', 'messages.html', 
   'organization.html', 'profile.html', 'reports.html', 'review.html', 'settings.html',
   'task.html', 'tasks.html', 'team.html']);
 // auth/onboarding/admin = the rest
-const FOOTER_LINKS = ['/', '/#workflow', '/#product', '/signup.html', '/signup.html?as=employee',
-  '/security.html', '/dpa.html', '/privacy.html', '/terms.html', '/acceptable-use.html',
-  '/cookies.html', '/copyright.html'];
+const FOOTER_LINKS = ['./', './#workflow', './#product', './signup.html', './signup.html?as=employee',
+  './security.html', './dpa.html', './privacy.html', './terms.html', './acceptable-use.html',
+  './cookies.html', './copyright.html'];
 
 const stripTags = (s) => s.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const attr = (attrs, name) => {
@@ -92,7 +92,7 @@ for (const { name, html } of pages) {
     });
     test('brand/home entry or app root present', () => {
       if (APP_SHELL.has(name)) assert.match(html, /id="e2m-app"/);
-      else assert.match(html, /href="\/"[^>]*>[\s\S]{0,200}?(Employee 2 Manager|brand)/);
+      else assert.match(html, /href="\.\/"[^>]*>[\s\S]{0,200}?(Employee 2 Manager|brand)/);
     });
     test('Lumina theme loaded, after design tokens', () => {
       const tok = html.indexOf('/styles/tokens.css');
