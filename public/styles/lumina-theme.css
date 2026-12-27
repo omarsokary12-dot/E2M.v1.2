@@ -1,0 +1,417 @@
+/* ==========================================================================
+   E2M LUMINA — colour-only theme layer
+   Loaded last on every application page. Intentionally changes paint only:
+   no layout, markup, interaction, API, authentication or data rules.
+   Palette: Midnight Navy / Warm Cream / restrained Soft Coral.
+   ========================================================================== */
+
+:root {
+  /* Brand anchors */
+  --e2m-navy: #17243A;
+  --e2m-coral: #D9796D;
+  --e2m-teal: #D9796D; /* legacy accent alias; semantic success remains green */
+  --e2m-yellow: #B98B55;
+  --e2m-orange: #C9795D;
+  --e2m-bg: #F2EDE3;
+
+  /* Navy and neutral ramps */
+  --navy-50: #F1EEE8;
+  --navy-100: #E7E0D5;
+  --navy-600: #24344D;
+  --navy-700: #17243A;
+
+  /* Semantic green ramp retained for success / online states */
+  --teal-50: #E8F0EB;
+  --teal-100: #D5E5DB;
+  --teal-600: #34735C;
+  --teal-700: #285A47;
+
+  /* Coral is an accent, not a replacement for semantic status colours */
+  --coral-50: #FBEDE9;
+  --coral-100: #F4D8D2;
+  --coral-700: #9B4F47;
+  --yellow-50: #F7F0E3;
+  --yellow-100: #EEDFC2;
+  --yellow-700: #805A25;
+  --orange-50: #F8EEE8;
+  --orange-100: #EFD9CE;
+  --orange-700: #87513C;
+
+  /* Light surfaces */
+  --color-bg: #F2EDE3;
+  --color-surface: #FBF8F2;
+  --color-surface-2: #F6F1E8;
+  --color-surface-3: #ECE5D9;
+  --color-ink: #17243A;
+  --color-ink-soft: #344256;
+  --color-muted: #57636F; /* AA on cream bg + surface */
+  --color-subtle: #5F6B77; /* AA on cream bg + surface */
+  --color-border: #E0D8CC;
+  --color-border-strong: #CFC5B7;
+  --color-on-navy: #FFFFFF;
+  --color-on-navy-muted: #D8E0E9;
+
+  /* Interaction */
+  --color-primary: #17243A;
+  --color-primary-hover: #24344D;
+  --color-primary-active: #101827;
+  --color-accent: #D9796D;
+  --color-accent-hover: #9B4F47; /* AA link text on cream */
+  --color-focus: #C76B60;
+  --color-focus-ring: 0 0 0 3px rgba(217, 121, 109, .28);
+  --color-selected: #F0E5DA;
+  --color-disabled-bg: #EAE4DA;
+  --color-disabled-ink: #92999F;
+
+  /* Semantic status colours */
+  --color-success: #285A47;
+  --color-success-bg: #E8F0EB;
+  --color-warning: #805A25;
+  --color-warning-bg: #F7F0E3;
+  --color-danger: #9B4F47;
+  --color-danger-bg: #FBEDE9;
+  --color-info: #344D68;
+  --color-info-bg: #E9EEF2;
+  --color-neutral-bg: #ECE8E0;
+  --color-neutral-ink: #4C5866;
+
+  /* Charts: mostly navy/slate, with coral used as a single highlight */
+  --chart-1: #17243A;
+  --chart-2: #D9796D;
+  --chart-3: #8A9AAB;
+  --chart-4: #B98B55;
+  --chart-5: #4E7B69;
+  --chart-6: #52667D;
+  --gradient-brand: linear-gradient(120deg, #17243A 0%, #24344D 100%);
+  --gradient-warm: linear-gradient(120deg, #D9796D 0%, #C76B60 100%);
+
+  /* Warm, understated depth */
+  --shadow-1: 0 2px 8px rgba(23, 36, 58, .055), 0 8px 22px rgba(23, 36, 58, .045);
+  --shadow-2: 0 12px 34px rgba(23, 36, 58, .12);
+  --shadow-3: 0 26px 66px rgba(23, 36, 58, .17);
+  --shadow-focus-lift: 0 0 0 1px rgba(23,36,58,.05), 0 12px 32px rgba(23,36,58,.13);
+}
+
+/* Dark mode: layered navy surfaces and warm, low-glare text. */
+[data-theme="dark"] {
+  --e2m-bg: #101827;
+  --color-bg: #101827;
+  --color-surface: #17243A;
+  --color-surface-2: #1E2D43;
+  --color-surface-3: #29394E;
+  --color-ink: #F5F0E7;
+  --color-ink-soft: #E3DED4;
+  --color-muted: #C2C6C9;
+  --color-subtle: #9EA8B2;
+  --color-border: #34465D;
+  --color-border-strong: #4A5B70;
+  --color-primary: #D9796D;
+  --color-primary-hover: #E49388;
+  --color-primary-active: #BD645A;
+  --color-accent: #E49388;
+  --color-accent-hover: #F0A59A;
+  --color-focus: #E49388;
+  --color-focus-ring: 0 0 0 3px rgba(228, 147, 136, .32);
+  --color-selected: #344056;
+  --color-disabled-bg: #263448;
+  --color-disabled-ink: #84909B;
+  --color-on-navy: #17243A;
+  --color-on-navy-muted: #C8D0D8;
+  --color-success: #9BC8AE;
+  --color-success-bg: #203D35;
+  --color-warning: #E3C28B;
+  --color-warning-bg: #403622;
+  --color-danger: #F0A59A;
+  --color-danger-bg: #492C31;
+  --color-info: #B9C8D7;
+  --color-info-bg: #27394D;
+  --color-neutral-bg: #29394E;
+  --color-neutral-ink: #D6D9D9;
+  --navy-50: #29394E;
+  --navy-100: #34465D;
+  --navy-600: #D7DDE2;
+  --navy-700: #F5F0E7;
+  --teal-50: #203D35;
+  --teal-100: #2B5145;
+  --teal-600: #9BC8AE;
+  --teal-700: #B5DCC5;
+  --coral-50: #492C31;
+  --coral-100: #5B373B;
+  --coral-700: #F0A59A;
+  --yellow-50: #403622;
+  --yellow-100: #57482B;
+  --yellow-700: #E3C28B;
+  --orange-50: #453229;
+  --orange-100: #5B4132;
+  --orange-700: #E5B39B;
+  --chart-1: #D9E0E6;
+  --chart-2: #E49388;
+  --chart-3: #8FA3B6;
+  --chart-4: #D9B77D;
+  --chart-5: #9BC8AE;
+  --chart-6: #B5C0CC;
+  --shadow-1: 0 2px 8px rgba(0,0,0,.22), 0 1px 2px rgba(0,0,0,.24);
+  --shadow-2: 0 14px 34px rgba(0,0,0,.32);
+  --shadow-3: 0 26px 68px rgba(0,0,0,.45);
+  color-scheme: dark;
+}
+
+html { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+body {
+  background:
+    radial-gradient(900px 480px at 88% -8%, rgba(217,121,109,.055), transparent 65%),
+    radial-gradient(720px 460px at -8% 92%, rgba(36,52,77,.06), transparent 65%),
+    var(--color-bg);
+  color: var(--color-ink);
+}
+::selection { background: rgba(217,121,109,.24); color: var(--color-ink); }
+:focus-visible { outline-color: var(--color-focus) !important; box-shadow: var(--color-focus-ring); }
+
+/* Application chrome: a consistent midnight-navy rail on every workspace page. */
+.app-sidebar {
+  background: linear-gradient(180deg, #101827 0%, #17243A 52%, #101827 100%) !important;
+  border-inline-end-color: rgba(242,237,227,.10) !important;
+  box-shadow: 8px 0 35px rgba(16,24,39,.12) !important;
+}
+.app-sidebar .workspace-chip { background: rgba(242,237,227,.075); border-color: rgba(242,237,227,.12); }
+.app-nav a { color: rgba(242,237,227,.76) !important; }
+.app-nav a:hover { color: #FBF8F2 !important; background: rgba(242,237,227,.09) !important; }
+.app-nav a[aria-current="page"] {
+  color: #FBF8F2 !important;
+  background: linear-gradient(100deg, rgba(217,121,109,.24), rgba(217,121,109,.10)) !important;
+  border-color: rgba(217,121,109,.22) !important;
+  box-shadow: inset 3px 0 0 #D9796D !important;
+}
+[dir="rtl"] .app-nav a[aria-current="page"] { box-shadow: inset -3px 0 0 #D9796D !important; }
+.app-nav a[aria-current="page"] .icon,
+.app-nav a[aria-current="page"] e2m-icon { color: #E9A198 !important; }
+.app-nav-label, .app-sidebar-foot { color: rgba(242,237,227,.55) !important; }
+.app-topbar {
+  background: color-mix(in srgb, var(--color-surface) 91%, transparent) !important;
+  border-bottom-color: var(--color-border) !important;
+  box-shadow: 0 7px 24px rgba(23,36,58,.035) !important;
+}
+.app-main-col, .app-content { color: var(--color-ink); }
+
+/* Core controls and data surfaces. */
+.btn { transition: background-color .16s ease, color .16s ease, border-color .16s ease, box-shadow .18s ease, transform .16s ease; }
+.btn:not(.btn-ghost):not(.btn-text):not(.btn-soft):not(.btn-danger):not(.btn-solid-danger) {
+  --btn-bg: var(--color-primary);
+  --btn-ink: var(--color-on-navy);
+}
+.btn:hover { box-shadow: var(--shadow-1); }
+.btn-accent, .btn-coral, .auth-card .btn.btn-lg, .auth-login-submit {
+  --btn-bg: #D9796D;
+  --btn-ink: #17243A;
+  background: linear-gradient(110deg, #D9796D 0%, #E49388 100%) !important;
+  color: #17243A !important;
+  border-color: transparent !important;
+  box-shadow: 0 8px 20px rgba(158,82,73,.18) !important;
+}
+.btn-accent:hover, .btn-coral:hover, .auth-card .btn.btn-lg:hover, .auth-login-submit:hover {
+  background: #E49388 !important;
+  color: #17243A !important;
+}
+.btn-soft { --btn-bg: var(--color-selected); --btn-ink: var(--color-ink); }
+.btn-ghost, .btn-text { --btn-ink: var(--color-primary); }
+.btn-danger, .btn-solid-danger { --btn-bg: var(--color-danger-bg); --btn-ink: var(--color-danger); }
+.btn-solid-danger { background: var(--color-danger) !important; color: #17243A !important; }
+
+.card, .feat-card, .feat-kpi, .feat-panel, .feat-widget, .feat-section,
+.task-card, .notification-card, .settings-card, .admin-metric, .admin-section,
+.table-wrap, .evidence-card, .message-panel, .review-card {
+  border-color: var(--color-border) !important;
+  background-color: var(--color-surface) !important;
+  box-shadow: var(--shadow-1);
+}
+.feat-card:hover, .task-card:hover, .notification-card:hover { border-color: var(--color-border-strong) !important; }
+.feat-table thead th, .data-table thead th, table thead th {
+  background: var(--color-surface-2);
+  color: var(--color-ink-soft);
+  border-bottom-color: var(--color-border);
+}
+.feat-table tbody tr:hover, .data-table tbody tr:hover { background: var(--color-surface-2); }
+.feat-tabs button[aria-selected="true"], .feat-task-tabs button[aria-selected="true"],
+.segmented button[aria-selected="true"] {
+  background: var(--color-selected) !important;
+  color: var(--color-ink) !important;
+  border-color: color-mix(in srgb, var(--e2m-coral) 34%, var(--color-border)) !important;
+  box-shadow: inset 0 -2px 0 var(--e2m-coral);
+}
+input:not([type="checkbox"]):not([type="radio"]), select, textarea, .input {
+  border-color: var(--color-border-strong);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+}
+input:focus, select:focus, textarea:focus, .input:focus {
+  border-color: var(--color-focus) !important;
+  box-shadow: var(--color-focus-ring) !important;
+}
+input[type="checkbox"], input[type="radio"], progress { accent-color: var(--e2m-coral); }
+.badge-role { background: var(--color-primary); color: #FBF8F2; }
+.badge[data-priority="urgent"], .badge-danger { background: var(--coral-50); color: var(--coral-700); border-color: var(--coral-100); }
+
+/* Login, registration and recovery: keep their layouts; repaint the glass. */
+body:has(.auth-page), body:has(.auth-clickup-inspired), .auth-signup-page {
+  background:
+    radial-gradient(ellipse at 12% 10%, rgba(217,121,109,.13), transparent 34%),
+    radial-gradient(ellipse at 88% 88%, rgba(36,52,77,.18), transparent 38%),
+    #101827 !important;
+}
+.auth-aside {
+  color: #F5F0E7 !important;
+  background:
+    radial-gradient(420px 360px at 88% 12%, rgba(217,121,109,.20), transparent 68%),
+    linear-gradient(145deg, #101827 0%, #17243A 58%, #24344D 100%) !important;
+  box-shadow: 0 28px 85px rgba(0,0,0,.24), inset 0 1px 0 rgba(242,237,227,.12) !important;
+}
+.auth-aside h1, .auth-aside .brand, .auth-aside .brand-text { color: #F5F0E7 !important; }
+.auth-aside p, .auth-aside .auth-points li { color: #D8D6D0 !important; }
+.auth-card, .auth-flow-card, .auth-login-card {
+  color: #17243A !important;
+  border-color: rgba(242,237,227,.82) !important;
+  background: linear-gradient(145deg, rgba(251,248,242,.97), rgba(242,237,227,.93)) !important;
+  box-shadow: 0 24px 68px rgba(0,0,0,.20), inset 0 1px 0 rgba(255,255,255,.78) !important;
+}
+.auth-card h1, .auth-card h2, .auth-flow-card h1, .auth-flow-card h2,
+.auth-login-card h1, .auth-login-card h2 { color: #17243A !important; }
+.auth-card .muted, .auth-flow-card > .muted, .auth-login-card .muted,
+.auth-card .hint, .auth-card .check { color: #637080 !important; }
+.auth-card .field label, .auth-card .label, .auth-flow-card .field label,
+.auth-flow-card .label { color: #344256 !important; }
+.auth-card input:not([type="checkbox"]):not([type="radio"]),
+.auth-card select, .auth-flow-card input:not([type="checkbox"]):not([type="radio"]),
+.auth-flow-card select {
+  color: #17243A !important;
+  background: #FBF8F2 !important;
+  border-color: #CFC5B7 !important;
+}
+.auth-card input:focus, .auth-card select:focus, .auth-flow-card input:focus,
+.auth-flow-card select:focus { border-color: #D9796D !important; box-shadow: 0 0 0 3px rgba(217,121,109,.22) !important; }
+.auth-card .choice, .auth-flow-card .auth-survey-choice, .auth-flow-card .auth-interest-list label {
+  background: #F6F1E8 !important;
+  border-color: #E0D8CC !important;
+  color: #344256 !important;
+}
+.auth-card .choice:has(input:checked), .auth-flow-card .auth-survey-choice:has(input:checked),
+.auth-flow-card .auth-interest-list label:has(input:checked) {
+  background: #FBEDE9 !important;
+  border-color: #D9796D !important;
+  color: #17243A !important;
+  box-shadow: 0 0 0 2px rgba(217,121,109,.12) !important;
+}
+.auth-flow-kicker, .auth-login-eyebrow { color: #A65B52 !important; }
+.auth-flow-dot, .auth-flow-progress-step.is-active { background: #D9796D !important; }
+.auth-flow-progress-step.is-complete { background: #24344D !important; }
+.auth-login-brandbar .brand { color: #17243A !important; }
+.auth-login-card input:focus { border-color: #D9796D !important; }
+.auth-aside-glass-icon { background: rgba(217,121,109,.18) !important; color: #F5B1A8 !important; }
+.auth-signup-page .auth-flow-card .alert { background: #FBEDE9 !important; border-color: #F4D8D2 !important; color: #7E403B !important; }
+.auth-signup-page .auth-flow-card .field-error { color: #9B4F47 !important; }
+.auth-preview { border-color: rgba(242,237,227,.22) !important; background: rgba(242,237,227,.08) !important; }
+.auth-preview-chart i { background: linear-gradient(180deg, #E49388, rgba(217,121,109,.28)) !important; }
+
+/* Auth contrast correction: the signup wizard keeps dark copy on warm cream surfaces. */
+body:has(.auth-signup-page),
+.auth-signup-page .auth-flow-card { color-scheme: light; }
+.auth-signup-page .auth-flow-card select,
+.auth-signup-page .auth-flow-card select option {
+  color: #17243A !important;
+  background-color: #FBF8F2 !important;
+}
+.auth-signup-page .auth-flow-card .auth-survey-choice,
+.auth-signup-page .auth-flow-card .auth-interest-list label { color: #344256 !important; }
+.auth-signup-page .auth-flow-card .auth-survey-choice strong {
+  color: #17243A !important;
+  font-weight: 800;
+}
+.auth-signup-page .auth-flow-card .auth-survey-choice small {
+  color: #596575 !important;
+  font-weight: 500;
+}
+.auth-signup-page .auth-flow-card .auth-survey-choice:has(input:checked) strong { color: #101827 !important; }
+.auth-signup-page .auth-flow-card .auth-survey-choice:has(input:checked) small { color: #455365 !important; }
+.auth-signup-page .auth-flow-card .auth-survey-icon {
+  color: #7C4B43 !important;
+  background: #FBEDE9 !important;
+  border-color: #E8C7BF !important;
+}
+.auth-signup-page .auth-flow-card .auth-survey-choice:has(input:checked) .auth-survey-icon {
+  color: #7E403B !important;
+  background: #F4D8D2 !important;
+  border-color: #D9A59A !important;
+}
+.auth-flow-card .auth-flow-privacy { color: #596575 !important; }
+.auth-flow-card .auth-step-count { color: #596575 !important; }
+.auth-flow-card .auth-text-button,
+.auth-flow-card .auth-login-label-row a,
+.auth-flow-card .auth-foot a { color: #87463F !important; }
+.auth-flow-card input::placeholder { color: #737D88 !important; opacity: 1; }
+.auth-flow-card input:focus-visible,
+.auth-flow-card select:focus-visible,
+.auth-flow-card button:focus-visible,
+.auth-flow-card a:focus-visible {
+  outline: 3px solid rgba(217,121,109,.48);
+  outline-offset: 3px;
+}
+
+/* Dark mode-specific corrections for legacy fixed colours. */
+[data-theme="dark"] body:has(.auth-page),
+[data-theme="dark"] body:has(.auth-clickup-inspired),
+[data-theme="dark"] .auth-signup-page { background: #101827 !important; }
+[data-theme="dark"] .card, [data-theme="dark"] .feat-card,
+[data-theme="dark"] .feat-kpi, [data-theme="dark"] .feat-panel,
+[data-theme="dark"] .feat-widget, [data-theme="dark"] .feat-section,
+[data-theme="dark"] .task-card, [data-theme="dark"] .notification-card,
+[data-theme="dark"] .settings-card, [data-theme="dark"] .admin-metric,
+[data-theme="dark"] .admin-section, [data-theme="dark"] .table-wrap {
+  background-color: var(--color-surface) !important;
+  border-color: var(--color-border) !important;
+}
+[data-theme="dark"] .auth-card, [data-theme="dark"] .auth-flow-card,
+[data-theme="dark"] .auth-login-card {
+  background: linear-gradient(145deg, #F7F1E8, #EEE6D9) !important;
+  color: #17243A !important;
+}
+[data-theme="dark"] .btn:not(.btn-ghost):not(.btn-text):not(.btn-soft):not(.btn-danger) {
+  --btn-ink: #17243A;
+}
+[data-theme="dark"] .btn-ghost, [data-theme="dark"] .btn-text {
+  --btn-ink: #E3DED4;
+  --btn-border: var(--color-border-strong);
+}
+[data-theme="dark"] a { color: #E9A198; }
+[data-theme="dark"] a:hover { color: #F2B2A8; }
+[data-theme="dark"] .feat-table thead th,
+[data-theme="dark"] .data-table thead th,
+[data-theme="dark"] table thead th { background: #1E2D43; color: #E3DED4; }
+[data-theme="dark"] option { background: #17243A; color: #F5F0E7; }
+
+/* Motion and responsive behavior remain controlled by the existing styles. */
+@media (prefers-reduced-motion: reduce) {
+  .btn, .card, .feat-card, .task-card, .notification-card { transition-duration: .01ms !important; }
+}
+
+/* Auth page wrappers and small legacy accents that are not token-bound. */
+.auth-login-page {
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse at 10% 14%, rgba(217,121,109,.13), transparent 34%),
+    radial-gradient(ellipse at 90% 86%, rgba(36,52,77,.35), transparent 39%),
+    linear-gradient(145deg, #101827 0%, #17243A 58%, #101827 100%) !important;
+}
+.auth-login-page .auth-login-brandbar .brand,
+.auth-login-page .auth-login-brandbar .brand-text { color: #F5F0E7 !important; }
+.auth-login-page .auth-login-footer { color: rgba(245,240,231,.62) !important; }
+.auth-login-page .auth-flow-privacy { color: #637080 !important; }
+.auth-login-page .auth-flow-privacy > span { color: #D9796D !important; }
+.auth-login-page .auth-login-foot a,
+.auth-signup-page .auth-flow-card a,
+.auth-signup-page .auth-text-button { color: #A65B52 !important; }
+.auth-signup-page .auth-side-kicker { color: #E49388 !important; }
+.auth-signup-page .auth-points li::before { background: #D9796D !important; box-shadow: 0 0 0 5px rgba(217,121,109,.16) !important; }
+.auth-signup-page .auth-aside-glass-icon { background: rgba(217,121,109,.18) !important; color: #F5B1A8 !important; }
+.auth-signup-page .auth-step-hint { color: #637080 !important; }
+.auth-flow-privacy > span,
+.auth-step-count { color: #A65B52 !important; }

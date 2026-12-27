@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="auto">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Create an account · Employee 2 Manager</title>
+  <meta name="description" content="Create a company workspace or join with an invitation code." />
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="canonical" href="__APP_ORIGIN__/signup.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Employee 2 Manager" />
+  <meta property="og:title" content="Create an account · Employee 2 Manager" />
+  <meta property="og:description" content="Create a company workspace or join with an invitation code." />
+  <meta property="og:url" content="__APP_ORIGIN__/signup.html" />
+  <meta property="og:image" content="__APP_ORIGIN__/assets/og-image-1200x630.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Employee 2 Manager" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Create an account · Employee 2 Manager" />
+  <meta name="twitter:description" content="Create a company workspace or join with an invitation code." />
+  <meta name="twitter:image" content="__APP_ORIGIN__/assets/og-image-1200x630.png" />
+  <link rel="icon" href="/assets/e2m-logo.png" type="image/png" />
+  <meta name="theme-color" content="#17243A" />
+  <link rel="stylesheet" href="/styles/tokens.css" />
+  <link rel="stylesheet" href="/styles/reset.css" />
+  <link rel="stylesheet" href="/styles/base.css" />
+  <link rel="stylesheet" href="/styles/layout.css" />
+  <link rel="stylesheet" href="/styles/components.css" />
+  <link rel="stylesheet" href="/styles/motion.css" />
+  <link rel="stylesheet" href="/styles/responsive.css" />
+  <link rel="stylesheet" href="/styles/auth.css" />
+  <script src="/shared/core.js" defer></script>
+  <script src="/shared/design-elements.js" defer></script>
+  <script src="/shared/i18n.js" defer></script>
+  <script src="/shared/motion.js" defer></script>
+  <script src="/shared/ui.js" defer></script>
+  <script src="/shared/api.js" defer></script>
+  <script src="/shared/auth.js" defer></script>
+  <script src="/shared/pages/form-common.js" defer></script>
+  <script src="/shared/pages/signup.js" defer></script>
+  <script src="/shared/file-picker.js" defer></script>
+  <link rel="stylesheet" href="/styles/premium.css?v=20261221-clickup-inspired-flow-1" />
+  <link rel="stylesheet" href="/styles/auth-clickup-flow.css?v=20261221-1" />
+  <link rel="stylesheet" href="/styles/first-run-onboarding.css?v=20261222-stepper-2" />
+  <link rel="stylesheet" href="/styles/onboarding-dark-flow.css?v=20261222-stepper-2" />
+  <link rel="stylesheet" href="/styles/lumina-theme.css?v=20261226-1" />
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="auth-page auth-clickup-inspired auth-signup-page">
+  <aside class="auth-aside auth-signup-aside" aria-label="About E2M">
+    <a class="brand" href="/"><img class="brand-mark" src="/assets/e2m-logo.png" alt="" width="40" height="40" /><span class="brand-text">Employee 2 Manager</span></a>
+    <div class="auth-signup-utility" aria-label="Display preferences">
+      <button class="language-toggle" type="button" data-language-toggle aria-label="Switch language to Arabic">AR</button>
+    </div>
+    <div class="auth-aside-copy">
+      <span class="auth-side-kicker">A CLEARER WAY TO WORK</span>
+      <h1>Bring your team’s work into focus.</h1>
+      <p>Give every task an owner, every update a place, and every manager a clear view of progress.</p>
+    </div>
+    <ul class="auth-points">
+      <li>One secure workspace for your company.</li>
+      <li>Clear ownership and task visibility.</li>
+      <li>Progress your whole team can follow.</li>
+    </ul>
+    <div class="auth-aside-glass-note"><span class="auth-aside-glass-icon">✓</span><span><strong>Built for accountable work</strong><small>Simple for employees. Clear for managers.</small></span></div>
+  </aside>
+  <main id="content" class="auth-main" tabindex="-1">
+    <div class="auth-card auth-flow-card auth-signup-card">
+      <section data-state="form">
+        <div class="auth-flow-kicker"><span class="auth-flow-dot"></span> GET STARTED WITH E2M</div>
+        <div class="auth-flow-progress auth-flow-progress--four" aria-label="Create account steps">
+          <span class="auth-flow-progress-step is-active" data-signup-progress="1"></span>
+          <span class="auth-flow-progress-step" data-signup-progress="2"></span>
+          <span class="auth-flow-progress-step" data-signup-progress="3"></span>
+          <span class="auth-flow-progress-step" data-signup-progress="4"></span>
+        </div>
+        <div class="auth-signup-step-heading"><span class="auth-step-count" id="signup-step-count" aria-live="polite">STEP 1 OF 4</span></div>
+        <h2 id="signup-title" aria-live="polite">Start with your work email</h2>
+        <p class="muted" id="signup-subtitle">Create your E2M account in a few simple steps.</p>
+        <div class="alert" id="signup-alert" role="alert"></div>
+        <form class="auth-form auth-progressive-form" id="signup-form" novalidate>
+          <section class="auth-flow-panel" data-signup-step="1" aria-labelledby="signup-title">
+            <div class="field">
+              <label for="email">Work email</label>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@company.com" required />
+              <div class="field-error"></div>
+            </div>
+            <p class="auth-step-hint">Use an email address you can access. We’ll send account confirmation there.</p>
+            <button class="btn btn-block btn-lg btn-accent auth-flow-next" type="button" data-signup-next="1">Continue with email <span aria-hidden="true">→</span></button>
+          </section>
+
+          <section class="auth-flow-panel" data-signup-step="2" aria-labelledby="signup-title" hidden>
+            <div class="auth-email-confirmation">
+              <span class="auth-email-symbol" aria-hidden="true">@</span>
+              <strong id="signup-email-summary"></strong>
+              <button class="auth-text-button" type="button" data-signup-back="1">Change</button>
+            </div>
+            <div class="field">
+              <label for="fullName">Your full name</label>
+              <input id="fullName" name="fullName" type="text" autocomplete="name" maxlength="120" placeholder="e.g. Alex Morgan" required />
+              <div class="field-error"></div>
+            </div>
+            <div class="field">
+              <label for="password">Create a password</label>
+              <div class="input-group"><input id="password" name="password" type="password" autocomplete="new-password" minlength="10" maxlength="200" placeholder="At least 10 characters" required aria-describedby="pw-label" /><button class="icon-btn" type="button" data-toggle-password aria-controls="password" aria-pressed="false" aria-label="Show password"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+              <div class="strength" id="pw-meter" data-level="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <p class="hint" id="pw-label">Use 10 to 72 characters with at least one letter and one number.</p>
+              <div class="field-error"></div>
+            </div>
+            <div class="field">
+              <label for="confirmPassword">Confirm your password</label>
+              <div class="input-group"><input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" maxlength="200" placeholder="Enter it one more time" required /><button class="icon-btn" type="button" data-toggle-password aria-controls="confirmPassword" aria-pressed="false" aria-label="Show password"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+              <div class="field-error"></div>
+            </div>
+            <div class="photo-field auth-photo-field">
+              <div class="photo-slot" id="photo-preview" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><path d="M16 11l2 2 4-4"/></svg></div>
+              <div class="field">
+                <label for="photo">Profile photo <span class="optional">optional</span></label>
+                <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-hint" />
+                <p class="hint" id="photo-hint">You can add this later. JPEG, PNG or WebP, up to 2 MB.</p>
+                <div class="field-error" id="photo-error" role="alert"></div>
+              </div>
+            </div>
+            <div class="auth-flow-actions">
+              <button class="btn btn-quiet auth-flow-back" type="button" data-signup-back="1">Back</button>
+              <button class="btn btn-accent auth-flow-next" type="button" data-signup-next="2">Continue <span aria-hidden="true">→</span></button>
+            </div>
+          </section>
+
+          <section class="auth-flow-panel" data-signup-step="3" aria-labelledby="signup-title" hidden>
+            <fieldset class="field auth-role-question" style="border:0;padding:0;margin:0;min-width:0">
+              <legend class="label">How will you use E2M?</legend>
+              <div class="choice-group auth-role-cards">
+                <label class="choice"><input type="radio" name="role" value="owner" checked /><span><strong>Create a company workspace</strong><small>I own or lead the company and will set up our team.</small></span><span class="auth-choice-check" aria-hidden="true">✓</span></label>
+                <label class="choice"><input type="radio" name="role" value="employee" /><span><strong>Join my company</strong><small>I have an invitation code from my workspace owner.</small></span><span class="auth-choice-check" aria-hidden="true">✓</span></label>
+              </div>
+            </fieldset>
+            <section data-role-section="owner" class="stack auth-workspace-fields" aria-label="Company workspace details">
+              <div class="field"><label for="companyName">Company or workspace name</label><input id="companyName" name="companyName" type="text" maxlength="120" autocomplete="organization" placeholder="e.g. Northstar Studio" required /><div class="field-error"></div></div>
+            </section>
+            <section data-role-section="employee" class="stack auth-workspace-fields" aria-label="Join a company">
+              <div class="field"><label for="inviteCode">Company invitation code</label><input id="inviteCode" name="inviteCode" class="code" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="19" placeholder="E2M-XXXX-XXXX-XXXX" aria-describedby="invite-hint" required /><p class="hint" id="invite-hint">Ask your company owner or manager for this code.</p><div class="field-error"></div></div>
+              <p class="auth-step-hint">Your workspace owner can assign your access and manager responsibilities after you join.</p>
+            </section>
+            <div class="check auth-terms-check"><input id="terms" name="terms" type="checkbox" value="accepted" required /><label for="terms">I accept the <a href="/terms.html">Terms</a> and the <a href="/privacy.html">Privacy Policy</a>.</label></div>
+            <div id="signup-progress" class="upload-progress" hidden>
+              <div class="progress-label"><span id="signup-progress-label">Starting</span></div>
+              <div class="progress progress-lg" id="signup-progress-bar" role="progressbar" aria-label="Account creation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+            </div>
+            <div class="auth-flow-actions">
+              <button class="btn btn-quiet auth-flow-back" type="button" data-signup-back="2">Back</button>
+              <button class="btn btn-accent auth-flow-next" type="button" data-signup-next="3">Continue <span aria-hidden="true">→</span></button>
+            </div>
+          </section>
+
+          <section class="auth-flow-panel auth-onboarding-survey" data-signup-step="4" aria-labelledby="signup-title" hidden>
+            <div class="auth-survey-progress-wrap" aria-label="Personalization progress">
+              <span class="auth-flow-progress-step is-active" data-signup-survey-progress="1"></span>
+              <span class="auth-flow-progress-step" data-signup-survey-progress="2"></span>
+              <span class="auth-flow-progress-step" data-signup-survey-progress="3"></span>
+              <span class="auth-flow-progress-step" data-signup-survey-progress="4"></span>
+              <span class="auth-flow-progress-step" data-signup-survey-progress="5"></span>
+            </div>
+
+            <section class="auth-flow-panel auth-survey-question" data-signup-survey-step="1" aria-label="Your role">
+              <fieldset class="field auth-role-question">
+                <legend class="label">Which option best describes you?</legend>
+                <div class="auth-survey-grid auth-survey-grid--two">
+                  <label class="auth-survey-choice"><input type="radio" name="onboardingPersona" value="founder_owner" /><span class="auth-survey-icon">♧</span><span><strong>Founder or owner</strong><small>I run a company or organization.</small></span></label>
+                  <label class="auth-survey-choice"><input type="radio" name="onboardingPersona" value="executive" /><span class="auth-survey-icon">⌑</span><span><strong>Executive</strong><small>I lead business operations.</small></span></label>
+                  <label class="auth-survey-choice"><input type="radio" name="onboardingPersona" value="manager" /><span class="auth-survey-icon">▤</span><span><strong>Manager</strong><small>I manage people and delivery.</small></span></label>
+                  <label class="auth-survey-choice"><input type="radio" name="onboardingPersona" value="team_lead" /><span class="auth-survey-icon">⌘</span><span><strong>Team lead</strong><small>I coordinate a team’s work.</small></span></label>
+                  <label class="auth-survey-choice"><input type="radio" name="onboardingPersona" value="employee" /><span class="auth-survey-icon">◫</span><span><strong>Employee</strong><small>I complete work assigned to me.</small></span></label>
+                  <label class="auth-survey-choice"><input type="radio" name="onboardingPersona" value="educator" /><span class="auth-survey-icon">▱</span><span><strong>Educator or student</strong><small>I organize learning or class work.</small></span></label>
+                  <label class="auth-survey-choice"><input type="radio" name="onboardingPersona" value="individual" /><span class="auth-survey-icon">◇</span><span><strong>Independent</strong><small>I organize my own projects.</small></span></label>
+                </div>
+              </fieldset>
+            </section>
+
+            <section class="auth-flow-panel auth-survey-question" data-signup-survey-step="2" aria-label="How you will use E2M" hidden>
+              <fieldset class="field auth-role-question">
+                <legend class="label">What will you mainly use E2M for?</legend>
+                <div class="auth-survey-grid auth-survey-grid--two">
+                  <label class="auth-survey-choice"><input type="radio" name="onboardingUseCase" value="company" /><span class="auth-survey-icon">▦</span><span><strong>Company and team work</strong><small>Coordinate employees, tasks and delivery.</small></span></label>
+                  <label class="auth-survey-choice"><input type="radio" name="onboardingUseCase" value="client_services" /><span class="auth-survey-icon">◎</span><span><strong>Agency and client work</strong><small>Keep client work and responsibilities clear.</small></span></label>
+                  <label class="auth-survey-choice"><input type="radio" name="onboardingUseCase" value="education" /><span class="auth-survey-icon">▣</span><span><strong>Education</strong><small>Organize class, learning or team activities.</small></span></label>
+                  <label class="auth-survey-choice"><input type="radio" name="onboardingUseCase" value="personal" /><span class="auth-survey-icon">✧</span><span><strong>Personal organization</strong><small>Plan individual tasks and projects.</small></span></label>
+                </div>
+                <p class="auth-step-hint">These answers personalize your getting-started tips. Workspace roles and permissions are always controlled separately.</p>
+              </fieldset>
+            </section>
+
+            <section class="auth-flow-panel auth-survey-question" data-signup-survey-step="3" aria-label="Your interests" hidden>
+              <fieldset class="field auth-role-question">
+                <legend class="label">What would you like to focus on? <span class="optional">Choose up to 4</span></legend>
+                <div class="auth-interest-list">
+                  <label><input type="checkbox" name="onboardingInterests" value="task_tracking" /><span>Task assignment and ownership</span></label>
+                  <label><input type="checkbox" name="onboardingInterests" value="daily_updates" /><span>Daily employee updates</span></label>
+                  <label><input type="checkbox" name="onboardingInterests" value="evidence_approvals" /><span>Evidence, reviews and approvals</span></label>
+                  <label><input type="checkbox" name="onboardingInterests" value="team_visibility" /><span>Team visibility and coordination</span></label>
+                  <label><input type="checkbox" name="onboardingInterests" value="reports" /><span>Reports and performance insights</span></label>
+                  <label><input type="checkbox" name="onboardingInterests" value="permissions" /><span>Roles and access permissions</span></label>
+                  <label><input type="checkbox" name="onboardingInterests" value="s4_assistant" /><span>S4 AI work assistant</span></label>
+                  <label><input type="checkbox" name="onboardingInterests" value="deadlines" /><span>Deadlines and workload</span></label>
+                </div>
+                <p class="field-error" id="interest-error" role="alert"></p>
+              </fieldset>
+            </section>
+
+            <section class="auth-flow-panel auth-survey-question" data-signup-survey-step="4" aria-label="Team size" hidden>
+              <div class="field">
+                <label for="onboardingTeamSize">How big is your team?</label>
+                <select name="onboardingTeamSize" id="onboardingTeamSize" required>
+                  <option value="" selected disabled>Select team size</option>
+                  <option value="just_me">Just me</option><option value="2_10">2–10 people</option><option value="11_50">11–50 people</option><option value="51_200">51–200 people</option><option value="201_plus">201+ people</option>
+                </select>
+                <div class="field-error"></div>
+              </div>
+            </section>
+
+            <section class="auth-flow-panel auth-survey-question" data-signup-survey-step="5" aria-label="How you heard about E2M" hidden>
+              <div class="field">
+                <label for="onboardingReferralSource">Where did you hear about E2M?</label>
+                <select name="onboardingReferralSource" id="onboardingReferralSource" required>
+                  <option value="" selected disabled>Select an option</option>
+                  <option value="search">Search engine</option><option value="social_media">Social media</option><option value="colleague">Friend or colleague</option><option value="video">Video or content</option><option value="event">Event or community</option><option value="other">Other</option><option value="prefer_not_to_say">Prefer not to say</option>
+                </select>
+                <div class="field-error"></div>
+              </div>
+            </section>
+
+            <div class="auth-flow-actions auth-survey-actions">
+              <button class="btn btn-quiet auth-flow-back" type="button" id="signup-survey-back">Back</button>
+              <button class="btn btn-accent auth-flow-next" type="button" id="signup-survey-next">Continue <span aria-hidden="true">→</span></button>
+              <button class="btn btn-accent auth-flow-create" type="submit" id="signup-submit" hidden>Create account <span aria-hidden="true">→</span></button>
+            </div>
+          </section>
+        </form>
+        <div class="auth-flow-privacy"><span aria-hidden="true">✦</span> Your workspace and team data stay protected by role-based access.</div>
+        <div class="auth-foot"><span>Already have an account?</span><a href="/login.html">Sign in</a></div>
+      </section>
+      <section data-state="confirm" class="auth-state" hidden tabindex="-1">
+        <div class="auth-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+        <span class="auth-flow-kicker">ONE LAST CHECK</span>
+        <h2>Confirm your email</h2>
+        <p class="muted" style="margin-top:var(--space-3)">Your account has been created. We sent a confirmation link to <strong id="confirm-email"></strong>. Open it first, then return to sign in. Until the email is confirmed, sign-in is intentionally blocked.</p>
+        <div class="cluster" style="margin-top:var(--space-6)"><a class="btn btn-accent" href="/login.html">Go to sign in</a></div>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

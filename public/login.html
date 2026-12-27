@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="auto">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Sign in · Employee 2 Manager</title>
+  <meta name="description" content="Sign in to your E2M workspace." />
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="canonical" href="__APP_ORIGIN__/login.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Employee 2 Manager" />
+  <meta property="og:title" content="Sign in · Employee 2 Manager" />
+  <meta property="og:description" content="Sign in to your E2M workspace." />
+  <meta property="og:url" content="__APP_ORIGIN__/login.html" />
+  <meta property="og:image" content="__APP_ORIGIN__/assets/og-image-1200x630.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Employee 2 Manager" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sign in · Employee 2 Manager" />
+  <meta name="twitter:description" content="Sign in to your E2M workspace." />
+  <meta name="twitter:image" content="__APP_ORIGIN__/assets/og-image-1200x630.png" />
+  <link rel="icon" href="/assets/e2m-logo.png" type="image/png" />
+  <meta name="theme-color" content="#17243A" />
+  <link rel="stylesheet" href="/styles/tokens.css" />
+  <link rel="stylesheet" href="/styles/reset.css" />
+  <link rel="stylesheet" href="/styles/base.css" />
+  <link rel="stylesheet" href="/styles/layout.css" />
+  <link rel="stylesheet" href="/styles/components.css" />
+  <link rel="stylesheet" href="/styles/motion.css" />
+  <link rel="stylesheet" href="/styles/responsive.css" />
+  <link rel="stylesheet" href="/styles/auth.css" />
+  <script src="/shared/core.js" defer></script>
+  <script src="/shared/design-elements.js" defer></script>
+  <script src="/shared/i18n.js" defer></script>
+  <script src="/shared/motion.js" defer></script>
+  <script src="/shared/ui.js" defer></script>
+  <script src="/shared/api.js" defer></script>
+  <script src="/shared/auth.js" defer></script>
+  <script src="/shared/pages/form-common.js" defer></script>
+  <script src="/shared/pages/login.js" defer></script>
+  <link rel="stylesheet" href="/styles/premium.css?v=20261221-clickup-inspired-flow-1" />
+  <link rel="stylesheet" href="/styles/auth-clickup-flow.css?v=20261221-1" />
+  <link rel="stylesheet" href="/styles/lumina-theme.css?v=20261226-1" />
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="auth-login-page auth-clickup-inspired">
+  <header class="auth-login-brandbar">
+    <a class="brand" href="/" aria-label="Employee 2 Manager home">
+      <img class="brand-mark" src="/assets/e2m-logo.png" alt="" width="42" height="42" />
+      <span class="brand-text">Employee 2 Manager</span>
+    </a>
+    <div class="auth-login-utility" aria-label="Display preferences">
+      <button class="language-toggle" type="button" data-language-toggle aria-label="Switch language to Arabic">AR</button>
+    </div>
+  </header>
+  <main id="content" class="auth-login-main" tabindex="-1">
+    <section class="auth-card auth-login-card auth-flow-card" aria-labelledby="login-title">
+      <div class="auth-flow-kicker"><span class="auth-flow-dot"></span> YOUR WORKSPACE, IN ONE PLACE</div>
+      <div class="auth-flow-progress" aria-label="Sign in progress">
+        <span class="auth-flow-progress-step is-active" data-login-progress="email"></span>
+        <span class="auth-flow-progress-step" data-login-progress="password"></span>
+      </div>
+      <h1 id="login-title">Welcome back</h1>
+      <p class="muted" id="login-subtitle">Enter your work email to continue to E2M.</p>
+      <div class="alert alert-info" id="login-info" role="status"></div>
+      <div class="alert" id="login-alert" role="alert"></div>
+      <form class="auth-form auth-progressive-form" id="login-form" novalidate>
+        <div class="auth-flow-panel" data-login-step="email">
+          <div class="field">
+            <label for="email">Work email</label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@company.com" required />
+            <div class="field-error"></div>
+          </div>
+        </div>
+        <div class="auth-flow-panel" data-login-step="password" hidden>
+          <div class="auth-email-confirmation">
+            <span class="auth-email-symbol" aria-hidden="true">@</span>
+            <strong id="login-email-summary"></strong>
+            <button class="auth-text-button" type="button" id="login-change-email">Change</button>
+          </div>
+          <div class="field">
+            <div class="auth-login-label-row"><label for="password">Password</label><a href="/forgot-password.html">Forgot password?</a></div>
+            <div class="input-group">
+              <input id="password" name="password" type="password" autocomplete="current-password" maxlength="200" placeholder="Enter your password" required />
+              <button class="icon-btn" type="button" data-toggle-password aria-controls="password" aria-pressed="false" aria-label="Show password"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+            <div class="field-error"></div>
+          </div>
+        </div>
+        <button class="btn btn-block btn-lg auth-login-submit" type="submit" id="login-submit">
+          <span data-login-submit-label>Continue with email</span><span aria-hidden="true">→</span>
+        </button>
+      </form>
+      <div class="auth-flow-privacy"><span aria-hidden="true">✦</span> Secure sign-in for your company workspace</div>
+      <div class="auth-foot auth-login-foot"><span>New to E2M?</span><a href="/signup.html">Create your account</a></div>
+    </section>
+    <footer class="auth-login-footer">© 2026 Employee 2 Manager. All rights reserved.</footer>
+  </main>
+</div>
+</body>
+</html>

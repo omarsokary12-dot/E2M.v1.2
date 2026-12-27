@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="auto">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Personalize your workspace · Employee 2 Manager</title>
+  <meta name="description" content="Personalize your E2M getting-started experience." />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Employee 2 Manager" />
+  <meta property="og:title" content="Personalize your workspace · Employee 2 Manager" />
+  <meta property="og:description" content="Personalize your E2M getting-started experience." />
+  <link rel="icon" href="/assets/e2m-logo.png" type="image/png" />
+  <meta name="theme-color" content="#17243A" />
+  <link rel="stylesheet" href="/styles/tokens.css" />
+  <link rel="stylesheet" href="/styles/reset.css" />
+  <link rel="stylesheet" href="/styles/base.css" />
+  <link rel="stylesheet" href="/styles/layout.css" />
+  <link rel="stylesheet" href="/styles/components.css" />
+  <link rel="stylesheet" href="/styles/motion.css" />
+  <link rel="stylesheet" href="/styles/responsive.css" />
+  <link rel="stylesheet" href="/styles/auth.css" />
+  <link rel="stylesheet" href="/styles/premium.css" />
+  <link rel="stylesheet" href="/styles/auth-clickup-flow.css?v=20261221-onboarding-2" />
+  <link rel="stylesheet" href="/styles/first-run-onboarding.css?v=20261222-stepper-2" />
+  <link rel="stylesheet" href="/styles/onboarding-dark-flow.css?v=20261222-stepper-2" />
+  <link rel="stylesheet" href="/styles/lumina-theme.css?v=20261226-1" />
+  <script src="/shared/core.js" defer></script>
+  <script src="/shared/design-elements.js" defer></script>
+  <script src="/shared/i18n.js" defer></script>
+  <script src="/shared/motion.js" defer></script>
+  <script src="/shared/ui.js" defer></script>
+  <script src="/shared/api.js" defer></script>
+  <script src="/shared/auth.js" defer></script>
+  <script src="/shared/pages/form-common.js" defer></script>
+  <script src="/shared/pages/welcome.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="auth-page auth-clickup-inspired auth-signup-page auth-welcome-page">
+  <aside class="auth-aside auth-signup-aside" aria-label="About E2M">
+    <a class="brand" href="/"><img class="brand-mark" src="/assets/e2m-logo.png" alt="" width="40" height="40" /><span class="brand-text">Employee 2 Manager</span></a>
+    <div class="auth-aside-copy"><span class="auth-side-kicker">A WORKSPACE THAT FITS</span><h1>Let’s make E2M work for you.</h1><p>Answer a few quick questions so we can point you to the most relevant parts of your workspace.</p></div>
+    <ul class="auth-points"><li>Choose the way you work.</li><li>Focus on what matters to your team.</li><li>Your answers never change your access permissions.</li></ul>
+    <div class="auth-aside-glass-note"><span class="auth-aside-glass-icon">✓</span><span><strong>Your workspace stays yours</strong><small>Only you can update these preferences.</small></span></div>
+  </aside>
+  <main id="content" class="auth-main" tabindex="-1">
+    <div class="auth-card auth-flow-card auth-welcome-card">
+      <section data-state="loading"><div class="auth-flow-kicker"><span class="auth-flow-dot"></span> PERSONALIZE E2M</div><h2>Getting things ready</h2><p class="muted">Checking your account setup…</p></section>
+      <section data-state="form" hidden>
+        <div class="auth-flow-kicker"><span class="auth-flow-dot"></span> YOUR E2M EXPERIENCE</div>
+        <div class="auth-flow-progress" aria-label="Personalization steps">
+          <span class="auth-flow-progress-step is-active" data-welcome-progress="1"></span><span class="auth-flow-progress-step" data-welcome-progress="2"></span><span class="auth-flow-progress-step" data-welcome-progress="3"></span><span class="auth-flow-progress-step" data-welcome-progress="4"></span><span class="auth-flow-progress-step" data-welcome-progress="5"></span>
+        </div>
+        <div class="auth-signup-step-heading"><span class="auth-step-count" id="welcome-step-count" aria-live="polite">STEP 1 OF 5</span></div>
+        <h2 id="welcome-title" aria-live="polite">Which option best describes you?</h2>
+        <p class="muted" id="welcome-subtitle">This helps us tailor your getting-started experience.</p>
+        <div class="alert" id="welcome-alert" role="alert"></div>
+        <form id="welcome-form" class="auth-form auth-progressive-form" novalidate>
+          <section class="auth-flow-panel" data-welcome-step="1">
+            <fieldset class="field auth-role-question"><legend class="label">Which option best describes you?</legend>
+              <div class="auth-survey-grid auth-survey-grid--two">
+                <label class="auth-survey-choice"><input type="radio" name="persona" value="founder_owner" /><span class="auth-survey-icon">♧</span><span><strong>Founder or owner</strong><small>I run a company or organization.</small></span></label>
+                <label class="auth-survey-choice"><input type="radio" name="persona" value="executive" /><span class="auth-survey-icon">⌑</span><span><strong>Executive</strong><small>I lead business operations.</small></span></label>
+                <label class="auth-survey-choice"><input type="radio" name="persona" value="manager" /><span class="auth-survey-icon">▤</span><span><strong>Manager</strong><small>I manage people and delivery.</small></span></label>
+                <label class="auth-survey-choice"><input type="radio" name="persona" value="team_lead" /><span class="auth-survey-icon">⌘</span><span><strong>Team lead</strong><small>I coordinate a team’s work.</small></span></label>
+                <label class="auth-survey-choice"><input type="radio" name="persona" value="employee" /><span class="auth-survey-icon">◫</span><span><strong>Employee</strong><small>I complete work assigned to me.</small></span></label>
+                <label class="auth-survey-choice"><input type="radio" name="persona" value="educator" /><span class="auth-survey-icon">▱</span><span><strong>Educator or student</strong><small>I organize learning or class work.</small></span></label>
+                <label class="auth-survey-choice"><input type="radio" name="persona" value="individual" /><span class="auth-survey-icon">◇</span><span><strong>Independent</strong><small>I organize my own projects.</small></span></label>
+              </div>
+            </fieldset>
+          </section>
+          <section class="auth-flow-panel" data-welcome-step="2" hidden>
+            <fieldset class="field auth-role-question"><legend class="label">What will you mainly use E2M for?</legend>
+              <div class="auth-survey-grid auth-survey-grid--two">
+                <label class="auth-survey-choice"><input type="radio" name="useCase" value="company" /><span class="auth-survey-icon">▦</span><span><strong>Company and team work</strong><small>Coordinate employees, tasks and delivery.</small></span></label>
+                <label class="auth-survey-choice"><input type="radio" name="useCase" value="client_services" /><span class="auth-survey-icon">◎</span><span><strong>Agency and client work</strong><small>Keep client work and responsibilities clear.</small></span></label>
+                <label class="auth-survey-choice"><input type="radio" name="useCase" value="education" /><span class="auth-survey-icon">▣</span><span><strong>Education</strong><small>Organize class, learning or team activities.</small></span></label>
+                <label class="auth-survey-choice"><input type="radio" name="useCase" value="personal" /><span class="auth-survey-icon">✧</span><span><strong>Personal organization</strong><small>Plan individual tasks and projects.</small></span></label>
+              </div>
+              <p class="auth-step-hint">These answers personalize guidance only. E2M workspace roles and permissions are still managed by the workspace owner.</p>
+            </fieldset>
+          </section>
+          <section class="auth-flow-panel" data-welcome-step="3" hidden>
+            <fieldset class="field auth-role-question"><legend class="label">What would you like to focus on? <span class="optional">Choose up to 4</span></legend>
+              <div class="auth-interest-list">
+                <label><input type="checkbox" name="interests" value="task_tracking" /><span>Task assignment and ownership</span></label>
+                <label><input type="checkbox" name="interests" value="daily_updates" /><span>Daily employee updates</span></label>
+                <label><input type="checkbox" name="interests" value="evidence_approvals" /><span>Evidence, reviews and approvals</span></label>
+                <label><input type="checkbox" name="interests" value="team_visibility" /><span>Team visibility and coordination</span></label>
+                <label><input type="checkbox" name="interests" value="reports" /><span>Reports and performance insights</span></label>
+                <label><input type="checkbox" name="interests" value="permissions" /><span>Roles and access permissions</span></label>
+                <label><input type="checkbox" name="interests" value="s4_assistant" /><span>S4 AI work assistant</span></label>
+                <label><input type="checkbox" name="interests" value="deadlines" /><span>Deadlines and workload</span></label>
+              </div>
+              <p class="field-error" id="welcome-interest-error" role="alert"></p>
+            </fieldset>
+          </section>
+          <section class="auth-flow-panel auth-survey-question" data-welcome-step="4" hidden>
+            <div class="field auth-select-question"><label for="welcome-team-size">How big is your team?</label><select name="teamSize" id="welcome-team-size"><option value="" selected disabled>Select team size</option><option value="just_me">Just me</option><option value="2_10">2–10 people</option><option value="11_50">11–50 people</option><option value="51_200">51–200 people</option><option value="201_plus">201+ people</option></select><div class="field-error"></div></div>
+          </section>
+          <section class="auth-flow-panel auth-survey-question" data-welcome-step="5" hidden>
+            <div class="field auth-select-question"><label for="welcome-referral">Where did you hear about E2M?</label><select name="referralSource" id="welcome-referral"><option value="" selected disabled>Select an option</option><option value="search">Search engine</option><option value="social_media">Social media</option><option value="colleague">Friend or colleague</option><option value="video">Video or content</option><option value="event">Event or community</option><option value="other">Other</option><option value="prefer_not_to_say">Prefer not to say</option></select><div class="field-error"></div></div>
+            <p class="auth-step-hint">You can continue into E2M after saving. These choices do not create or grant access to any sections.</p>
+          </section>
+          <div class="auth-flow-actions"><button class="btn btn-quiet auth-flow-back" type="button" id="welcome-back" hidden>Back</button><button class="btn btn-accent auth-flow-next" type="button" id="welcome-next">Continue <span aria-hidden="true">→</span></button><button class="btn btn-accent auth-flow-create" type="submit" id="welcome-submit" hidden>Save and continue <span aria-hidden="true">→</span></button></div>
+        </form>
+        <p class="auth-flow-privacy"><span aria-hidden="true">✦</span> Your answers are private to your account and never change workspace permissions.</p>
+      </section>
+      <section data-state="error" class="auth-state" hidden tabindex="-1"><h2>We could not load your setup</h2><p class="muted">Check your connection and try again.</p><a class="btn btn-accent" href="/login.html">Back to sign in</a></section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

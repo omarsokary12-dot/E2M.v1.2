@@ -1,0 +1,33 @@
+/*
+ * Boots the Tasks page using the existing core.js shell (E2M.shell, E2M.can, E2M.me),
+ * then mounts the Part 3 tasks feature. Permission flags come from the server-supplied
+ * session (E2M.can reads session.permissions). The server still enforces every rule.
+ */
+(function () {
+  'use strict';
+  window.E2MPages = window.E2MPages || {};
+window.E2MPages['tasks'] = async function () {
+    const s = await E2M.shell('tasks', { title: 'Tasks' });
+    if (!s) return;
+    const el = s.page;
+    // Keys match the permission checks in Supabase. Employee role is deliberately a task-only view.
+    const isEmployee = E2M.me.role === 'employee';
+    const canCreate = E2M.can('task_creation', 'create');
+    const canReview = E2M.can('task_approval', 'edit');
+    const canReassign = E2M.can('task_assignment', 'edit') || E2M.can('task_management', 'edit');
+    el.innerHTML = `
+      <header class="page-head reveal"><div><h1>Tasks</h1><p>${isEmployee ? 'Your personal task list — only assignments made to you.' : 'A clear view of work, ownership and progress across your workspace.'}</p></div></header>
+      <div id="tasks-root" class="reveal"></div>`;
+    E2M.reveal(el);
+    E2MFeatures.tasks.mount(el.querySelector('#tasks-root'), {
+      currentUserId: E2M.me.user.id,
+      canReview,
+      canReassign,
+      canManage: canCreate,
+      canManageRecurring: !isEmployee && E2M.can('task_management', 'edit'),
+      isEmployee,
+      canViewTemplates: !isEmployee && E2M.can('task_creation', 'view'),
+      canViewRecurring: !isEmployee && (E2M.can('task_management', 'view') || E2M.can('task_creation', 'view')),
+    });
+  };
+})();

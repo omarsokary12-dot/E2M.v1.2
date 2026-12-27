@@ -1,0 +1,30 @@
+EMPLOYEE 2 MANAGER — GUIDED SIGNUP + FIRST-RUN ONBOARDING RELEASE
+
+1) Extract this ZIP into a new folder.
+2) Open the extracted folder itself in VS Code. package.json AND .env.example are at this folder's root (there is no extra nested project folder).
+3) If you already have a valid E2M .env, copy it into this extracted root. Do not overwrite it with .env.example and never share it.
+4) If you do not have a .env yet, open PowerShell at the project root and run:
+      Copy-Item .env.example .env
+   Then open .env and enter your own Supabase and Gemini values. Keep all secrets server-side.
+5) Install and start:
+      npm install
+      npm start
+6) Open http://localhost:3000/login.html. New sign-ups answer the work-profile questions as the final signup step; existing accounts answer them once after their next sign-in. Completed accounts are not asked again.
+
+DATABASE — REQUIRED FOR OWNER ACCESS AND FIRST-RUN PERSONALIZATION
+- Apply supabase/migrations/009_owner_managed_employee_access.sql and then supabase/migrations/010_onboarding_personalization.sql, following docs/DATABASE-SETUP.md. Migration 010 stores persona, use case, interests, team size and referral source on the profile; these answers never grant permissions.
+- Run this on a staging/disposable database first. The migration is included in this ZIP; it is not automatically applied to your Supabase project.
+
+REPEATABLE CHECKS
+- npm run test:release-audit       (source/unit/access/S4 review suites)
+- npm run test:auth-mobile         (12 glass/auth mobile checks)
+- npm run test:employee-tasks-ui   (Employee Tasks-only browser smoke)
+- npm test                        (includes database tests only when a safe TEST_DATABASE_URL is configured)
+
+SECURITY
+- The ZIP does not include .env or node_modules.
+- Never put SUPABASE_SERVICE_ROLE_KEY or GEMINI_API_KEY in public/ or browser JavaScript.
+- Never set TEST_DATABASE_URL to a production database; use a separate disposable test database only.
+- Live Supabase RLS and real Gemini requests were not run in this audit environment. See docs/qa/OWNER-ACCESS-S4-BENCHMARK-AUDIT-2026-12-21.md for exact results and blockers.
+
+See README.md, docs/DATABASE-SETUP.md and docs/qa/CLICKUP-INSPIRED-ONBOARDING-QUESTIONS-2026-12-21.md for setup, question details and validation limits.
