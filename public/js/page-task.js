@@ -157,7 +157,7 @@ async function render(id) {
   }));
   if (canAssign) {
     const pick = el.querySelector('#dep-pick');
-    E2M.get('/tasks?limit=100').then((r) => { for (const x of r.tasks) if (x.id !== id) pick.insertAdjacentHTML('beforeend', `<option value="${x.id}">${E2M.esc(x.title)}</option>`); }).catch(() => {});
+    E2M.get('/tasks?limit=100').then((r) => { for (const x of r.tasks) if (x.id !== id) pick.insertAdjacentHTML('beforeend', `<option value="${E2M.esc(x.id)}">${E2M.esc(x.title)}</option>`); }).catch(() => {});
     el.querySelector('#dep-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!pick.value) return E2M.showError(el.querySelector('#dep-err'), 'Choose a task first.');
