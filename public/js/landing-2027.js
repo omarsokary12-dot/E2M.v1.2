@@ -73,3 +73,25 @@ document.querySelectorAll('[data-decision]').forEach(function(b){
     label();
   });
 })();
+
+
+// Hero scroll journey: photo settles, product rises, sign-in card arrives.
+(function(){
+  var stage=document.getElementById('hero-scroll');if(!stage)return;
+  var login=stage.querySelector('[data-hero-login]');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){login.classList.add('on');return;}
+  var ticking=false;
+  function clamp(v){return Math.max(0,Math.min(1,v));}
+  function update(){
+    ticking=false;
+    var r=stage.getBoundingClientRect();
+    var total=stage.offsetHeight-innerHeight;
+    var p=total>0?clamp(-r.top/total):0;
+    var q=clamp((p-.62)/.3);
+    stage.style.setProperty('--p',p.toFixed(4));
+    stage.style.setProperty('--q',q.toFixed(4));
+    login.classList.toggle('on',q>.55);
+  }
+  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
+  addEventListener('resize',update);update();
+})();
