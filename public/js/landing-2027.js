@@ -61,3 +61,15 @@ document.querySelectorAll('[data-decision]').forEach(function(b){
     document.querySelector('[data-sheet-status]').textContent=b.textContent==='Approve'?'Approved':'Changes requested';
   });
 });
+// Theme toggle: shares the app preference (e2m-theme). Cream is light-mode only.
+(function(){
+  var b=document.querySelector('[data-theme-toggle]');if(!b)return;
+  function label(){b.textContent=document.documentElement.getAttribute('data-theme')==='dark'?'Light':'Dark';}
+  label();
+  b.addEventListener('click',function(){
+    var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('e2m-theme',next);}catch(e){}
+    label();
+  });
+})();
