@@ -195,7 +195,7 @@
       review(a) {
         const n = a.reviewQueue || 0;
         return `<p class="feat-bigline"><strong>${n}</strong> ${n === 1 ? 'assignment' : 'assignments'} submitted and waiting</p>
-          <a class="feat-btn feat-btn--small" href="/tasks.html">Open tasks</a>`;
+          <a class="feat-btn feat-btn--small" href="${window.E2M && window.E2M.pageUrl ? window.E2M.pageUrl('/tasks.html') : '/tasks.html'}">Open tasks</a>`;
       },
       deadlines() {
         const today = new Date().toISOString().slice(0, 10);
@@ -276,7 +276,7 @@
       try {
         await api.put(`/workspace/dashboards/${LAYOUT_NAME}`, { layout: st.layout.map((w) => ({ id: w.id, visible: w.visible })) });
         layoutNotice.className = 'feat-notice feat-notice--ok';
-        layoutNotice.textContent = 'Layout saved to your account.';
+        layoutNotice.textContent = window.E2M && window.E2M.demoMode ? 'Layout kept for this demo session only.' : 'Layout saved to your account.';
       } catch (err) {
         layoutNotice.className = 'feat-notice feat-notice--error';
         layoutNotice.textContent = 'The layout was not saved: ' + (err.message || 'try again.');

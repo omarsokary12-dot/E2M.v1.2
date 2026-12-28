@@ -38,16 +38,16 @@
      or null. Part 2 ships no hard-coded keys: a null permission means the item is shown to every
      member, and the server decides what data each page receives. Set the key once Part 1 publishes it. */
   const NAV = [
-    { key: 'dashboard', label: t('Dashboard'), href: '/dashboard.html', icon: 'home', permission: 'dashboard' },
-    { key: 'tasks', label: t('Tasks'), href: '/tasks.html', icon: 'tasks', permission: 'task_management' },
-    { key: 'team', label: t('Team'), href: '/team.html', icon: 'team', permission: 'team_management' },
-    { key: 'messages', label: t('Messages'), href: '/messages.html', icon: 'messages', permission: 'messages' },
-    { key: 'reports', label: t('Reports'), href: '/reports.html', icon: 'reports', permission: 'reports' },
-    { key: 'analytics', label: t('Analytics'), href: '/analytics.html', icon: 'analytics', permission: 'analytics' },
-    { key: 'organization', label: t('Organization'), href: '/organization.html', icon: 'organization', permission: 'organization' },
-    { key: 'notifications', label: t('Notifications'), href: '/notifications.html', icon: 'notifications', permission: 'notifications' },
-    { key: 'settings', label: t('Settings'), href: '/settings.html', icon: 'settings', permission: 'settings' },
-    { key: 'profile', label: t('Profile'), href: '/profile.html', icon: 'profile', permission: 'employee_profiles' },
+    { key: 'dashboard', label: t('Dashboard'), href: E2M.pageUrl('/dashboard.html'), icon: 'home', permission: 'dashboard' },
+    { key: 'tasks', label: t('Tasks'), href: E2M.pageUrl('/tasks.html'), icon: 'tasks', permission: 'task_management' },
+    { key: 'team', label: t('Team'), href: E2M.pageUrl('/team.html'), icon: 'team', permission: 'team_management' },
+    { key: 'messages', label: t('Messages'), href: E2M.pageUrl('/messages.html'), icon: 'messages', permission: 'messages' },
+    { key: 'reports', label: t('Reports'), href: E2M.pageUrl('/reports.html'), icon: 'reports', permission: 'reports' },
+    { key: 'analytics', label: t('Analytics'), href: E2M.pageUrl('/analytics.html'), icon: 'analytics', permission: 'analytics' },
+    { key: 'organization', label: t('Organization'), href: E2M.pageUrl('/organization.html'), icon: 'organization', permission: 'organization' },
+    { key: 'notifications', label: t('Notifications'), href: E2M.pageUrl('/notifications.html'), icon: 'notifications', permission: 'notifications' },
+    { key: 'settings', label: t('Settings'), href: E2M.pageUrl('/settings.html'), icon: 'settings', permission: 'settings' },
+    { key: 'profile', label: t('Profile'), href: E2M.pageUrl('/profile.html'), icon: 'profile', permission: 'employee_profiles' },
   ];
 
 
@@ -69,8 +69,8 @@
   }
 
   function brandNode() {
-    return h('a', { class: 'brand', href: '/dashboard.html' }, [
-      h('img', { class: 'brand-mark', src: '/assets/e2m-logo.png', alt: '', width: '40', height: '40' }),
+    return h('a', { class: 'brand', href: E2M.pageUrl('/dashboard.html') }, [
+      h('img', { class: 'brand-mark', src: E2M.pageUrl('/assets/e2m-logo.png'), alt: '', width: '40', height: '40' }),
       h('span', { class: 'brand-text', text: 'Employee 2 Manager' }),
     ]);
   }
@@ -154,13 +154,13 @@
     const initial = await Promise.all([E2M.config.load(), E2M.auth.requireSession()]);
     const me = initial[1];
     if (!me || !me.membership) {
-      window.location.replace('/onboarding.html');
+      window.location.replace(E2M.pageUrl('/onboarding.html'));
       return new Promise(function () {});
     }
     // Existing accounts complete the one-time first-run questions before entering the app.
     if (!me.profile || !me.profile.onboarding_completed_at) {
       const next = window.location.pathname + window.location.search;
-      window.location.replace('/welcome.html?next=' + encodeURIComponent(next));
+      window.location.replace(E2M.pageUrl('/welcome.html') + '?next=' + encodeURIComponent(next));
       return new Promise(function () {});
     }
 
@@ -204,8 +204,8 @@
     /* Profile menu */
     const menuId = E2M.utils.uid('profile-menu');
     const accountItems = [h('div', { class: 'menu-head' }, [h('strong', { text: user.fullName || 'Your account' }), h('span', { text: user.email || '' })])];
-    if (nav.some(function (item) { return item.key === 'profile'; })) accountItems.push(h('a', { class: 'menu-item', role: 'menuitem', href: '/profile.html' }, [svg('profile'), h('span', { text: 'Profile' })]));
-    if (nav.some(function (item) { return item.key === 'settings'; })) accountItems.push(h('a', { class: 'menu-item', role: 'menuitem', href: '/settings.html' }, [svg('settings'), h('span', { text: 'Settings' })]));
+    if (nav.some(function (item) { return item.key === 'profile'; })) accountItems.push(h('a', { class: 'menu-item', role: 'menuitem', href: E2M.pageUrl('/profile.html') }, [svg('profile'), h('span', { text: 'Profile' })]));
+    if (nav.some(function (item) { return item.key === 'settings'; })) accountItems.push(h('a', { class: 'menu-item', role: 'menuitem', href: E2M.pageUrl('/settings.html') }, [svg('settings'), h('span', { text: 'Settings' })]));
     accountItems.push(h('div', { class: 'menu-sep', role: 'separator' }));
     accountItems.push(h('button', { class: 'menu-item danger', role: 'menuitem', type: 'button', on: { click: function () { E2M.auth.signOut(); } } }, [svg('logout'), h('span', { text: 'Sign out' })]));
     const profileMenu = h('div', { class: 'menu', id: menuId, role: 'menu', 'aria-label': 'Account' }, accountItems);
@@ -233,7 +233,7 @@
     const isEmployee = membership.role === 'employee';
     const searchEntry = h('button', { class: 'search-entry', type: 'button', 'aria-label': 'Search workspace', hidden: isEmployee, on: { click: openSearch } }, [svg('search'), h('span', { text: 'Search' }), h('kbd', { 'aria-hidden': 'true', text: '/' })]);
     const searchMobile = h('button', { class: 'icon-btn search-trigger-mobile', type: 'button', 'aria-label': 'Search workspace', hidden: isEmployee, on: { click: openSearch } }, [svg('search')]);
-    const notifLink = h('a', { class: 'icon-btn', href: '/notifications.html', 'aria-label': 'Notifications' }, [svg('notifications')]);
+    const notifLink = h('a', { class: 'icon-btn', href: E2M.pageUrl('/notifications.html'), 'aria-label': 'Notifications' }, [svg('notifications')]);
     if (!nav.some(function (item) { return item.key === 'notifications'; })) notifLink.hidden = true;
 
     const crumbs = renderBreadcrumbs(o.breadcrumbs);
@@ -248,7 +248,11 @@
     ]);
 
     const main = h('main', { id: 'e2m-content', class: 'app-content', tabindex: '-1', 'data-page-root': '' });
-    const col = h('div', { class: 'app-main-col' }, [status, topbar, main]);
+    const demoBanner = E2M.demoMode
+      ? h('div', { class: 'app-status-bar', role: 'status', 'data-visible': 'true',
+          text: 'Demo mode — sample local data, nothing is saved. Connect the Node server for real accounts and data.' })
+      : null;
+    const col = h('div', { class: 'app-main-col' }, [status, demoBanner, topbar, main]);
     shell = h('div', { class: 'app-shell', 'data-collapsed': String(isCollapsed) }, [sidebarEl, col]);
     root.appendChild(skip);
     root.appendChild(shell);
