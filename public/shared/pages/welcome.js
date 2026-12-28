@@ -19,7 +19,7 @@
     let advanceTimer = null;
 
     function finishTarget(user) {
-      return user && user.membership ? F.nextTarget('/dashboard.html') : '/onboarding.html';
+      return user && user.membership ? F.nextTarget('/dashboard.html') : E2M.pageUrl('/onboarding.html');
     }
 
     try {

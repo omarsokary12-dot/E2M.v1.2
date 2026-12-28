@@ -125,6 +125,10 @@
    */
   function upload(path, payload, options) {
     const opts = options || {};
+    if (E2M.demoMode) {
+      // No API server on static hosting: fail clearly instead of POSTing to a 404.
+      return Promise.reject(new E2MApiError(0, { code: 'demo_mode', message: 'Demo mode: no server is connected, so accounts cannot be created here yet.' }));
+    }
     const method = opts.method || 'POST';
     return new Promise(function (resolve, reject) {
       const xhr = new XMLHttpRequest();

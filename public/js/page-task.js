@@ -17,12 +17,12 @@ const TIMELINE = {
 let taskPageRoot = null;
 window.E2MPages = window.E2MPages || {};
 window.E2MPages['task'] = async function () {
-  const s = await E2M.shell('tasks', { title: 'Task', routeId: 'task:' + (new URLSearchParams(location.search).get('id') || 'missing'), breadcrumbs: [{ label: 'Tasks', href: '/tasks.html' }, { label: 'Task' }] });
+  const s = await E2M.shell('tasks', { title: 'Task', routeId: 'task:' + (new URLSearchParams(location.search).get('id') || 'missing'), breadcrumbs: [{ label: 'Tasks', href: E2M.pageUrl('/tasks.html') }, { label: 'Task' }] });
   if (!s) return;
   const el = s.page;
   taskPageRoot = el;
   const id = new URLSearchParams(location.search).get('id');
-  if (!id) { el.innerHTML = E2M.empty('Task not found', 'Open a task from your list.', '<a class="btn" href="/tasks.html">Back to tasks</a>'); return; }
+  if (!id) { el.innerHTML = E2M.empty('Task not found', 'Open a task from your list.', '<a class="btn" href="' + E2M.pageUrl('/tasks.html') + '">Back to tasks</a>'); return; }
   el.innerHTML = `<div class="skeleton" style="height:120px;margin-bottom:16px"></div>${E2M.skeleton(3, 70)}`;
   await render(id);
 };
@@ -32,7 +32,7 @@ async function render(id) {
   const el = shell && shell.pageViews && shell.pageViews.get('task:' + id) || taskPageRoot;
   let d;
   try { d = await E2M.get('/tasks/' + id); }
-  catch (err) { el.innerHTML = E2M.empty('This task is not available', err.status === 404 ? 'It may not exist, or you do not have access to it.' : err.message, '<a class="btn" href="/tasks.html">Back to tasks</a>'); return; }
+  catch (err) { el.innerHTML = E2M.empty('This task is not available', err.status === 404 ? 'It may not exist, or you do not have access to it.' : err.message, '<a class="btn" href="' + E2M.pageUrl('/tasks.html') + '">Back to tasks</a>'); return; }
   const t = d.task;
   try { d.dependencies = (await E2M.get('/tasks/' + id + '/dependencies')).items; } catch { d.dependencies = []; }
   try { d.checklist = (await E2M.get('/tasks/' + id + '/checklist')).items || []; } catch { d.checklist = []; }
@@ -65,7 +65,7 @@ async function render(id) {
           ${myA || canAssign ? `<form id="ev-form" class="grid" style="margin-top:1rem;gap:.5rem" novalidate><div class="grid g-2"><div class="field" style="margin:0"><label for="ev-kind">Type</label><select id="ev-kind"><option value="note">Note</option><option value="link">Link (https)</option></select></div><div class="field" style="margin:0"><label for="ev-text">Details</label><input id="ev-text" type="text" maxlength="2000" placeholder="What did you do, or where is the proof?" /></div></div><div class="alert" id="ev-err" role="alert"></div><div><button class="btn btn-soft btn-sm" type="submit">Add evidence</button></div></form>` : ''}
         </section>
         <section class="card reveal" aria-labelledby="dep-h"><div class="card-head"><h2 id="dep-h">Depends on</h2><span class="small muted">Cannot start until these are complete</span></div>
-          ${d.dependencies.length ? `<ul class="list">${d.dependencies.map((x) => `<li><a href="/task.html?id=${x.id}">${E2M.esc(x.title)}</a><div class="row">${E2M.badge(x.status)}${canAssign ? `<button class="btn btn-ghost btn-sm" type="button" data-undep="${x.id}">Remove</button>` : ''}</div></li>`).join('')}</ul>` : '<p class="muted small">No dependencies.</p>'}
+          ${d.dependencies.length ? `<ul class="list">${d.dependencies.map((x) => `<li><a href="${E2M.pageUrl('/task.html')}?id=${x.id}">${E2M.esc(x.title)}</a><div class="row">${E2M.badge(x.status)}${canAssign ? `<button class="btn btn-ghost btn-sm" type="button" data-undep="${x.id}">Remove</button>` : ''}</div></li>`).join('')}</ul>` : '<p class="muted small">No dependencies.</p>'}
           ${canAssign ? '<form id="dep-form" class="row" style="margin-top:.75rem" novalidate><label class="sr-only" for="dep-pick">Task this depends on</label><select id="dep-pick" style="max-width:340px"><option value="">Choose a task…</option></select><button class="btn btn-soft btn-sm" type="submit">Add dependency</button><div class="alert" id="dep-err" role="alert" style="width:100%"></div></form>' : ''}
         </section>
         <section class="card reveal" aria-labelledby="cm-h"><h2 id="cm-h" style="margin-bottom:.75rem">Discussion</h2>

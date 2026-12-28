@@ -24,8 +24,14 @@
   /** Same-origin path from ?next=, or the fallback. Blocks external and protocol-relative targets. */
   forms.nextTarget = function (fallback) {
     const raw = new URLSearchParams(window.location.search).get('next') || '';
-    if (/^\/(?!\/)[^\\]*$/.test(raw) && raw.indexOf('/login') !== 0) return raw;
-    return fallback || '/dashboard.html';
+    // On GitHub Pages the app lives under /<repo>/public/, so a bare
+    // '/dashboard.html' would 404 at the domain root. Re-root page paths.
+    const rooted = function (p) {
+      if (!E2M.appRoot || p.indexOf(E2M.appRoot + '/') === 0) return p;
+      return E2M.pageUrl ? E2M.pageUrl(p) : p;
+    };
+    if (/^\/(?!\/)[^\\]*$/.test(raw) && raw.indexOf('/login') !== 0) return rooted(raw);
+    return rooted(fallback || '/dashboard.html');
   };
 
   forms.bindPasswordToggles = function (root) {

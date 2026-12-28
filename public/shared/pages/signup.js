@@ -103,11 +103,13 @@
       animateSurveyContent(activePanel);
     }
 
-    E2M.auth.probe(true).then(function (me) {
+    // Demo mode has a synthetic session; keep the signup form open there
+    // instead of bouncing to an absolute path that 404s on GitHub Pages.
+    if (!E2M.demoMode) E2M.auth.probe(true).then(function (me) {
       if (!me) return;
-      const target = me.membership ? '/dashboard.html' : '/onboarding.html';
+      const target = E2M.pageUrl(me.membership ? '/dashboard.html' : '/onboarding.html');
       if (!me.profile || !me.profile.onboarding_completed_at) {
-        window.location.replace('/welcome.html?next=' + encodeURIComponent(target));
+        window.location.replace(E2M.pageUrl('/welcome.html') + '?next=' + encodeURIComponent(target));
         return;
       }
       window.location.replace(target);
@@ -307,7 +309,7 @@
         });
         if (result.signedIn) {
           setProgress(100, 'Done. Opening your workspace');
-          window.location.replace(result.redirect || '/dashboard.html');
+          window.location.replace(result.redirect && result.redirect.charAt(0) === '/' && (!E2M.appRoot || result.redirect.indexOf(E2M.appRoot + '/') !== 0) ? E2M.pageUrl(result.redirect) : (result.redirect || E2M.pageUrl('/dashboard.html')));
           return;
         }
         F.showState(document, 'confirm');

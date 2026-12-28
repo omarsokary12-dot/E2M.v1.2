@@ -15,7 +15,7 @@
     let me;
     try {
       me = await E2M.auth.requireSession();
-      if (me.membership) { window.location.replace('/dashboard.html'); return; }
+      if (me.membership) { window.location.replace(E2M.pageUrl('/dashboard.html')); return; }
       F.showState(document, 'form');
     } catch (err) {
       E2M.ui.setAlert(alertEl, F.friendlyError(err, 'We could not load your setup. Try again.'), 'error');
@@ -47,7 +47,7 @@
         await E2M.api.upload(role === 'owner' ? '/onboarding/owner' : '/onboarding/join', payload, {
           onProgress: function (p) { progressBar.style.setProperty('--p', String(p / 100)); },
         });
-        window.location.replace('/dashboard.html');
+        window.location.replace(E2M.pageUrl('/dashboard.html'));
       } catch (err) {
         E2M.ui.setAlert(alertEl, F.friendlyError(err, 'Setup could not be completed. Try again.'), 'error');
         progressWrap.hidden = true;

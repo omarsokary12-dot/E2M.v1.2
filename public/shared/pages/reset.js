@@ -48,7 +48,7 @@
       F.busy(submit, true);
       try {
         await E2M.auth.updatePassword(form.password.value);
-        await E2M.auth.signOut({ next: '/login.html?reset=1' });
+        await E2M.auth.signOut({ next: E2M.pageUrl('/login.html') + '?reset=1' });
       } catch (err) {
         E2M.ui.setAlert(alertEl, F.friendlyError(err, 'We could not update your password. Request a new link and try again.'), 'error');
         F.busy(submit, false);
