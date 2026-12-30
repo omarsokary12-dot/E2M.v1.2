@@ -45,8 +45,18 @@
           input.checked = me.profile.onboarding_interests.includes(input.value);
         });
       }
-      if (me.profile && me.profile.onboarding_team_size) form.teamSize.value = me.profile.onboarding_team_size;
-      if (me.profile && me.profile.onboarding_referral_source) form.referralSource.value = me.profile.onboarding_referral_source;
+      if (me.profile && me.profile.onboarding_industry) {
+        const radio = form.querySelector('input[name="industry"][value="' + me.profile.onboarding_industry + '"]');
+        if (radio) radio.checked = true;
+      }
+      if (me.profile && me.profile.onboarding_team_size) {
+        const radio = form.querySelector('input[name="teamSize"][value="' + me.profile.onboarding_team_size + '"]');
+        if (radio) radio.checked = true;
+      }
+      if (me.profile && me.profile.onboarding_referral_source) {
+        const radio = form.querySelector('input[name="referralSource"][value="' + me.profile.onboarding_referral_source + '"]');
+        if (radio) radio.checked = true;
+      }
       F.showState(document, 'form');
     } catch (err) {
       F.showState(document, 'error');
@@ -54,11 +64,12 @@
     }
 
     const copy = {
-      1: ['Which option best describes you?', 'Tell us a little about your role.'],
-      2: ['What will you mainly use E2M for?', 'Choose the work you want to organize with E2M.'],
-      3: ['What would you like to focus on?', 'Pick up to four areas that matter most to you.'],
-      4: ['How big is your team?', 'This helps us make your first steps more relevant.'],
-      5: ['Where did you hear about E2M?', 'One last question, then you are ready to go.'],
+      1: ['What field do you work in?', 'First, tell us about your industry.'],
+      2: ['Which option best describes you?', 'Now, your role in the team.'],
+      3: ['Is this account for you or your company?', 'Choose who this workspace is for.'],
+      4: ['What would you like to focus on?', 'Pick up to four areas that matter most to you.'],
+      5: ['How big is your team?', 'This helps us make your first steps more relevant.'],
+      6: ['Where did you hear about E2M?', 'One last question, then you are ready to go.'],
     };
 
     function animateStepContent(panel) {
@@ -94,10 +105,10 @@
       });
       title.textContent = copy[value][0];
       subtitle.textContent = copy[value][1];
-      count.textContent = 'STEP ' + value + ' OF 5';
+      count.textContent = 'STEP ' + value + ' OF 6';
       back.hidden = value === 1;
-      next.hidden = value === 5;
-      submit.hidden = value !== 5;
+      next.hidden = value === 6;
+      submit.hidden = value !== 6;
       animateStepContent(activePanel);
       const focusTarget = form.querySelector('[data-welcome-step="' + value + '"] input:not([type=radio]):not([type=checkbox]), [data-welcome-step="' + value + '"] select');
       if (focusTarget) focusTarget.focus({ preventScroll: true });
@@ -109,21 +120,25 @@
         advanceTimer = null;
         if (step === expectedStep && validate(expectedStep)) {
           E2M.ui.setAlert(alertEl, '', 'error');
-          setStep(Math.min(5, expectedStep + 1));
+          setStep(Math.min(6, expectedStep + 1));
         }
       }, 320);
     }
 
     function validate(value) {
-      if (value === 1 && !form.querySelector('input[name="persona"]:checked')) {
+      if (value === 1 && !form.querySelector('input[name="industry"]:checked')) {
+        E2M.ui.setAlert(alertEl, 'Choose the field you work in.', 'error');
+        return false;
+      }
+      if (value === 2 && !form.querySelector('input[name="persona"]:checked')) {
         E2M.ui.setAlert(alertEl, 'Choose the option that best describes you.', 'error');
         return false;
       }
-      if (value === 2 && !form.querySelector('input[name="useCase"]:checked')) {
-        E2M.ui.setAlert(alertEl, 'Choose how you plan to use E2M.', 'error');
+      if (value === 3 && !form.querySelector('input[name="useCase"]:checked')) {
+        E2M.ui.setAlert(alertEl, 'Choose whether this account is for you or your company.', 'error');
         return false;
       }
-      if (value === 3) {
+      if (value === 4) {
         const selected = form.querySelectorAll('input[name="interests"]:checked');
         if (selected.length < 1 || selected.length > 4) {
           document.getElementById('welcome-interest-error').textContent = 'Choose at least one and no more than four interests.';
@@ -131,38 +146,40 @@
         }
         document.getElementById('welcome-interest-error').textContent = '';
       }
-      if (value === 4) {
-        const valid = Boolean(form.teamSize.value);
-        E2M.ui.setFieldError(form.teamSize, valid ? '' : 'Choose your team size.');
-        if (!valid) E2M.ui.setAlert(alertEl, 'Choose your team size to continue.', 'error');
-        return valid;
+      if (value === 5 && !form.querySelector('input[name="teamSize"]:checked')) {
+        E2M.ui.setAlert(alertEl, 'Choose your team size to continue.', 'error');
+        return false;
       }
-      if (value === 5) {
-        const valid = Boolean(form.referralSource.value);
-        E2M.ui.setFieldError(form.referralSource, valid ? '' : 'Choose how you heard about E2M.');
-        if (!valid) E2M.ui.setAlert(alertEl, 'Choose where you heard about E2M.', 'error');
-        return valid;
+      if (value === 6 && !form.querySelector('input[name="referralSource"]:checked')) {
+        E2M.ui.setAlert(alertEl, 'Choose where you heard about E2M.', 'error');
+        return false;
       }
       return true;
     }
 
     function answers() {
       return {
+        industry: (form.querySelector('input[name="industry"]:checked') || {}).value,
         persona: (form.querySelector('input[name="persona"]:checked') || {}).value,
         useCase: (form.querySelector('input[name="useCase"]:checked') || {}).value,
         interests: Array.from(form.querySelectorAll('input[name="interests"]:checked')).map(function (input) { return input.value; }),
-        teamSize: form.teamSize.value,
-        referralSource: form.referralSource.value,
+        teamSize: (form.querySelector('input[name="teamSize"]:checked') || {}).value,
+        referralSource: (form.querySelector('input[name="referralSource"]:checked') || {}).value,
       };
     }
 
-    form.querySelectorAll('input[name="persona"]').forEach(function (input) {
+    form.querySelectorAll('input[name="industry"]').forEach(function (input) {
       input.addEventListener('change', function () { queueAutoAdvance(1); });
     });
-    form.querySelectorAll('input[name="useCase"]').forEach(function (input) {
+    form.querySelectorAll('input[name="persona"]').forEach(function (input) {
       input.addEventListener('change', function () { queueAutoAdvance(2); });
     });
-    form.teamSize.addEventListener('change', function () { queueAutoAdvance(4); });
+    form.querySelectorAll('input[name="useCase"]').forEach(function (input) {
+      input.addEventListener('change', function () { queueAutoAdvance(3); });
+    });
+    form.querySelectorAll('input[name="teamSize"]').forEach(function (input) {
+      input.addEventListener('change', function () { queueAutoAdvance(5); });
+    });
 
     form.querySelectorAll('input[name="interests"]').forEach(function (input) {
       input.addEventListener('change', function () {
@@ -174,12 +191,12 @@
       });
     });
 
-    form.referralSource.addEventListener('change', function () { /* Keep the final choice visible before saving. */ });
+    form.querySelectorAll('input[name="referralSource"]').forEach(function (input) { input.addEventListener('change', function () { /* Keep the final choice visible before saving. */ }); });
 
     next.addEventListener('click', function () {
       if (advanceTimer) { window.clearTimeout(advanceTimer); advanceTimer = null; }
       E2M.ui.setAlert(alertEl, '', 'error');
-      if (validate(step)) setStep(Math.min(5, step + 1));
+      if (validate(step)) setStep(Math.min(6, step + 1));
     });
     back.addEventListener('click', function () {
       E2M.ui.setAlert(alertEl, '', 'error');
@@ -189,7 +206,7 @@
     form.addEventListener('submit', async function (event) {
       event.preventDefault();
       E2M.ui.setAlert(alertEl, '', 'error');
-      if (step !== 5 || !validate(5)) return;
+      if (step !== 6 || !validate(6)) return;
       F.busy(submit, true);
       try {
         await E2M.api.patch('/me/onboarding', answers());

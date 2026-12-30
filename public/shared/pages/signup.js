@@ -56,11 +56,12 @@
     }
 
     const surveyCopy = {
-      1: ['Which option best describes you?', 'First, let’s understand your role.'],
-      2: ['What will you mainly use E2M for?', 'Choose the kind of work you want to organize.'],
-      3: ['What would you like to focus on?', 'Choose up to four areas that matter most to you.'],
-      4: ['How big is your team?', 'This helps us tailor the workspace guidance.'],
-      5: ['Where did you hear about E2M?', 'One last question, then your account is ready.'],
+      1: ['What field do you work in?', 'First, tell us about your industry.'],
+      2: ['Which option best describes you?', 'Now, your role in the team.'],
+      3: ['Is this account for you or your company?', 'Choose who this workspace is for.'],
+      4: ['What would you like to focus on?', 'Choose up to four areas that matter most to you.'],
+      5: ['How big is your team?', 'This helps us tailor the workspace guidance.'],
+      6: ['Where did you hear about E2M?', 'One last question, then your account is ready.'],
     };
 
     function animateSurveyContent(panel) {
@@ -80,7 +81,7 @@
 
     function setSurveyStep(value) {
       if (surveyAdvanceTimer) { window.clearTimeout(surveyAdvanceTimer); surveyAdvanceTimer = null; }
-      surveyStep = Math.max(1, Math.min(5, value));
+      surveyStep = Math.max(1, Math.min(6, value));
       let activePanel = null;
       form.querySelectorAll('[data-signup-survey-step]').forEach(function (panel) {
         const active = Number(panel.getAttribute('data-signup-survey-step')) === surveyStep;
@@ -96,10 +97,10 @@
       });
       title.textContent = surveyCopy[surveyStep][0];
       subtitle.textContent = surveyCopy[surveyStep][1];
-      count.textContent = 'PERSONALIZE · STEP ' + surveyStep + ' OF 5';
+      count.textContent = 'PERSONALIZE · STEP ' + surveyStep + ' OF 6';
       surveyBack.textContent = surveyStep === 1 ? 'Back' : 'Previous';
-      surveyNext.hidden = surveyStep === 5;
-      submit.hidden = surveyStep !== 5;
+      surveyNext.hidden = surveyStep === 6;
+      submit.hidden = surveyStep !== 6;
       animateSurveyContent(activePanel);
     }
 
@@ -164,22 +165,27 @@
 
     function validatePreferencesStep(value) {
       if (!value) {
-        for (let n = 1; n <= 5; n += 1) {
+        for (let n = 1; n <= 6; n += 1) {
           if (!validatePreferencesStep(n)) { setSurveyStep(n); return false; }
         }
         return true;
       }
       if (value === 1) {
+        const valid = Boolean(form.querySelector('input[name="onboardingIndustry"]:checked'));
+        if (!valid) E2M.ui.setAlert(alertEl, 'Choose the field you work in.', 'error');
+        return valid;
+      }
+      if (value === 2) {
         const valid = Boolean(form.querySelector('input[name="onboardingPersona"]:checked'));
         if (!valid) E2M.ui.setAlert(alertEl, 'Choose the option that best describes you.', 'error');
         return valid;
       }
-      if (value === 2) {
+      if (value === 3) {
         const valid = Boolean(form.querySelector('input[name="onboardingUseCase"]:checked'));
-        if (!valid) E2M.ui.setAlert(alertEl, 'Choose how you plan to use E2M.', 'error');
+        if (!valid) E2M.ui.setAlert(alertEl, 'Choose whether this account is for you or your company.', 'error');
         return valid;
       }
-      if (value === 3) {
+      if (value === 4) {
         const interests = form.querySelectorAll('input[name="onboardingInterests"]:checked');
         const interestError = document.getElementById('interest-error');
         const valid = interests.length >= 1 && interests.length <= 4;
@@ -187,15 +193,13 @@
         if (!valid) E2M.ui.setAlert(alertEl, 'Choose between one and four focus areas.', 'error');
         return valid;
       }
-      if (value === 4) {
-        const valid = Boolean(form.onboardingTeamSize.value);
-        E2M.ui.setFieldError(form.onboardingTeamSize, valid ? '' : 'Choose your team size.');
+      if (value === 5) {
+        const valid = Boolean(form.querySelector('input[name="onboardingTeamSize"]:checked'));
         if (!valid) E2M.ui.setAlert(alertEl, 'Choose your team size to continue.', 'error');
         return valid;
       }
-      if (value === 5) {
-        const valid = Boolean(form.onboardingReferralSource.value);
-        E2M.ui.setFieldError(form.onboardingReferralSource, valid ? '' : 'Choose how you heard about E2M.');
+      if (value === 6) {
+        const valid = Boolean(form.querySelector('input[name="onboardingReferralSource"]:checked'));
         if (!valid) E2M.ui.setAlert(alertEl, 'Choose where you heard about E2M.', 'error');
         return valid;
       }
@@ -215,21 +219,27 @@
 
     function onboardingAnswers() {
       return {
+        industry: (form.querySelector('input[name="onboardingIndustry"]:checked') || {}).value,
         persona: (form.querySelector('input[name="onboardingPersona"]:checked') || {}).value,
         useCase: (form.querySelector('input[name="onboardingUseCase"]:checked') || {}).value,
         interests: Array.from(form.querySelectorAll('input[name="onboardingInterests"]:checked')).map(function (input) { return input.value; }),
-        teamSize: form.onboardingTeamSize.value,
-        referralSource: form.onboardingReferralSource.value,
+        teamSize: (form.querySelector('input[name="onboardingTeamSize"]:checked') || {}).value,
+        referralSource: (form.querySelector('input[name="onboardingReferralSource"]:checked') || {}).value,
       };
     }
 
-    form.querySelectorAll('input[name="onboardingPersona"]').forEach(function (input) {
+    form.querySelectorAll('input[name="onboardingIndustry"]').forEach(function (input) {
       input.addEventListener('change', function () { queueSurveyAdvance(1); });
     });
-    form.querySelectorAll('input[name="onboardingUseCase"]').forEach(function (input) {
+    form.querySelectorAll('input[name="onboardingPersona"]').forEach(function (input) {
       input.addEventListener('change', function () { queueSurveyAdvance(2); });
     });
-    form.onboardingTeamSize.addEventListener('change', function () { queueSurveyAdvance(4); });
+    form.querySelectorAll('input[name="onboardingUseCase"]').forEach(function (input) {
+      input.addEventListener('change', function () { queueSurveyAdvance(3); });
+    });
+    form.querySelectorAll('input[name="onboardingTeamSize"]').forEach(function (input) {
+      input.addEventListener('change', function () { queueSurveyAdvance(5); });
+    });
 
     form.querySelectorAll('input[name="onboardingInterests"]').forEach(function (input) {
       input.addEventListener('change', function () {
@@ -251,7 +261,7 @@
       button.addEventListener('click', function () { E2M.ui.setAlert(alertEl, '', 'error'); setStep(Number(button.getAttribute('data-signup-back'))); });
     });
 
-    form.onboardingReferralSource.addEventListener('change', function () { /* Final step stays visible for an explicit Create account action. */ });
+    form.querySelectorAll('input[name="onboardingReferralSource"]').forEach(function (input) { input.addEventListener('change', function () { /* Final step stays visible for an explicit Create account action. */ }); });
 
     surveyNext.addEventListener('click', function () {
       if (surveyAdvanceTimer) { window.clearTimeout(surveyAdvanceTimer); surveyAdvanceTimer = null; }

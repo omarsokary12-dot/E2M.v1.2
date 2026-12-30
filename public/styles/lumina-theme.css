@@ -570,3 +570,10 @@ input:focus, select:focus, textarea:focus { border-color: var(--e2m-coral) !impo
 .auth-visual--welcome::after { background: linear-gradient(rgba(247,241,227,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(247,241,227,.08) 1px, transparent 1px) !important; background-size: 56px 56px !important; }
 .auth-login-page .auth-login-brandbar .brand, .auth-login-page .auth-login-brandbar .brand-text { color: var(--color-ink) !important; }
 .auth-login-page .auth-login-footer { color: var(--color-muted) !important; }
+
+/* Social brand icons in signup questions (2026-12-30) */
+.auth-signup-page .auth-flow-card .auth-survey-choice--instagram .auth-survey-icon { background: linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7) !important; color:#fff !important; border-color:transparent !important; }
+.auth-signup-page .auth-flow-card .auth-survey-choice--whatsapp .auth-survey-icon { background:#25d366 !important; color:#fff !important; border-color:transparent !important; }
+.auth-signup-page .auth-flow-card .auth-survey-choice--snapchat .auth-survey-icon { background:#fffc00 !important; color:#111 !important; border-color:#e5e200 !important; }
+.auth-signup-page .auth-flow-card .auth-survey-choice--tiktok .auth-survey-icon { background:#111 !important; color:#fff !important; border-color:#111 !important; box-shadow:2px 2px 0 #fe2c55,-2px -2px 0 #25f4ee; }
+.auth-survey-icon .auth-q-icon { width:20px; height:20px; }

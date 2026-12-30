@@ -16,7 +16,7 @@ const valid = {
 };
 
 test('onboarding preference validator accepts the supported E2M persona and use-case answers', () => {
-  assert.deepEqual(validateOnboardingPreferences(valid), valid);
+  assert.deepEqual(validateOnboardingPreferences(valid), { industry: null, ...valid });
 });
 
 test('onboarding preference validator rejects unsupported persona and use-case values', () => {
@@ -62,7 +62,7 @@ test('signup has four steps and includes role, use case, interests, team-size an
   assert.match(html, /Choose up to 4/);
   assert.doesNotMatch(html, /name="onboardingPersona" value="founder_owner" checked/);
   assert.doesNotMatch(html, /name="onboardingUseCase" value="company" checked/);
-  assert.match(js, /Choose how you plan to use E2M/);
+  assert.match(js, /Choose whether this account is for you or your company/);
 });
 
 test('existing users get one-time onboarding after successful sign-in, not on every visit', () => {
@@ -91,8 +91,8 @@ test('signup personalization asks one question per screen with five independent 
   const js = read('public/shared/pages/signup.js');
   for (const n of [1, 2, 3, 4, 5]) assert.match(html, new RegExp(`data-signup-survey-step=\"${n}\"`));
   assert.match(js, /function setSurveyStep\(value\)/);
-  assert.match(js, /surveyNext\.hidden = surveyStep === 5/);
-  assert.match(js, /submit\.hidden = surveyStep !== 5/);
+  assert.match(js, /surveyNext\.hidden = surveyStep === 6/);
+  assert.match(js, /submit\.hidden = surveyStep !== 6/);
   assert.match(html, /id=\"signup-survey-next\"/);
   assert.match(html, /id=\"signup-survey-back\"/);
 });
@@ -101,11 +101,11 @@ test('first-run personalization presents five separate questions and advances th
   const html = read('public/welcome.html');
   const js = read('public/shared/pages/welcome.js');
   for (const n of [1, 2, 3, 4, 5]) assert.match(html, new RegExp(`data-welcome-step=\"${n}\"`));
-  assert.match(js, /count\.textContent = 'STEP ' \+ value \+ ' OF 5'/);
-  assert.match(js, /setStep\(Math\.min\(5, step \+ 1\)\)/);
+  assert.match(js, /count\.textContent = 'STEP ' \+ value \+ ' OF 6'/);
+  assert.match(js, /setStep\(Math\.min\(6, step \+ 1\)\)/);
   assert.match(js, /queueAutoAdvance\(1\)/);
   assert.match(js, /queueAutoAdvance\(2\)/);
-  assert.match(js, /if \(step !== 5 \|\| !validate\(5\)\) return/);
+  assert.match(js, /if \(step !== 6 \|\| !validate\(6\)\) return/);
   assert.match(js, /function animateStepContent\(panel\)/);
   assert.match(js, /panel\.inert = !active/);
   assert.match(html, /id="welcome-title" aria-live="polite"/);

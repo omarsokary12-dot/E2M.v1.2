@@ -31,3 +31,10 @@
 @media (prefers-reduced-motion: reduce) {
   .auth-survey-choice, .auth-interest-list label { transition: none; }
 }
+
+/* Professional icon questions (2026-12-30) */
+.auth-survey-icon .auth-q-icon { width: 20px; height: 20px; }
+.auth-survey-choice--instagram .auth-survey-icon { background: linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7); color:#fff; }
+.auth-survey-choice--whatsapp .auth-survey-icon { background:#25d366; color:#fff; }
+.auth-survey-choice--snapchat .auth-survey-icon { background:#fffc00; color:#111; }
+.auth-survey-choice--tiktok .auth-survey-icon { background:#111; color:#fff; box-shadow: 2px 2px 0 #fe2c55, -2px -2px 0 #25f4ee; }
