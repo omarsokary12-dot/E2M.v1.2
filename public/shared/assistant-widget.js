@@ -15,6 +15,28 @@
     return el;
   }
 
+  /* Small satellite orbs arranged around a main orb. Positions/sizes are
+   * visual only; CSS floats each ball at its own phase and the orbit wrapper
+   * rotates them as a formation (see --orbit-angle in assistant.css). */
+  function makeOrbit(configs, factor) {
+    const orbit = node('span', 'e2m-assistant__orbit');
+    orbit.setAttribute('aria-hidden', 'true');
+    orbit.style.setProperty('--orbit-factor', String(factor));
+    configs.forEach((cfg) => {
+      const orblet = node('span', 'e2m-assistant__orblet');
+      orblet.style.setProperty('--x', cfg[0] + 'px');
+      orblet.style.setProperty('--y', cfg[1] + 'px');
+      orblet.style.setProperty('--size', cfg[2] + 'px');
+      orblet.style.setProperty('--depth', String(cfg[3]));
+      const ball = node('span', 'e2m-assistant__ball');
+      ball.style.setProperty('--dur', cfg[4] + 's');
+      ball.style.setProperty('--delay', cfg[5] + 's');
+      orblet.appendChild(ball);
+      orbit.appendChild(orblet);
+    });
+    return orbit;
+  }
+
   function isDemoHost() {
     return /(^|\.)github\.io$/i.test(window.location.hostname)
       || window.E2M_DEMO === true
@@ -95,13 +117,23 @@
     const wrap = node('div', 'e2m-assistant');
     wrap.dataset.mode = mode;
 
-    /* Black orb launcher: glossy sphere, subtle coral rim, check on completion. */
+    /* Black orb cluster launcher: a main glossy sphere ringed by small
+     * satellite orbs, subtle coral rim, check on completion. */
     const launcher = node('button', 'e2m-assistant__launcher');
     launcher.type = 'button';
     launcher.setAttribute('aria-label', 'Open S4 assistant');
     launcher.setAttribute('title', 'S4');
     launcher.setAttribute('aria-expanded', 'false');
     launcher.setAttribute('aria-controls', 'e2m-assistant-panel');
+    const cluster = node('span', 'e2m-assistant__cluster');
+    cluster.setAttribute('aria-hidden', 'true');
+    /* [x, y, size, magnetic depth, float seconds, float delay] around centre. */
+    const launcherOrbit = makeOrbit([
+      [-30, -18, 16, 0.8, 4.6, -0.4], [-12, -34, 12, 0.55, 3.9, -1.7],
+      [14, -32, 18, 0.7, 5.2, -2.6], [32, -12, 11, 0.5, 4.1, -0.9],
+      [34, 14, 15, 0.75, 4.9, -3.3], [16, 32, 12, 0.6, 3.7, -1.2],
+      [-14, 33, 17, 0.7, 5.5, -4.1], [-33, 12, 10, 0.45, 4.3, -2.1],
+    ], 1);
     const orb = node('span', 'e2m-assistant__orb');
     orb.setAttribute('aria-hidden', 'true');
     const orbIcon = document.createElement('e2m-icon');
@@ -110,11 +142,12 @@
     const orbCheck = node('span', 'e2m-assistant__orb-check');
     orbCheck.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>';
     orb.append(node('span', 'e2m-assistant__orb-ring'), orbIcon, orbCheck);
+    cluster.append(launcherOrbit, orb);
     const status = node('span', 'e2m-assistant__status');
     status.setAttribute('role', 'status');
     status.setAttribute('aria-live', 'polite');
     status.hidden = true;
-    launcher.append(orb, status);
+    launcher.append(cluster, status);
 
     const panel = node('section', 'e2m-assistant__panel');
     panel.id = 'e2m-assistant-panel';
@@ -127,6 +160,12 @@
     const identity = node('div', 'e2m-assistant__identity');
     const mark = node('span', 'e2m-assistant__mark');
     mark.setAttribute('aria-hidden', 'true');
+    /* Mini cluster in the header, orbiting with the launcher formation. */
+    mark.appendChild(makeOrbit([
+      [-18, -10, 8, 0.5, 4.2, -0.6], [-6, -20, 6, 0.4, 3.6, -1.9],
+      [12, -17, 9, 0.55, 4.8, -2.8], [20, 6, 7, 0.45, 3.9, -1.1],
+      [2, 20, 8, 0.5, 5.1, -3.6], [-16, 12, 6, 0.4, 4.4, -2.3],
+    ], 1.6));
     const titles = node('div', 'e2m-assistant__titles');
     const title = node('strong', '', workspaceName ? 'S4 · ' + workspaceName : 'S4');
     const subtitle = node('span', '', 'Your E2M work companion');
@@ -162,7 +201,12 @@
     sendButton.type = 'submit'; sendButton.disabled = true;
     form.append(input, sendButton);
     const foot = node('p', 'e2m-assistant__foot', '');
-    panel.append(header, scope, messages, form, foot);
+    /* Ambient environment: drifting particle orbs + shadow pools behind the
+     * panel content. Decorative only; CSS keeps it pointer-events: none. */
+    const ambience = node('div', 'e2m-assistant__ambience');
+    ambience.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 10; i += 1) ambience.appendChild(node('span', 'e2m-assistant__particle'));
+    panel.append(ambience, header, scope, messages, form, foot);
     wrap.append(panel, launcher);
     root.appendChild(wrap);
 
@@ -231,36 +275,82 @@
       renderLanguage();
     }
 
-    /* Orb motion: drift toward the cursor on hover, wobble while thinking,
-     * check mark + "Answer sent" briefly after answering. */
+    /* Orb motion: the cluster drifts toward the cursor on hover and its
+     * satellite orbs are pulled magnetically (deeper orbs move more), the
+     * formation orbits slowly while open and swirls fast while thinking,
+     * then settles with a check mark + "Answer sent" after answering.
+     * Rotation is driven here with eased velocity so speed changes between
+     * states never jump the angle; CSS floats each ball independently. */
     const reduced = () => E2M.prefersReducedMotion && E2M.prefersReducedMotion();
+    let orbitAngle = 0;
+    let orbitVelocity = 0; /* degrees per second */
+    let orbitRaf = null;
+    let orbitLast = 0;
+    function orbitTargetSpeed() {
+      if (reduced()) return 0;
+      if (wrap.classList.contains('is-thinking')) return 160;
+      if (wrap.classList.contains('is-done')) return 36;
+      if (wrap.classList.contains('is-open')) return 22;
+      if (wrap.classList.contains('is-hovering')) return 16;
+      return 0;
+    }
+    function orbitStep(now) {
+      const dt = Math.min(50, Math.max(0, now - orbitLast));
+      orbitLast = now;
+      const target = orbitTargetSpeed();
+      /* Ease velocity toward the target so spin-up/down feels physical. */
+      orbitVelocity += (target - orbitVelocity) * Math.min(1, dt / 420);
+      orbitAngle = (orbitAngle + orbitVelocity * dt / 1000) % 360;
+      wrap.style.setProperty('--orbit-angle', orbitAngle.toFixed(2) + 'deg');
+      if (target > 0 || orbitVelocity > 0.05) {
+        orbitRaf = window.requestAnimationFrame(orbitStep);
+      } else {
+        orbitVelocity = 0;
+        orbitRaf = null;
+      }
+    }
+    function ensureOrbit() {
+      if (orbitRaf !== null || reduced()) return;
+      orbitLast = performance.now();
+      orbitRaf = window.requestAnimationFrame(orbitStep);
+    }
     launcher.addEventListener('pointermove', (event) => {
       if (reduced() || sending) return;
       const r = launcher.getBoundingClientRect();
-      const dx = ((event.clientX - r.left) / r.width - 0.5) * 10;
-      const dy = ((event.clientY - r.top) / r.height - 0.5) * 10;
-      wrap.style.setProperty('--orb-x', dx.toFixed(1) + 'px');
-      wrap.style.setProperty('--orb-y', dy.toFixed(1) + 'px');
+      const nx = (event.clientX - r.left) / r.width - 0.5;
+      const ny = (event.clientY - r.top) / r.height - 0.5;
+      wrap.style.setProperty('--orb-x', (nx * 10).toFixed(1) + 'px');
+      wrap.style.setProperty('--orb-y', (ny * 10).toFixed(1) + 'px');
+      /* Unitless -1..1 pull; each orblet scales it by its own depth in CSS. */
+      wrap.style.setProperty('--pull-x', (nx * 2).toFixed(3));
+      wrap.style.setProperty('--pull-y', (ny * 2).toFixed(3));
       wrap.classList.add('is-hovering');
+      ensureOrbit();
     });
     launcher.addEventListener('pointerleave', () => {
       wrap.classList.remove('is-hovering');
       wrap.style.setProperty('--orb-x', '0px');
       wrap.style.setProperty('--orb-y', '0px');
+      wrap.style.setProperty('--pull-x', '0');
+      wrap.style.setProperty('--pull-y', '0');
+      ensureOrbit();
     });
     function setThinking(value) {
       wrap.classList.toggle('is-thinking', value);
       launcher.setAttribute('aria-busy', value ? 'true' : 'false');
+      ensureOrbit();
     }
     function showDone() {
       clearTimeout(doneTimer);
       wrap.classList.add('is-done');
       status.textContent = copy().answerSent;
       status.hidden = false;
+      ensureOrbit();
       doneTimer = setTimeout(() => {
         wrap.classList.remove('is-done');
         status.hidden = true;
         status.textContent = '';
+        ensureOrbit();
       }, 1800);
     }
 
@@ -382,6 +472,7 @@
       panel.hidden = !opening;
       launcher.setAttribute('aria-expanded', String(opening));
       wrap.classList.toggle('is-open', opening);
+      ensureOrbit();
     }
     form.addEventListener('submit', (event) => { event.preventDefault(); send(input.value); });
     input.addEventListener('input', () => { sendButton.disabled = sending || !input.value.trim(); });
