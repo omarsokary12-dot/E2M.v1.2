@@ -1,4 +1,4 @@
-/* S4 black-orb assistant. Plain DOM; model text is always rendered with textContent.
+/* S4 flowing dot-blob assistant (silver halftone waves on black). Plain DOM; model text is always rendered with textContent.
  * Answers come from the server's defined-answer bank + scoped records (the model only
  * rephrases, server-side). On static hosting (GitHub Pages demo, no server) the orb
  * answers from the local defined bank below and is clearly labelled Demo.
@@ -15,26 +15,108 @@
     return el;
   }
 
-  /* Small satellite orbs arranged around a main orb. Positions/sizes are
-   * visual only; CSS floats each ball at its own phase and the orbit wrapper
-   * rotates them as a formation (see --orbit-angle in assistant.css). */
-  function makeOrbit(configs, factor) {
-    const orbit = node('span', 'e2m-assistant__orbit');
-    orbit.setAttribute('aria-hidden', 'true');
-    orbit.style.setProperty('--orbit-factor', String(factor));
-    configs.forEach((cfg) => {
-      const orblet = node('span', 'e2m-assistant__orblet');
-      orblet.style.setProperty('--x', cfg[0] + 'px');
-      orblet.style.setProperty('--y', cfg[1] + 'px');
-      orblet.style.setProperty('--size', cfg[2] + 'px');
-      orblet.style.setProperty('--depth', String(cfg[3]));
-      const ball = node('span', 'e2m-assistant__ball');
-      ball.style.setProperty('--dur', cfg[4] + 's');
-      ball.style.setProperty('--delay', cfg[5] + 's');
-      orblet.appendChild(ball);
-      orbit.appendChild(orblet);
-    });
-    return orbit;
+
+  /* Flowing dot-blob: an organic, rose-like form made of fine silver dot
+   * rows on black — wavy petal edge, folded light/shadow bands travelling
+   * across the surface, and a dark swirling centre. Drawn live on canvas;
+   * energy (idle / hover / thinking) speeds and deepens the waves. */
+  function makeFlowBlob(className, cssSize) {
+    const canvas = document.createElement('canvas');
+    canvas.className = className;
+    canvas.setAttribute('aria-hidden', 'true');
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(cssSize * dpr);
+    canvas.height = Math.round(cssSize * dpr);
+    canvas.style.width = cssSize + 'px';
+    canvas.style.height = cssSize + 'px';
+    canvas.dataset.dpr = String(dpr);
+    return canvas;
+  }
+
+  function drawFlowBlob(canvas, t, energy, tiltX, tiltY) {
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const w = canvas.width, h = canvas.height;
+    const cx = w / 2, cy = h / 2;
+    const R = Math.min(w, h) * 0.44;
+    ctx.clearRect(0, 0, w, h);
+    const amp = 0.5 + energy * 0.9;              /* petal-edge waviness */
+    const flow = t * (0.55 + energy * 1.5);      /* fold travel speed */
+    const spin = t * (0.05 + energy * 0.16);     /* slow whole-form drift */
+    const rings = 30;
+    for (let ri = 0; ri <= rings; ri += 1) {
+      const r01 = ri / rings;
+      const segs = Math.max(10, Math.round(12 + r01 * 104));
+      const centreFade = Math.min(1, r01 / 0.16); /* dark hollow centre */
+      for (let si = 0; si < segs; si += 1) {
+        const th = (si / segs) * Math.PI * 2;
+        const edge = 1 + amp * Math.pow(r01, 1.6) * (
+          0.13 * Math.sin(3 * th + flow * 1.7) +
+          0.085 * Math.sin(5 * th - flow * 2.3 + 1.3) +
+          0.05 * Math.sin(8 * th + flow * 3.1 + 4.0));
+        const rr = r01 * R * edge;
+        /* Inner rings swirl more than the edge: the rose-fold look. */
+        const a = th + spin + (1 - r01) * (0.85 + 0.25 * Math.sin(flow * 0.7));
+        const fold =
+          0.52 * Math.sin(3 * th - flow * 2.1 + r01 * 6.2) +
+          0.36 * Math.sin(5 * th + flow * 1.5 - r01 * 9.0 + 2.0) +
+          0.42 * Math.sin(2 * th - flow * 0.9 + r01 * 3.4 + 0.7);
+        let light = 0.46 + fold * (0.42 + energy * 0.22) + (1 - r01) * 0.05;
+        if (r01 > 0.9) light += (r01 - 0.9) * 2.2;   /* bright rim */
+        light *= centreFade;
+        if (light < 0.055) continue;                  /* shadow folds stay black */
+        light = Math.min(1, light);
+        const x = cx + Math.cos(a) * rr + tiltX * r01 * R * 0.14;
+        const y = cy + Math.sin(a) * rr * 0.95 + tiltY * r01 * R * 0.14;
+        const dot = Math.max(0.5, R * 0.016 * (0.45 + light * 1.05) * (0.65 + r01 * 0.55));
+        /* Silver with a faint cool-teal cast, whiter where the fold catches light. */
+        const cr = Math.round(150 + light * 105);
+        const cg = Math.round(168 + light * 87);
+        const cb = Math.round(164 + light * 91);
+        ctx.fillStyle = 'rgba(' + cr + ',' + cg + ',' + cb + ',' +
+          (0.14 + light * 0.86).toFixed(3) + ')';
+        ctx.beginPath();
+        ctx.arc(x, y, dot, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+
+  /* One animator drives every blob canvas (launcher + header mark).
+   * Energy eases toward the state target so speed/depth never jump;
+   * idle runs at a gentle frame rate, thinking at full rate. */
+  function createFlowAnimator(canvases, getState, isReduced) {
+    let raf = null, last = 0, t = 1.2, energy = 0.16, frame = 0;
+    let tiltX = 0, tiltY = 0, tiltTargetX = 0, tiltTargetY = 0;
+    function draw() {
+      canvases.forEach((c) => drawFlowBlob(c, t, energy, tiltX, tiltY));
+    }
+    function step(now) {
+      raf = null;
+      if (document.hidden) return;
+      const dt = Math.min(64, Math.max(0, now - last));
+      last = now;
+      const target = getState();
+      energy += (target - energy) * Math.min(1, dt / 380);
+      tiltX += (tiltTargetX - tiltX) * Math.min(1, dt / 160);
+      tiltY += (tiltTargetY - tiltY) * Math.min(1, dt / 160);
+      t += dt / 1000;
+      frame += 1;
+      /* Idle: draw every other frame. Thinking/hover: every frame. */
+      if (energy > 0.3 || frame % 2 === 0) draw();
+      raf = window.requestAnimationFrame(step);
+    }
+    return {
+      kick() {
+        if (isReduced()) { energy = 0.2; draw(); return; }
+        if (raf === null) {
+          last = performance.now();
+          raf = window.requestAnimationFrame(step);
+        }
+      },
+      setTilt(x, y) { tiltTargetX = x; tiltTargetY = y; this.kick(); },
+      drawOnce() { draw(); },
+    };
   }
 
   function isDemoHost() {
@@ -109,7 +191,7 @@
       link.id = 'e2m-assistant-styles';
       link.rel = 'stylesheet';
       /* Relative: works at the server root and under /E2M.v1.2/public/ on GitHub Pages. */
-      link.href = './styles/assistant.css';
+      link.href = './styles/assistant.css?v=20261230-2';
       document.head.appendChild(link);
     }
 
@@ -117,37 +199,24 @@
     const wrap = node('div', 'e2m-assistant');
     wrap.dataset.mode = mode;
 
-    /* Black orb cluster launcher: a main glossy sphere ringed by small
-     * satellite orbs, subtle coral rim, check on completion. */
+    /* Flowing silver dot-blob on a black disc, check mark on completion. */
     const launcher = node('button', 'e2m-assistant__launcher');
     launcher.type = 'button';
     launcher.setAttribute('aria-label', 'Open S4 assistant');
     launcher.setAttribute('title', 'S4');
     launcher.setAttribute('aria-expanded', 'false');
     launcher.setAttribute('aria-controls', 'e2m-assistant-panel');
-    const cluster = node('span', 'e2m-assistant__cluster');
-    cluster.setAttribute('aria-hidden', 'true');
-    /* [x, y, size, magnetic depth, float seconds, float delay] around centre. */
-    const launcherOrbit = makeOrbit([
-      [-30, -18, 16, 0.8, 4.6, -0.4], [-12, -34, 12, 0.55, 3.9, -1.7],
-      [14, -32, 18, 0.7, 5.2, -2.6], [32, -12, 11, 0.5, 4.1, -0.9],
-      [34, 14, 15, 0.75, 4.9, -3.3], [16, 32, 12, 0.6, 3.7, -1.2],
-      [-14, 33, 17, 0.7, 5.5, -4.1], [-33, 12, 10, 0.45, 4.3, -2.1],
-    ], 1);
-    const orb = node('span', 'e2m-assistant__orb');
-    orb.setAttribute('aria-hidden', 'true');
-    const orbIcon = document.createElement('e2m-icon');
-    orbIcon.setAttribute('name', 'message-circle');
-    orbIcon.setAttribute('aria-hidden', 'true');
+    const blobWrap = node('span', 'e2m-assistant__blob');
+    blobWrap.setAttribute('aria-hidden', 'true');
+    const launcherCanvas = makeFlowBlob('e2m-assistant__blob-canvas', 92);
     const orbCheck = node('span', 'e2m-assistant__orb-check');
     orbCheck.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>';
-    orb.append(node('span', 'e2m-assistant__orb-ring'), orbIcon, orbCheck);
-    cluster.append(launcherOrbit, orb);
+    blobWrap.append(launcherCanvas, orbCheck);
     const status = node('span', 'e2m-assistant__status');
     status.setAttribute('role', 'status');
     status.setAttribute('aria-live', 'polite');
     status.hidden = true;
-    launcher.append(cluster, status);
+    launcher.append(blobWrap, status);
 
     const panel = node('section', 'e2m-assistant__panel');
     panel.id = 'e2m-assistant-panel';
@@ -160,12 +229,8 @@
     const identity = node('div', 'e2m-assistant__identity');
     const mark = node('span', 'e2m-assistant__mark');
     mark.setAttribute('aria-hidden', 'true');
-    /* Mini cluster in the header, orbiting with the launcher formation. */
-    mark.appendChild(makeOrbit([
-      [-18, -10, 8, 0.5, 4.2, -0.6], [-6, -20, 6, 0.4, 3.6, -1.9],
-      [12, -17, 9, 0.55, 4.8, -2.8], [20, 6, 7, 0.45, 3.9, -1.1],
-      [2, 20, 8, 0.5, 5.1, -3.6], [-16, 12, 6, 0.4, 4.4, -2.3],
-    ], 1.6));
+    const markCanvas = makeFlowBlob('e2m-assistant__blob-canvas', 46);
+    mark.appendChild(markCanvas);
     const titles = node('div', 'e2m-assistant__titles');
     const title = node('strong', '', workspaceName ? 'S4 · ' + workspaceName : 'S4');
     const subtitle = node('span', '', 'Your E2M work companion');
@@ -205,7 +270,7 @@
      * panel content. Decorative only; CSS keeps it pointer-events: none. */
     const ambience = node('div', 'e2m-assistant__ambience');
     ambience.setAttribute('aria-hidden', 'true');
-    for (let i = 0; i < 10; i += 1) ambience.appendChild(node('span', 'e2m-assistant__particle'));
+    for (let i = 0; i < 14; i += 1) ambience.appendChild(node('span', 'e2m-assistant__particle'));
     panel.append(ambience, header, scope, messages, form, foot);
     wrap.append(panel, launcher);
     root.appendChild(wrap);
@@ -275,55 +340,32 @@
       renderLanguage();
     }
 
-    /* Orb motion: the cluster drifts toward the cursor on hover and its
-     * satellite orbs are pulled magnetically (deeper orbs move more), the
-     * formation orbits slowly while open and swirls fast while thinking,
-     * then settles with a check mark + "Answer sent" after answering.
-     * Rotation is driven here with eased velocity so speed changes between
-     * states never jump the angle; CSS floats each ball independently. */
+    /* Blob motion: energy follows state (idle drift, hover/open livelier,
+     * thinking fast and deep, done settles), and the form tilts toward
+     * the cursor while hovering the launcher. */
     const reduced = () => E2M.prefersReducedMotion && E2M.prefersReducedMotion();
-    let orbitAngle = 0;
-    let orbitVelocity = 0; /* degrees per second */
-    let orbitRaf = null;
-    let orbitLast = 0;
-    function orbitTargetSpeed() {
-      if (reduced()) return 0;
-      if (wrap.classList.contains('is-thinking')) return 160;
-      if (wrap.classList.contains('is-done')) return 36;
-      if (wrap.classList.contains('is-open')) return 22;
-      if (wrap.classList.contains('is-hovering')) return 16;
-      return 0;
-    }
-    function orbitStep(now) {
-      const dt = Math.min(50, Math.max(0, now - orbitLast));
-      orbitLast = now;
-      const target = orbitTargetSpeed();
-      /* Ease velocity toward the target so spin-up/down feels physical. */
-      orbitVelocity += (target - orbitVelocity) * Math.min(1, dt / 420);
-      orbitAngle = (orbitAngle + orbitVelocity * dt / 1000) % 360;
-      wrap.style.setProperty('--orbit-angle', orbitAngle.toFixed(2) + 'deg');
-      if (target > 0 || orbitVelocity > 0.05) {
-        orbitRaf = window.requestAnimationFrame(orbitStep);
-      } else {
-        orbitVelocity = 0;
-        orbitRaf = null;
-      }
-    }
-    function ensureOrbit() {
-      if (orbitRaf !== null || reduced()) return;
-      orbitLast = performance.now();
-      orbitRaf = window.requestAnimationFrame(orbitStep);
-    }
+    const blobAnimator = createFlowAnimator(
+      [launcherCanvas, markCanvas],
+      () => {
+        if (wrap.classList.contains('is-thinking')) return 1;
+        if (wrap.classList.contains('is-done')) return 0.3;
+        if (wrap.classList.contains('is-hovering')) return 0.55;
+        if (wrap.classList.contains('is-open')) return 0.42;
+        return 0.16;
+      },
+      reduced);
+    function ensureOrbit() { blobAnimator.kick(); }
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) ensureOrbit();
+    });
     launcher.addEventListener('pointermove', (event) => {
       if (reduced() || sending) return;
       const r = launcher.getBoundingClientRect();
       const nx = (event.clientX - r.left) / r.width - 0.5;
       const ny = (event.clientY - r.top) / r.height - 0.5;
-      wrap.style.setProperty('--orb-x', (nx * 10).toFixed(1) + 'px');
-      wrap.style.setProperty('--orb-y', (ny * 10).toFixed(1) + 'px');
-      /* Unitless -1..1 pull; each orblet scales it by its own depth in CSS. */
-      wrap.style.setProperty('--pull-x', (nx * 2).toFixed(3));
-      wrap.style.setProperty('--pull-y', (ny * 2).toFixed(3));
+      wrap.style.setProperty('--orb-x', (nx * 8).toFixed(1) + 'px');
+      wrap.style.setProperty('--orb-y', (ny * 8).toFixed(1) + 'px');
+      blobAnimator.setTilt(nx * 2, ny * 2);
       wrap.classList.add('is-hovering');
       ensureOrbit();
     });
@@ -331,10 +373,11 @@
       wrap.classList.remove('is-hovering');
       wrap.style.setProperty('--orb-x', '0px');
       wrap.style.setProperty('--orb-y', '0px');
-      wrap.style.setProperty('--pull-x', '0');
-      wrap.style.setProperty('--pull-y', '0');
+      blobAnimator.setTilt(0, 0);
       ensureOrbit();
     });
+    blobAnimator.drawOnce();
+    ensureOrbit();
     function setThinking(value) {
       wrap.classList.toggle('is-thinking', value);
       launcher.setAttribute('aria-busy', value ? 'true' : 'false');

@@ -396,16 +396,10 @@
         'aria-autocomplete': 'list',
       });
       searchResults = h('div', { class: 'e2m-search-results', id: 'e2m-search-results', role: 'listbox', 'aria-label': 'Search results' });
-      const escButton = h('button', { class: 'e2m-search-esc', type: 'button', 'aria-label': 'Close search', text: 'esc', on: { click: function () { closeSearch(); } } });
+      const escButton = h('button', { class: 'e2m-search-esc', type: 'button', 'aria-label': 'Close search', text: '×', on: { click: function () { closeSearch(); } } });
       const box = h('div', { class: 'e2m-search-box', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Search workspace' }, [
-        h('div', { class: 'e2m-search-head' }, [svg('search'), searchInput, escButton]),
+        h('div', { class: 'e2m-search-head' }, [svg('search'), searchInput, searchDemo ? h('span', { class: 'e2m-search-demo', text: 'Demo' }) : null, escButton]),
         searchResults,
-        h('div', { class: 'e2m-search-foot' }, [
-          h('span', {}, [h('kbd', { text: '↑' }), ' ', h('kbd', { text: '↓' }), ' navigate']),
-          h('span', {}, [h('kbd', { text: 'Enter' }), ' open']),
-          h('span', {}, [h('kbd', { text: 'Esc' }), ' close']),
-          searchDemo ? h('span', { text: 'Demo data' }) : null,
-        ]),
       ]);
       searchOverlay = h('div', { class: 'e2m-search-overlay' }, [box]);
       searchOverlay.hidden = true;

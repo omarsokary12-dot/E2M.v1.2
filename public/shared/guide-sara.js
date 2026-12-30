@@ -4,9 +4,10 @@
    "Sara Pro" character sheet (guide-character-options-v2.html).
    All guide text is English. Dynamic text is rendered with textContent;
    the only markup parsed is Sara's own static SVG below.
-   Auto-starts once on the dashboard (localStorage e2m-guide-sara-done);
-   a "Guide" button replays it. Exit is Next / Back / Skip / Finish
-   (Esc counts as Skip). ?guide=1 forces a start for testing. */
+   Auto-starts exactly once, the first time the dashboard is opened
+   (localStorage e2m-guide-sara-done is written the moment the tour
+   starts, so it never appears again — no replay button, no second
+   run). Exit is Next / Back / Skip / Finish (Esc counts as Skip). */
 (function () {
   'use strict';
   if (window.E2MGuide) return;
@@ -113,15 +114,15 @@
     },
     {
       title: 'Your AI assistant',
-      text: 'This orb is your assistant. Ask it about your workspace and it ' +
+      text: 'This flowing mark is your assistant. Ask it about your workspace and it ' +
         'answers from only what you are allowed to see. That is the tour.',
-      selectors: ['.e2m-assistant__launcher', '.e2m-assistant__orb'],
+      selectors: ['.e2m-assistant__launcher'],
       keywords: ['assistant']
     }
   ];
   var FINISH_TITLE = "You're all set";
-  var FINISH_TEXT = 'You know your way around now. If you ever want a refresher, ' +
-    'tap the Guide button and I will walk with you again.';
+  var FINISH_TEXT = 'You know your way around now. Everything you need is ' +
+    'one click away in the menu. Good luck, and welcome to E2M.';
 
   function el(tag, cls, text) {
     var node = document.createElement(tag);
@@ -168,18 +169,8 @@
     return best;
   }
 
-  var replayBtn = null;
   var tour = null; /* live tour state, null when closed */
 
-  function ensureReplayButton() {
-    if (replayBtn && document.body.contains(replayBtn)) return replayBtn;
-    replayBtn = el('button', 'e2m-guide-replay', '✦ Guide');
-    replayBtn.type = 'button';
-    replayBtn.setAttribute('aria-label', 'Replay the E2M guide tour with Sara');
-    replayBtn.addEventListener('click', function () { start(); });
-    document.body.appendChild(replayBtn);
-    return replayBtn;
-  }
 
   function celebrate() {
     if (!tour) return;
@@ -339,7 +330,6 @@
     root.classList.remove('is-open');
     tour = null;
     window.setTimeout(function () { root.remove(); }, reduced ? 30 : 480);
-    if (replayBtn) { replayBtn.hidden = false; replayBtn.focus({ preventScroll: true }); }
   }
 
   function finish() {
@@ -371,8 +361,9 @@
 
   function start() {
     if (tour) return;
-    ensureReplayButton();
-    replayBtn.hidden = true;
+    /* One time only: mark it done up front so closing the tab mid-tour
+       still never brings Sara back. */
+    storageSet();
 
     var root = el('div', 'e2m-guide');
     root.setAttribute('lang', 'en');
@@ -503,18 +494,16 @@
   }
 
   function maybeAutoStart() {
-    ensureReplayButton();
-    var forced = /[?&]guide=1(&|$)/.test(window.location.search);
     var onDashboard = /\/dashboard\.html$/.test(window.location.pathname);
-    if (!forced && (!onDashboard || storageGet())) return;
+    if (!onDashboard || storageGet()) return;
     /* Wait for the app shell (nav/search/orb) so Sara has real sections
-       to point at; if it never mounts (e.g. a sign-in redirect), the
-       Guide button still works and nothing flashes over the skeleton. */
+       to point at; if it never mounts (e.g. a sign-in redirect),
+       nothing flashes over the skeleton. */
     var waited = 0;
     (function poll() {
       var ready = document.querySelector('[data-nav="dashboard"], .app-shell, ' +
         '.e2m-assistant__launcher');
-      if (ready || forced) {
+      if (ready) {
         window.setTimeout(start, reduced ? 60 : 650);
         return;
       }
@@ -529,5 +518,5 @@
     maybeAutoStart();
   }
 
-  window.E2MGuide = { start: start, skip: skip };
+  window.E2MGuide = true; /* loaded flag only; no replay entry point */
 })();

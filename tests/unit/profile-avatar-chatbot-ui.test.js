@@ -49,9 +49,10 @@ test('S4 has a circular launcher and no legacy assistant branding', () => {
   const widget = read('public/shared/assistant-widget.js');
   const css = read('public/styles/assistant.css');
   assert.match(widget, /S4/);
-  assert.match(widget, /message-circle/);
+  assert.match(widget, /makeFlowBlob/);
+  assert.match(widget, /drawFlowBlob/);
   assert.doesNotMatch(widget, /E2M Work Assistant|E2M Assistant|A2M Assistant|My Chatbot/);
-  assert.match(css, /inline-size:\s*60px/);
+  assert.match(css, /inline-size:\s*68px/);
   assert.match(css, /border-radius:\s*50%/);
 });
 
