@@ -13,11 +13,11 @@ test('custom chooser preserves the native file input and its browser file select
   assert.match(js, /E2MFilePicker\.init/);
 });
 
-test('custom Choose File control is rounded, keyboard-focusable and theme-aware', () => {
+test('custom Choose File control is rounded, keyboard-focusable and light-only', () => {
   const css = read('public/styles/premium.css');
   assert.match(css, /\.e2m-file-picker__button[\s\S]*?border-radius:\s*11px/);
   assert.match(css, /\.e2m-file-picker:focus-within/);
-  assert.match(css, /\[data-theme="dark"\] \.e2m-file-picker__button/);
+  assert.doesNotMatch(css, /\[data-theme="dark"\] \.e2m-file-picker__button/); // light mode only (2026-12-30)
 });
 
 

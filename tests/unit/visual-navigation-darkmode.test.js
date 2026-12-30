@@ -32,23 +32,20 @@ test('authenticated navigation preloads route modules on intent without replacin
   assert.match(js, /history\.pushState/);
 });
 
-test('dark theme uses a readable primary button foreground/background pair', () => {
-  const css = read('public/styles/premium.css');
-  assert.match(css, /--color-primary:\s*#5968D8/);
-  assert.match(css, /--color-on-navy:\s*#FFFFFF/);
-  assert.ok(contrast('#FFFFFF', '#5968D8') >= 4.5, 'dark primary button contrast must meet WCAG AA for normal text');
+test('light mode only: primary button pair is readable and no dark theme ships', () => {
+  const css = read('public/styles/premium.css') + read('public/styles/lumina-theme.css');
+  assert.ok(contrast('#FFF7EC', '#A63E2B') >= 4.5, 'coral primary button contrast must meet WCAG AA for normal text');
+  assert.match(css, /color-scheme:\s*light/);
+  assert.doesNotMatch(read('public/styles/premium.css'), /\[data-theme="dark"\]/, 'premium.css must not ship dark-theme rules');
 });
 
-test('dark theme explicitly styles controls, tables, statuses and admin surfaces', () => {
-  const css = read('public/styles/premium.css');
-  for (const selector of [
-    '[data-theme="dark"] input:not',
-    '[data-theme="dark"] .table th',
-    '[data-theme="dark"] .badge.b-owner',
-    '[data-theme="dark"] .admin-topbar',
-    '[data-theme="dark"] .feat-tabs button[aria-selected="true"]',
-    '[data-theme="dark"] .mobile-bottom-nav',
-  ]) assert.ok(css.includes(selector), `missing dark-mode coverage: ${selector}`);
+test('data-theme="dark" is neutralised: tokens stay light regardless of attribute', () => {
+  const css = read('public/styles/lumina-theme.css');
+  assert.match(css, /:root\[data-theme="dark"\][\s\S]*?--color-bg:\s*var\(--e2m-cream\)/);
+  assert.match(css, /\[data-theme-toggle\]\s*\{\s*display:\s*none/);
+  for (const file of ['tokens.css','components.css','layout.css','landing-2026.css','features/features.css']) {
+    assert.doesNotMatch(read(`public/styles/${file}`), /\[data-theme="dark"\]/, `${file} must not ship dark-theme rules`);
+  }
 });
 
 test('all authenticated app pages load the shared premium transition and theme layer', () => {

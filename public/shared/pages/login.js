@@ -18,9 +18,9 @@
     F.bindPasswordToggles(document);
 
     function destinationAfterAuth(me) {
-      const target = me && me.membership ? F.nextTarget('/dashboard.html') : E2M.pageUrl('/onboarding.html');
+      const target = me && me.membership ? F.nextTarget('/dashboard.html') : '/onboarding.html';
       if (!me || !me.profile || !me.profile.onboarding_completed_at) {
-        return E2M.pageUrl('/welcome.html') + '?next=' + encodeURIComponent(target);
+        return '/welcome.html?next=' + encodeURIComponent(target);
       }
       return target;
     }
@@ -54,8 +54,7 @@
     });
 
     // Restore an existing server-managed session automatically. Tokens stay in HttpOnly cookies.
-    // Demo mode has a synthetic session; never bounce away from sign-in there.
-    if (!E2M.demoMode) E2M.auth.probe(true).then(function (me) {
+    E2M.auth.probe(true).then(function (me) {
       if (!me) return;
       window.location.replace(destinationAfterAuth(me));
     }).catch(function () { /* Keep sign-in available during transient outages. */ });

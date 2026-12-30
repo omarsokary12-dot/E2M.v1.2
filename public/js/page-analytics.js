@@ -39,7 +39,7 @@ window.E2MPages['analytics'] = async function () {
     <header class="page-head reveal"><div><h1>Analytics</h1><p id="scope-note">Calculated from the tasks you are allowed to see.</p></div>
       <div class="row"><label class="sr-only" for="range">Date range</label><select id="range" style="width:auto"><option value="7d">Last 7 days</option><option value="30d" selected>Last 30 days</option><option value="90d">Last 90 days</option><option value="all">All time</option></select>
       <button class="btn btn-ghost" type="button" id="replay-charts">Replay chart motion</button>
-      ${E2M.can('analytics', 'view') ? `<a class="btn btn-ghost" href="${E2M.pageUrl('/reports.html')}">Export CSV</a>` : ''}</div></header>
+      ${E2M.can('analytics', 'view') ? '<a class="btn btn-ghost" href="/reports.html">Export CSV</a>' : ''}</div></header>
     <section class="grid g-4 reveal" id="kpis">${E2M.skeleton(4, 100)}</section>
     <div class="grid g-2" style="margin-top:1rem">
       <section class="card reveal"><h2 style="margin-bottom:.5rem">Status distribution</h2><div style="position:relative;height:280px"><canvas id="c-status" role="img" aria-label="Task status distribution"></canvas></div></section>

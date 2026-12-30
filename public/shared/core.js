@@ -7,45 +7,6 @@
   const E2M = (window.E2M = window.E2M || {});
   E2M.version = '2.0.0';
 
-  /* ---------- Hosting base path + static demo mode ----------
-     On the Node server the app is served from '/', so basePath/appRoot are ''.
-     On GitHub Pages it lives under '/<repo>/public/', and every absolute
-     '/dashboard.html' or '/api/v1' path would miss. appRoot fixes page/asset
-     URLs there, and demoMode (github.io or ?demo=1) serves clearly-labelled
-     local sample data instead of waiting forever for a server that is not
-     there. Real deployments are unaffected. */
-  (function () {
-    var path = window.location.pathname || '/';
-    var idx = path.indexOf('/public/');
-    E2M.basePath = idx > 0 ? path.slice(0, idx) : '';
-    E2M.appRoot = E2M.basePath ? E2M.basePath + '/public' : '';
-    E2M.pageUrl = function (p) {
-      var clean = String(p || '/');
-      if (clean.charAt(0) !== '/') clean = '/' + clean;
-      return E2M.appRoot + clean;
-    };
-    var demoParam = false;
-    try { demoParam = new URLSearchParams(window.location.search).get('demo') === '1'; } catch (e) { /* ignore */ }
-    E2M.demoMode = demoParam || /\.github\.io$/i.test(window.location.hostname || '');
-    var DEMO_PERMISSIONS = ['dashboard','task_management','team_management','messages','reports','analytics','organization','notifications','settings','employee_profiles','task_approval','task_assignment'];
-    E2M.demo = {
-      enabled: E2M.demoMode,
-      permissionKeys: DEMO_PERMISSIONS.slice(),
-      me: function () {
-        var permissions = {};
-        DEMO_PERMISSIONS.forEach(function (k) { permissions[k] = 'manage'; });
-        return {
-          user: { id: 'demo-owner', email: 'demo@e2m.local', fullName: 'Omar (Demo)' },
-          profile: { onboarding_completed_at: '2026-12-28T00:00:00.000Z', avatar_path: null },
-          membership: { role: 'owner', status: 'active', jobTitle: 'CEO',
-            workspace: { id: 'demo-workspace', name: 'E2M Demo Workspace' } },
-          permissions: permissions,
-          departmentPermissions: {},
-        };
-      },
-    };
-  })();
-
   /* ---------- Environment ---------- */
   E2M.prefersReducedMotion = function () {
     return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -60,17 +21,9 @@
     _promise: null,
     /** Loads GET /api/v1/public/config once. Only whitelisted, non-secret flags are kept. */
     load: function () {
-      if (E2M.demoMode) {
-        this.values = { aiEnabled: false, supabaseReady: false, appOrigin: window.location.origin };
-        this.loaded = true;
-        return Promise.resolve(this.values);
-      }
       if (!this._promise) {
-        var controller = typeof AbortController === 'function' ? new AbortController() : null;
-        var timer = controller ? setTimeout(function () { controller.abort(); }, 3500) : null;
         this._promise = fetch(this.apiBase + '/public/config', {
           method: 'GET', credentials: 'same-origin', headers: { Accept: 'application/json' },
-          signal: controller ? controller.signal : undefined,
         })
           .then(function (res) {
             if (!res.ok) throw new Error('Configuration unavailable (' + res.status + ').');
@@ -85,14 +38,9 @@
             return clean;
           })
           .catch(function (err) {
-            // Config only carries optional flags. Never let it block the shell:
-            // resolve empty (auth still gates the app) instead of hanging.
-            if (window.console) console.warn('E2M config unavailable, continuing without it.', err && err.message);
-            E2M.config.values = {};
-            E2M.config.loaded = true;
-            return E2M.config.values;
-          })
-          .finally(function () { if (timer) clearTimeout(timer); });
+            E2M.config._promise = null; // allow retry
+            throw err;
+          });
       }
       return this._promise;
     },

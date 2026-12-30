@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-theme="auto">
+<html lang="en" dir="ltr" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -30,23 +30,28 @@
   <link rel="stylesheet" href="./styles/motion.css" />
   <link rel="stylesheet" href="./styles/responsive.css" />
   <link rel="stylesheet" href="./styles/auth.css" />
-  <script src="./shared/core.js?v=20261228-404fix" defer></script>
-  <script src="./shared/design-elements.js?v=20261228-404fix" defer></script>
-  <script src="./shared/i18n.js?v=20261228-404fix" defer></script>
-  <script src="./shared/motion.js?v=20261228-404fix" defer></script>
-  <script src="./shared/ui.js?v=20261228-404fix" defer></script>
-  <script src="./shared/api.js?v=20261228-404fix" defer></script>
-  <script src="./shared/auth.js?v=20261228-404fix" defer></script>
-  <script src="./shared/pages/form-common.js?v=20261228-404fix" defer></script>
-  <script src="./shared/pages/login.js?v=20261228-404fix" defer></script>
-  <link rel="stylesheet" href="./styles/premium.css?v=20261221-clickup-inspired-flow-1" />
+  <script src="./shared/core.js" defer></script>
+  <script src="./shared/design-elements.js" defer></script>
+  <script src="./shared/i18n.js" defer></script>
+  <script src="./shared/motion.js" defer></script>
+  <script src="./shared/ui.js" defer></script>
+  <script src="./shared/api.js" defer></script>
+  <script src="./shared/auth.js" defer></script>
+  <script src="./shared/pages/form-common.js" defer></script>
+  <script src="./shared/pages/login.js" defer></script>
+  <link rel="stylesheet" href="./styles/premium.css?v=20261221-modern-flow-1" />
   <link rel="stylesheet" href="./styles/auth-clickup-flow.css?v=20261221-1" />
-  <link rel="stylesheet" href="./styles/lumina-theme.css?v=20261226-1" />
-  <link rel="stylesheet" href="./styles/theme-2026.css?v=20261228-dark1" />
+  <link rel="stylesheet" href="./styles/lumina-theme.css?v=20261230-1" />
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
-<div class="auth-login-page auth-clickup-inspired">
+<div class="auth-login-page auth-modern-flow">
+  <aside class="auth-visual auth-visual--login" aria-label="About E2M">
+    <span class="auth-visual-rule" aria-hidden="true"></span>
+    <h1>Clarity, all the way to the top.</h1>
+    <p>Every task has an owner, every update has evidence, and every decision is on record.</p>
+  </aside>
+  <div class="auth-login-col">
   <header class="auth-login-brandbar">
     <a class="brand" href="./" aria-label="Employee 2 Manager home">
       <img class="brand-mark" src="./assets/e2m-logo.png" alt="" width="42" height="42" />
@@ -58,7 +63,6 @@
   </header>
   <main id="content" class="auth-login-main" tabindex="-1">
     <section class="auth-card auth-login-card auth-flow-card" aria-labelledby="login-title">
-      <div class="auth-flow-kicker"><span class="auth-flow-dot"></span> YOUR WORKSPACE, IN ONE PLACE</div>
       <div class="auth-flow-progress" aria-label="Sign in progress">
         <span class="auth-flow-progress-step is-active" data-login-progress="email"></span>
         <span class="auth-flow-progress-step" data-login-progress="password"></span>
@@ -91,14 +95,15 @@
           </div>
         </div>
         <button class="btn btn-block btn-lg auth-login-submit" type="submit" id="login-submit">
-          <span data-login-submit-label>Continue with email</span><span aria-hidden="true">→</span>
+          <span data-login-submit-label>Continue with email</span>
         </button>
       </form>
       <div class="auth-flow-privacy"><span aria-hidden="true">✦</span> Secure sign-in for your company workspace</div>
       <div class="auth-foot auth-login-foot"><span>New to E2M?</span><a href="./signup.html">Create your account</a></div>
     </section>
-    <footer class="auth-login-footer">© 2026 Employee 2 Manager. All rights reserved.</footer>
+    <footer class="auth-login-footer">© 2026 E2M (Employee to Manager). All rights reserved.</footer>
   </main>
+  </div>
 </div>
 </body>
 </html>

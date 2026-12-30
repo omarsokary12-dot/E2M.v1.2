@@ -234,7 +234,3 @@
 .feat-task-form-actions .feat-btn--primary { min-width:150px; }
 .feat-notice--info { padding:9px 12px; border:1px solid color-mix(in srgb,var(--teal,#20B2A7) 24%,var(--border)); border-radius:10px; background:color-mix(in srgb,var(--teal,#20B2A7) 7%,var(--surface)); color:var(--ink,var(--color-ink,#252847)); font-size:.84rem; }
 @media(max-width:640px) { .feat-form-row { grid-template-columns:minmax(0,1fr); } .feat-assignee-picker-list { grid-template-columns:minmax(0,1fr); max-height:220px; } .feat-task-form-actions .feat-btn { flex:1 1 100%; } }
-[data-theme="dark"] .feat-advanced-fields { background:#202943; border-color:#465477; }
-[data-theme="dark"] .feat-assignee-option { background:#1B2540; border-color:#455273; color:#F1F4FF; }
-[data-theme="dark"] .feat-assignee-option:hover { background:#293754; border-color:#55C7BC; }
-[data-theme="dark"] .feat-notice--info { background:#183A3C; border-color:#346E6C; color:#E9FFFC; }

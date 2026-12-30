@@ -6,7 +6,7 @@
   const E2M = window.E2M;
   if (!E2M) throw new Error('api.js requires core.js');
 
-  const DEFAULT_TIMEOUT = 8000;
+  const DEFAULT_TIMEOUT = 20000;
 
   class E2MApiError extends Error {
     constructor(status, error) {
@@ -76,15 +76,6 @@
    */
   async function request(method, path, options) {
     const opts = options || {};
-    if (E2M.demoMode) {
-      // Static hosting has no API server: answer instantly, never hang.
-      if (path === '/public/config') return { data: { aiEnabled: false, supabaseReady: false }, meta: null };
-      if (path === '/auth/me') return { data: E2M.demo.me(), meta: null };
-      if (path === '/permissions/catalog') {
-        return { data: { version: 'demo', permissions: E2M.demo.permissionKeys.map(function (k) { return { key: k }; }) }, meta: null };
-      }
-      throw new E2MApiError(0, { code: 'demo_mode', message: 'Demo mode: no server is connected, so this action is unavailable.' });
-    }
     const headers = Object.assign(baseHeaders(), opts.headers || {});
     let body;
     if (opts.body instanceof FormData) {
@@ -125,10 +116,6 @@
    */
   function upload(path, payload, options) {
     const opts = options || {};
-    if (E2M.demoMode) {
-      // No API server on static hosting: fail clearly instead of POSTing to a 404.
-      return Promise.reject(new E2MApiError(0, { code: 'demo_mode', message: 'Demo mode: no server is connected, so accounts cannot be created here yet.' }));
-    }
     const method = opts.method || 'POST';
     return new Promise(function (resolve, reject) {
       const xhr = new XMLHttpRequest();

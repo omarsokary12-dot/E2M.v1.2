@@ -1,5 +1,5 @@
 /* E2M's original email-first account flow, informed by ClickUp's short entry and guided onboarding pattern. */
-body:has(.auth-clickup-inspired) {
+body:has(.auth-modern-flow) {
   min-height: 100vh;
   min-height: 100svh;
   overflow-x: hidden;
@@ -9,8 +9,8 @@ body:has(.auth-clickup-inspired) {
     radial-gradient(ellipse at 76% 93%, rgba(246,184,47,.15), transparent 34%),
     linear-gradient(135deg, #f1f6fc 0%, #f8f9ff 48%, #f4f7fb 100%);
 }
-body:has(.auth-clickup-inspired)::before,
-body:has(.auth-clickup-inspired)::after {
+body:has(.auth-modern-flow)::before,
+body:has(.auth-modern-flow)::after {
   content: "";
   position: fixed;
   z-index: -1;
@@ -21,20 +21,20 @@ body:has(.auth-clickup-inspired)::after {
   opacity: .56;
   pointer-events: none;
 }
-body:has(.auth-clickup-inspired)::before { inset-inline-start: -14vw; top: 30vh; background: rgba(91,190,205,.24); }
-body:has(.auth-clickup-inspired)::after { inset-inline-end: -15vw; bottom: -16vh; background: rgba(239,145,132,.19); }
-.auth-clickup-inspired,
-.auth-clickup-inspired * { box-sizing: border-box; }
-.auth-clickup-inspired .auth-card,
-.auth-clickup-inspired .auth-aside,
-.auth-clickup-inspired .auth-login-card {
+body:has(.auth-modern-flow)::before { inset-inline-start: -14vw; top: 30vh; background: rgba(91,190,205,.24); }
+body:has(.auth-modern-flow)::after { inset-inline-end: -15vw; bottom: -16vh; background: rgba(239,145,132,.19); }
+.auth-modern-flow,
+.auth-modern-flow * { box-sizing: border-box; }
+.auth-modern-flow .auth-card,
+.auth-modern-flow .auth-aside,
+.auth-modern-flow .auth-login-card {
   border: 1px solid rgba(255,255,255,.82);
   background: linear-gradient(145deg, rgba(255,255,255,.78), rgba(255,255,255,.54));
   -webkit-backdrop-filter: blur(34px) saturate(155%);
   backdrop-filter: blur(34px) saturate(155%);
   box-shadow: 0 28px 80px rgba(45,57,95,.12), inset 0 1px 0 rgba(255,255,255,.9);
 }
-.auth-clickup-inspired .auth-aside {
+.auth-modern-flow .auth-aside {
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -43,19 +43,19 @@ body:has(.auth-clickup-inspired)::after { inset-inline-end: -15vw; bottom: -16vh
   background: linear-gradient(145deg, rgba(255,255,255,.57), rgba(255,255,255,.34));
   box-shadow: 0 22px 58px rgba(45,57,95,.08), inset 0 1px 0 rgba(255,255,255,.94);
 }
-.auth-clickup-inspired .auth-aside::before {
+.auth-modern-flow .auth-aside::before {
   width: min(44vw, 500px);
   inset-inline-end: -22%;
   top: 24%;
   border-color: rgba(43,45,93,.09);
   box-shadow: 0 0 0 30px rgba(255,255,255,.13), 0 0 0 62px rgba(255,255,255,.10);
 }
-.auth-clickup-inspired .auth-aside::after { border-color: rgba(43,45,93,.08); background: rgba(255,255,255,.16); }
-.auth-clickup-inspired .auth-aside .brand,
-.auth-clickup-inspired .auth-login-brandbar .brand { color: #292d56; }
-.auth-clickup-inspired .auth-aside h1 { color: #282c55; font-weight: 900; }
-.auth-clickup-inspired .auth-aside p { color: #626a89; }
-.auth-clickup-inspired .auth-aside .auth-points li { color: #4c5476; font-weight: 720; }
+.auth-modern-flow .auth-aside::after { border-color: rgba(43,45,93,.08); background: rgba(255,255,255,.16); }
+.auth-modern-flow .auth-aside .brand,
+.auth-modern-flow .auth-login-brandbar .brand { color: #292d56; }
+.auth-modern-flow .auth-aside h1 { color: #282c55; font-weight: 900; }
+.auth-modern-flow .auth-aside p { color: #626a89; }
+.auth-modern-flow .auth-aside .auth-points li { color: #4c5476; font-weight: 720; }
 .auth-signup-aside { min-height: calc(100svh - 56px); }
 .auth-aside-glass-note {
   position: relative;
@@ -88,7 +88,7 @@ body:has(.auth-clickup-inspired)::after { inset-inline-end: -15vw; bottom: -16vh
 .auth-aside-glass-note small { display: block; }
 .auth-aside-glass-note strong { color: #30365d; font-size: .82rem; font-weight: 850; }
 .auth-aside-glass-note small { margin-top: 3px; color: #747b98; font-size: .72rem; }
-.auth-clickup-inspired .auth-main { min-width: 0; padding: clamp(8px,2vw,28px); }
+.auth-modern-flow .auth-main { min-width: 0; padding: clamp(8px,2vw,28px); }
 .auth-flow-card {
   width: min(100%, 548px);
   margin-inline: auto;
@@ -253,7 +253,7 @@ body:has(.auth-clickup-inspired)::after { inset-inline-end: -15vw; bottom: -16vh
 .auth-login-brandbar { display: flex; align-items: center; justify-content: space-between; }
 .auth-login-brandbar .brand { text-decoration: none; }
 .auth-login-footer { color: #8a91a9; }
-.auth-clickup-inspired .alert { border-radius: 12px; }
+.auth-modern-flow .alert { border-radius: 12px; }
 @media (max-width: 960px) {
   .auth-signup-page { grid-template-columns: minmax(0,1fr); max-width: 760px; }
   .auth-signup-aside { min-height: 0; padding: 18px 22px; }
@@ -261,7 +261,7 @@ body:has(.auth-clickup-inspired)::after { inset-inline-end: -15vw; bottom: -16vh
   .auth-signup-aside .auth-points,
   .auth-signup-aside .auth-aside-glass-note { display: none; }
   .auth-signup-aside .brand { align-self: center; }
-  .auth-clickup-inspired .auth-main { padding: 5px 0 24px; }
+  .auth-modern-flow .auth-main { padding: 5px 0 24px; }
 }
 @media (max-width: 560px) {
   .auth-flow-card { padding: 25px 19px; border-radius: 22px; }

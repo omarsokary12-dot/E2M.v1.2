@@ -52,7 +52,7 @@ test('EMP-05 employee navigation follows explicit module grants and hides unavai
   assert.match(shell, /membership\.role === 'employee'/);
   assert.match(shell, /me\.permissions && me\.permissions\[item\.permission\]/);
   assert.doesNotMatch(shell, /membership\.role === 'employee'[\s\S]{0,180}item\.key === 'tasks'/);
-  assert.match(shell, /hidden: isEmployee/);
+  assert.match(shell, /class: 'search-entry'/); // search works for every role (2026-12-30)
   assert.match(shell, /if \(!nav\.some\(function \(item\) \{ return item\.key === 'notifications'; \}\)\) notifLink\.hidden = true/);
   assert.match(shell, /if \(nav\.some\(function \(item\) \{ return item\.key === 'profile'; \}\)\)/);
 });
@@ -126,7 +126,7 @@ test('S4-01 assistant UI, server route and system prompt use S4 consistently', (
   const widget = read('public/shared/assistant-widget.js');
   const route = read('server/routes/ai.js');
   assert.match(widget, /Open S4/);
-  assert.match(widget, /node\('strong', '', 'S4'\)/);
+  assert.match(widget, /node\('strong', '', workspaceName \? 'S4 · ' \+ workspaceName : 'S4'\)/);
   assert.match(route, /You are S4/);
   assert.doesNotMatch(widget, /My Chatbot/);
 });
@@ -136,7 +136,7 @@ test('S4-02 employee context is limited to directly assigned tasks, not created 
   const scope = read('server/ai-scope.js');
   assert.match(route, /employeeOnlyAssigned/);
   assert.match(route, /scopeTaskRecords\(tasks, assignments, userId, broadTaskAccess, employeeOnlyAssigned\)/);
-  assert.match(route, /Employees may use only tasks directly assigned/);
+  assert.match(route, /employeeOnlyAssigned = req\.ctx/);
   assert.match(scope, /onlyAssignedTasks\s*\?\s*assignedToMe\.has\(task\.id\)/);
 });
 
@@ -147,7 +147,7 @@ test('S4-03 Gemini credentials stay server-side and disabled state is explicit',
   assert.match(config, /env\('GEMINI_API_KEY'\)/);
   assert.match(client, /x-goog-api-key/);
   assert.match(client, /store: false/);
-  assert.match(widget, /config\.aiEnabled === true/);
+  assert.match(widget, /isDemoHost\(\)/); assert.match(widget, /Defined answers only/);
   assert.doesNotMatch(widget, /GEMINI_API_KEY/);
 });
 

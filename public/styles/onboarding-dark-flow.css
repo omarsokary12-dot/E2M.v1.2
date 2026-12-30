@@ -1,6 +1,6 @@
 /* E2M guided onboarding: deep, colorful glass surfaces with calm one-question pacing. */
 body:has(.auth-signup-page) {
-  color-scheme: dark;
+  
   background:
     radial-gradient(ellipse at 12% 16%, rgba(32,178,167,.22), transparent 34%),
     radial-gradient(ellipse at 86% 12%, rgba(103,112,214,.24), transparent 34%),

@@ -71,7 +71,7 @@
     var type = res.headers.get('content-type') || '';
     var data = type.indexOf('application/json') !== -1 ? await res.json() : null;
     if (res.status === 401 && path.indexOf('/auth/') !== 0) {
-      location.replace(E2M.pageUrl('/login.html') + '?expired=1&next=' + encodeURIComponent(location.pathname + location.search));
+      location.replace('/login.html?expired=1&next=' + encodeURIComponent(location.pathname + location.search));
       throw new Error('Your session has expired.');
     }
     if (!res.ok) {
@@ -268,7 +268,7 @@
   E2M.session = function () { return E2M.get('/auth/me'); };
   E2M.signOut = async function () {
     try { await E2M.post('/auth/logout'); } catch (e) { /* ignore: the cookie is cleared server-side when reachable */ }
-    location.href = E2M.pageUrl('/login.html');
+    location.href = '/login.html';
   };
 
   /* ---------- Shell: the ONLY shell is E2M.mountAppShell from app-shell.js ---------- */

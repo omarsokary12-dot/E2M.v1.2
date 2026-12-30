@@ -153,7 +153,7 @@
         notify('');
         try {
           const res = await fetch('/api/analytics/export/tasks.csv', { credentials: 'same-origin' });
-          if (res.status === 401) { location.href = E2M.pageUrl('/login.html') + '?expired=1'; return; }
+          if (res.status === 401) { location.href = '/login.html?expired=1'; return; }
           if (!res.ok) { const j = await res.json().catch(() => ({})); throw new Error((j.error && j.error.message) || j.error || 'Export failed.'); }
           const blob = await res.blob();
           const url = URL.createObjectURL(blob);

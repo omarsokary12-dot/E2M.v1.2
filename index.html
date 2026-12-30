@@ -1,189 +1,342 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-theme="light">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>E2M — Assign the work. See the evidence. Decide.</title>
-<meta name="description" content="E2M is where managers assign tasks, employees submit evidence of done work, and reviews happen in one place. One owner per task, proof on every update, a written decision on every review.">
-<meta name="theme-color" content="#0E1B2E">
-<link rel="icon" href="data:image/png;base64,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">
-<link rel="stylesheet" href="public/styles/landing-2027.css?v=20261228-hero1">
-<script>(function(){try{var t=localStorage.getItem('e2m-theme');var d=t==='dark'||((!t||t==='auto')&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');}catch(e){}})();</script></head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Employee 2 Manager · Evidence-based task accountability</title>
+  <meta name="description" content="E2M gives each company a private workspace to assign tasks, collect evidence, review submissions and keep a record of every decision." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="__APP_ORIGIN__/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Employee 2 Manager" />
+  <meta property="og:title" content="Employee 2 Manager · Evidence-based task accountability" />
+  <meta property="og:description" content="E2M gives each company a private workspace to assign tasks, collect evidence, review submissions and keep a record of every decision." />
+  <meta property="og:url" content="__APP_ORIGIN__/" />
+  <meta property="og:image" content="__APP_ORIGIN__/assets/og-image-1200x630.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Employee 2 Manager" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Employee 2 Manager · Evidence-based task accountability" />
+  <meta name="twitter:description" content="E2M gives each company a private workspace to assign tasks, collect evidence, review submissions and keep a record of every decision." />
+  <meta name="twitter:image" content="__APP_ORIGIN__/assets/og-image-1200x630.png" />
+  <link rel="icon" href="data:image/png;base64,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" type="image/png" />
+  <meta name="theme-color" content="#081120" />
+  <link rel="stylesheet" href="./public/styles/tokens.css" />
+  <link rel="stylesheet" href="./public/styles/reset.css" />
+  <link rel="stylesheet" href="./public/styles/base.css" />
+  <link rel="stylesheet" href="./public/styles/layout.css" />
+  <link rel="stylesheet" href="./public/styles/components.css" />
+  <link rel="stylesheet" href="./public/styles/motion.css" />
+  <link rel="stylesheet" href="./public/styles/responsive.css" />
+  <script src="./public/shared/core.js" defer></script>
+  <script src="./public/shared/design-elements.js" defer></script>
+  <script src="./public/shared/i18n.js" defer></script>
+  <script src="./public/shared/motion.js" defer></script>
+  <script src="./public/shared/ui.js" defer></script>
+  <link rel="stylesheet" href="./public/styles/premium.css" />
+  <link rel="stylesheet" href="./public/styles/lumina-theme.css?v=20261230-1" />
+  <link rel="stylesheet" href="./public/styles/landing-2026.css?v=20261230-1" />
+</head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header>
-<div class="wrap header-in">
-<a class="brand" href="public/index.html" aria-label="E2M home"><img src="data:image/png;base64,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" alt="E2M — Employee to Manager"></a>
-<nav aria-label="Primary"><a href="#how">How it works</a><a href="#early">Early access</a><a href="public/security.html">Security</a><a href="public/login.html">Sign in</a><a class="btn small" href="public/signup.html">Create workspace</a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">Dark</button></nav>
-</div>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="container site-header-inner">
+    <a class="brand" href="./" aria-label="Employee 2 Manager home"><img class="brand-logo" alt="E2M — Employee to Manager" width="368" height="105" /><span class="brand-text">Employee 2 Manager</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="./#product">Product</a>
+      <a href="./public/security.html">Security</a>
+      <a class="btn btn-ghost btn-sm" href="./public/login.html">Sign in</a>
+      <a class="btn btn-sm" href="./public/signup.html">Get started</a>
+    </nav>
+  </div>
 </header>
-<main id="main">
-<div class="hero-scroll" id="hero-scroll">
-<div class="hero-sticky">
-<div class="hero-photo" role="img" aria-label="A real team reviewing work together around a table with laptops"></div>
-<div class="hero-shade" aria-hidden="true"></div>
-<div class="wrap hero-grid">
-<div>
-<h1>Assign the work. See the evidence. <span class="sig">Decide.</span></h1>
-<p class="sub">E2M is where managers assign tasks, employees submit evidence of done work, and reviews happen in one place. Nothing buried in a chat thread.</p>
-<div class="hero-actions"><a class="btn" href="public/login.html">Sign in</a><a class="btn line hero-line" href="public/signup.html">Create a company workspace</a><a class="btn line hero-line" href="public/signup.html?as=employee">Join with a code</a></div>
-<p class="risk"><b>Early access.</b> Pricing is confirmed with your company before any payment.</p>
-</div>
-<div class="frame" aria-label="Example of an E2M task in review">
-<div class="frame-bar"><span><b>E2M</b> · Review queue</span>
-<div class="view-tabs" role="tablist" aria-label="Switch perspective">
-<button role="tab" id="tab-manager" aria-selected="true" aria-controls="sheet" type="button">Manager view</button>
-<button role="tab" id="tab-employee" aria-selected="false" aria-controls="sheet" type="button">Employee view</button>
-</div></div>
-<div class="sheet" id="sheet" role="tabpanel">
-<div class="sheet-top">
-<div><h3>Q3 supplier contracts</h3><p class="meta" data-sheet-meta>Owner: Operations lead · Due 14 Dec · Task #1042</p></div>
-<span class="status" data-sheet-status>In review</span>
-</div>
-<dl class="rows">
-<div class="row"><dt>Evidence</dt><dd><span class="file">signed-contracts.pdf</span><span class="file">summary.docx</span></dd></div>
-<div class="row"><dt data-row2-label>Employee note</dt><dd data-row2>All three suppliers signed. Two renew in June, flagged in the summary.</dd></div>
-<div class="row"><dt>Progress</dt><dd>Submitted for review<div class="progress"><i style="width:100%"></i></div></dd></div>
-</dl>
-<div class="decide" data-decide>
-<button class="btn" type="button" data-decision="Approved. The decision is written on the task, with your name and the time.">Approve</button>
-<button class="btn line" type="button" data-decision="Changes requested, in writing. The owner sees exactly what to fix.">Request changes</button>
-</div>
-<p class="decide-note" data-decide-note role="status">Your decision stays on the task. No chasing, no thread archaeology.</p>
-</div>
-</div>
-</div>
-<div class="hero-login" data-hero-login>
-<p class="hero-login-title">Enter your workspace</p>
-<p class="hero-login-sub">Sign in to your company, or create one and invite your team with a code.</p>
-<div class="hero-actions"><a class="btn" href="public/login.html">Sign in</a><a class="btn line hero-line" href="public/signup.html">Create workspace</a></div>
-</div>
-<p class="scroll-cue" aria-hidden="true">Scroll</p>
-</div>
-</div>
+<main id="content" class="site-main" tabindex="-1">
 
-<div class="problem">
-<div class="wrap">
-<p class="reveal">“Done” in a chat is not proof. <span>It is a claim.</span></p>
-<p class="side reveal">Tasks get assigned in WhatsApp, finished in someone's head, and followed up by chasing people. When something slips, nobody can show who owned it, what was delivered, or who approved it. E2M puts a name, a deadline, and evidence on every task.</p>
-</div>
-</div>
-
-<section id="how">
-<div class="wrap">
-<h2 class="reveal">How a task moves.</h2>
-<p class="lead reveal">Three steps, one record. The same loop for a team of five or five hundred.</p>
-
-<div class="step reveal">
-<div class="step-copy"><span class="step-no">1.0</span><h3>Assign</h3><p>One accountable owner, a due date, a priority, and a clear definition of done. A person or a whole team.</p></div>
-<div class="frag"><dl class="rows" style="margin:0">
-<div class="row"><dt>Task</dt><dd><b>Onboard two new hires</b></dd></div>
-<div class="row"><dt>Owner</dt><dd>People team</dd></div>
-<div class="row"><dt>Due</dt><dd>21 Dec · High priority</dd></div>
-<div class="row"><dt>Done means</dt><dd>Contracts signed, laptops issued, first-week plan shared</dd></div>
-</dl></div>
-</div>
-
-<div class="step flip reveal">
-<div class="step-copy"><span class="step-no">2.0</span><h3>Submit evidence</h3><p>Progress comes with proof attached. A file, a link, or a note a reviewer can actually check.</p></div>
-<div class="frag peach"><dl class="rows" style="margin:0">
-<div class="row"><dt>Update</dt><dd>Both contracts signed, laptops issued Tuesday.</dd></div>
-<div class="row"><dt>Evidence</dt><dd><span class="file">contracts.pdf</span><span class="file">asset-list.xlsx</span></dd></div>
-<div class="row"><dt>Progress</dt><dd>62%<div class="progress"><i style="width:62%"></i></div></dd></div>
-</dl></div>
-</div>
-
-<div class="step reveal">
-<div class="step-copy"><span class="step-no">3.0</span><h3>Review and decide</h3><p>Approve, or request changes in writing. The decision, the evidence, and the history stay on the task.</p></div>
-<div class="frag coral"><ul class="trail">
-<li><time>09:12</time><span><b>Assigned</b> to Operations lead by the owner</span></li>
-<li><time>13:40</time><span><b>Evidence submitted</b> — signed PDF and summary</span></li>
-<li><time>15:05</time><span><b>Approved</b> — decision recorded on the task</span></li>
-</ul></div>
-</div>
-</div>
+<section class="hero-photo" aria-labelledby="hero-title">
+  <div class="hero-photo-bg" aria-hidden="true"></div>
+  <div class="hero-photo-shade" aria-hidden="true"></div>
+  <div class="container hero-photo-inner">
+    <h1 id="hero-title">Every task has an owner. Every decision has <span class="grad">a record.</span></h1>
+    <p class="lead">E2M gives each company one private workspace to assign work, collect evidence, review submissions and keep a clear record of every decision.</p>
+    <div class="hero-cta">
+      <a class="btn btn-accent btn-lg" href="./public/signup.html">Create a company workspace</a>
+      <a class="btn btn-ghost btn-lg" href="./public/login.html">Sign in</a>
+    </div>
+  </div>
+  <a class="hero-scroll" href="#signin">Scroll to sign in</a>
 </section>
 
-<section class="roles">
-<div class="wrap">
-<h2 class="reveal">What each side stops doing.</h2>
-<div class="roles-grid">
-<div class="reveal"><h3>Managers</h3><ul>
-<li><b>Stop chasing</b> updates in chat. The review queue shows what needs a decision.</li>
-<li><b>Stop guessing</b> what is late. Overdue work is visible on sight.</li>
-<li><b>Stop re-asking</b> for proof. Evidence is attached to the task.</li>
-</ul></div>
-<div class="reveal"><h3>Employees</h3><ul>
-<li><b>Stop reporting twice.</b> Show progress once, in one place.</li>
-<li><b>Stop defending</b> finished work. The record speaks for itself.</li>
-<li><b>Stop wondering</b> what “done” means. It is written on the task.</li>
-</ul></div>
-</div>
-</div>
+
+<section class="signin-band" id="signin" aria-labelledby="signin-title">
+  <div class="container">
+    <h2 id="signin-title">Welcome back to your workspace.</h2>
+    <p>Sign in to see the work you own, the evidence waiting for review, and the decisions that need you. Employees see their own work; managers see only the scope they are given.</p>
+    <div class="hero-cta">
+      <a class="btn btn-accent btn-lg" href="./public/login.html">Sign in to E2M</a>
+      <a class="btn btn-ghost btn-lg" href="./public/signup.html?as=employee">Join with an invitation code</a>
+    </div>
+  </div>
 </section>
 
-<section id="early">
-<div class="wrap early-grid">
-<div class="reveal">
-<h2>Early access, honestly.</h2>
-<p class="lead">E2M is in early access. We are onboarding a small number of teams and building with their feedback. Early teams get a direct line to the founder and a say in what ships next.</p>
-<p class="lead">Creating a workspace does not charge you. Pricing is confirmed with your company before any payment.</p>
-<div class="hero-actions"><a class="btn" href="public/signup.html">Create a company workspace</a><a class="btn line" href="public/signup.html?as=employee">Join with a code</a></div>
-</div>
-<div class="try reveal">
-<h3>Try the mechanics</h3>
-<p>A small local demo. Nothing here is sent or saved.</p>
-<label for="invite-code">Invitation code</label>
-<input id="invite-code" autocomplete="off" placeholder="Type a code">
-<p class="try-msg" id="try-msg" role="status"></p>
-<button class="btn line" id="check-code" type="button" style="border-color:#F7F1E5;color:#F7F1E5">Check code</button>
-<div class="counter-row">
-<button class="btn add-btn" id="add-task" type="button">Add task</button>
-<div class="counter" id="counter"><button id="minus" type="button" aria-label="Remove one task">-</button><output id="count">0</output><button id="plus" type="button" aria-label="Add one task">+</button></div>
-</div>
-<div class="fly-card" id="fly-card">Supplier contracts. Owner: Operations lead.</div>
-<div class="workspace-target" id="workspace-target">Your workspace</div>
-</div>
-</div>
+<section class="preview-band" aria-labelledby="preview-title">
+  <div class="container">
+    <h2 id="preview-title">The review queue, at a glance</h2>
+    <p class="preview-lead">Open work, its owner, its evidence and what is waiting for your decision — in one view, not scattered across chats.</p>
+  <div class="hero-visual reveal" aria-label="Example of the E2M task view">
+    <div class="float-chip chip-a" aria-hidden="true"><span class="chip-dot">✓</span><span>Evidence attached<small>Signed PDF on the task</small></span></div>
+    <div class="float-chip chip-b" aria-hidden="true"><span class="chip-dot">2</span><span>Waiting for your review<small>Approve or request changes</small></span></div>
+    <div class="mock">
+      <div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><span>Employee 2 Manager</span></div>
+      <div class="mock-body">
+        <div class="mock-side" aria-hidden="true">
+          <span data-active="true">Tasks</span><span>Team</span><span>Messages</span><span>Reports</span>
+        </div>
+        <div class="mock-main">
+          <div class="mock-head"><span>Open work</span><span class="badge badge-warning">2 need review</span></div>
+          <div class="mock-task">
+            <strong>Q3 supplier contracts</strong>
+            <div class="row"><span class="badge" data-status="submitted_for_review">In review</span><span class="badge" data-priority="high">High</span><span>Due 14 Dec</span></div>
+            <div class="progress" data-value="100" data-tone="navy" aria-hidden="true"><span></span></div>
+          </div>
+          <div class="mock-task">
+            <strong>Onboard two new hires</strong>
+            <div class="row"><span class="badge" data-status="in_progress">In progress</span><span class="badge" data-priority="normal">Normal</span><span>3 assignees</span></div>
+            <div class="progress" data-value="62" aria-hidden="true"><span></span></div>
+          </div>
+          <div class="mock-review">
+            <p><strong>Review</strong> · Evidence attached: contract summary and signed PDF</p>
+            <div class="mock-actions"><span class="btn btn-accent btn-sm" aria-hidden="true">Approve</span><span class="btn btn-ghost btn-sm" aria-hidden="true">Request changes</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
 </section>
 
-<section class="compare" style="padding-top:0">
-<div class="wrap">
-<h2 class="reveal">Chats forget. Records do not.</h2>
-<table class="reveal">
-<thead><tr><th scope="col">Question</th><th scope="col">WhatsApp and sheets</th><th scope="col">E2M</th></tr></thead>
-<tbody>
-<tr><th scope="row">Who owns this?</th><td>Buried in a thread</td><td>One named owner</td></tr>
-<tr><th scope="row">What proof exists?</th><td>Scattered screenshots</td><td>Evidence on the task</td></tr>
-<tr><th scope="row">What needs my decision?</th><td>You chase people</td><td>A review queue</td></tr>
-<tr><th scope="row">What is late?</th><td>You find out late</td><td>Overdue, on sight</td></tr>
-</tbody></table>
-
-<div class="faq" style="margin-top:72px">
-<h2 class="reveal">Questions.</h2>
-<details class="reveal"><summary>How much does E2M cost?</summary><p>During early access, pricing is confirmed with your company before any payment. Creating a workspace here does not charge you.</p></details>
-<details class="reveal"><summary>Who can see what?</summary><p>Each company is a separate workspace. Employees see their own work. Managers see only their scope. Permissions are checked on the server, on every request.</p></details>
-<details class="reveal"><summary>How does my team join?</summary><p>The owner creates the workspace and shares the invitation code. There is no open sign-up into your company.</p></details>
-<details class="reveal"><summary>Is Arabic supported?</summary><p>Parts of the product already support Arabic, and support is expanding.</p></details>
-</div>
-<p class="ar" lang="ar">اعرف مين مسؤول عن كل مهمة، وإيه الدليل، وإيه اللي مستني قرارك. من غير مطاردة في الشات.</p>
-</div>
+<section class="section-tight" id="workflow" aria-labelledby="workflow-title">
+ <div class="container">
+  <div class="section-head reveal">
+    <h2 id="workflow-title">One record from assignment to approval</h2>
+    <p>E2M keeps the work, the evidence and the decision together, so managers do not have to chase updates across chats and spreadsheets.</p>
+  </div>
+  <ol class="steps reveal" data-stagger>
+    <li class="step"><span class="step-no" aria-hidden="true">1</span><div><h3>Assign</h3><p>Create a task with one accountable owner, a due date and a priority. Assign it to a person or to a whole team.</p></div></li>
+    <li class="step"><span class="step-no" aria-hidden="true">2</span><div><h3>Report</h3><p>Employees update progress and attach evidence such as notes, links or files, so the status is backed by something a reviewer can check.</p></div></li>
+    <li class="step"><span class="step-no" aria-hidden="true">3</span><div><h3>Review</h3><p>Managers approve the work or request changes with written feedback. The decision is recorded on the task.</p></div></li>
+    <li class="step"><span class="step-no" aria-hidden="true">4</span><div><h3>Track</h3><p>See work in progress, overdue items and review queues. Each person sees only the tasks and figures their role allows.</p></div></li>
+  </ol>
+ </div>
 </section>
 
-<div class="cta">
-<div class="wrap">
-<h2>Put a name on the work.</h2>
-<p>Create the workspace as the company owner, or join with a code from your administrator.</p>
-<div class="hero-actions"><a class="btn" href="public/signup.html">Create a company</a><a class="btn line" href="public/signup.html?as=employee">Join with a code</a></div>
-</div>
-</div>
+<section class="container section" id="product" aria-labelledby="product-title">
+  <div class="section-head reveal">
+    <h2 id="product-title">Built for the people who manage work and the people who do it</h2>
+    <p>Managers get control and visibility. Employees get a clear way to show progress. Nobody needs a second tool to keep the record.</p>
+  </div>
+  <div class="feature-list">
+    <div class="feature-row reveal">
+      <div>
+        <h3>Clear ownership for every task</h3>
+        <p>Each task has one accountable owner, optional collaborators, a status and a priority. Managers see what is due, what is blocked and what is waiting for review.</p>
+        <ul class="check-list"><li>One accountable owner per task</li><li>Team assignments that reach every member</li><li>Status and priority that stand out without clutter</li></ul>
+      </div>
+      <div class="panel panel-body" aria-hidden="true">
+        <div class="stack">
+          <div class="list-item"><span class="badge" data-status="in_progress">In progress</span><div class="grow"><div class="title">Migrate onboarding checklist</div><div class="meta">Owner: Operations lead · Due Friday</div></div></div>
+          <div class="list-item"><span class="badge" data-status="overdue">Overdue</span><div class="grow"><div class="title">Quarterly safety report</div><div class="meta">Owner: Operations team · 2 days late</div></div></div>
+          <div class="list-item"><span class="badge" data-status="done">Done</span><div class="grow"><div class="title">Update supplier list</div><div class="meta">Approved by manager</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="feature-row is-reversed reveal">
+      <div>
+        <h3>Progress that can be checked</h3>
+        <p>Employees update status and explain what changed. Evidence can be a link, a note or a file, and it stays attached to the task.</p>
+        <ul class="check-list"><li>Status updates with notes</li><li>Links and files as evidence</li><li>Feedback from review in one place</li></ul>
+      </div>
+      <div class="panel panel-body" aria-hidden="true">
+        <div class="timeline">
+          <div class="timeline-item"><strong>Submitted for review</strong><br /><time>Today</time><p class="muted">Added the signed contract and a summary note.</p></div>
+          <div class="timeline-item"><strong>Changes requested</strong><br /><time>Yesterday</time><p class="muted">Please attach the final version of the pricing table.</p></div>
+          <div class="timeline-item"><strong>Started</strong><br /><time>Monday</time><p class="muted">Task moved to in progress.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="feature-row reveal">
+      <div>
+        <h3>Review with written decisions</h3>
+        <p>Approve the work or request changes with a clear reason. Reviews are tied to the submission, so the history of a task is easy to follow.</p>
+        <ul class="check-list"><li>Approve or request changes</li><li>Feedback stays with the submission</li><li>Decision history on every task</li></ul>
+      </div>
+      <div class="panel panel-body" aria-hidden="true">
+        <div class="stack">
+          <div class="field"><span class="label">Feedback for the employee</span><div class="input" style="min-height:90px;color:var(--color-muted)">Please add the final pricing table and confirm the renewal date.</div></div>
+          <div class="cluster"><span class="btn btn-accent btn-sm">Approve</span><span class="btn btn-ghost btn-sm">Request changes</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="feature-row is-reversed reveal">
+      <div>
+        <h3>Team messages next to the work</h3>
+        <p>Talk with people in your workspace and keep the conversation close to the task it concerns. Messages are limited to people who share the workspace.</p>
+        <ul class="check-list"><li>Direct and team conversations</li><li>Notifications for new replies and reviews</li></ul>
+      </div>
+      <div class="panel panel-body" aria-hidden="true">
+        <div class="stack">
+          <div class="cluster"><span class="avatar avatar-sm">MK</span><span class="muted text-sm">Can you confirm the renewal date?</span></div>
+          <div class="cluster" style="justify-content:flex-end"><span class="muted text-sm">Yes, it is on the 20th. I have attached the contract.</span><span class="avatar avatar-sm">JN</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="feature-row reveal">
+      <div>
+        <h3>Reports from your own records</h3>
+        <p>Completion, overdue work, review queues and workload are calculated from your company's data. Each figure is limited to what the viewer is allowed to see.</p>
+        <ul class="check-list"><li>Completion and overdue views</li><li>Review queue and workload by person or team</li></ul>
+      </div>
+      <div class="panel panel-body" aria-hidden="true">
+        <div class="bar-chart" style="display:flex;align-items:flex-end;gap:14px;height:170px;padding-top:12px">
+          <span class="bar" style="flex:1;height:55%;background:#8FC1A9;border-radius:6px 6px 0 0"></span>
+          <span class="bar" style="flex:1;height:82%;background:#E88B6D;border-radius:6px 6px 0 0"></span>
+          <span class="bar" style="flex:1;height:40%;background:#F2B880;border-radius:6px 6px 0 0"></span>
+          <span class="bar" style="flex:1;height:68%;background:#9AA7D4;border-radius:6px 6px 0 0"></span>
+        </div>
+        <p class="hint" style="margin-top:var(--space-3)">Illustration of the layout. Figures in your workspace come from your own records.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight" id="security" aria-labelledby="security-title">
+ <div class="container">
+  <div class="split reveal">
+    <div>
+      <h2 id="security-title">Permissions and workspace structure</h2>
+      <p class="lead" style="margin-top:var(--space-4)">Each company has its own workspace. Access is decided by role and scope, and the server checks it on every request. Hiding a button is never the only control.</p>
+      <p style="margin-top:var(--space-4)"><a href="./public/security.html">Read how we protect workspaces</a></p>
+    </div>
+    <ul class="check-list">
+      <li>Separate workspace for each company</li>
+      <li>Role and scope checks enforced on the server</li>
+      <li>Invitation codes required to join an existing workspace</li>
+      <li>Sign-in with email confirmation and password recovery</li>
+      <li>Upload limits and rate limiting on sensitive actions</li>
+    </ul>
+  </div>
+ </div>
+</section>
+
+<section class="container section-tight" aria-labelledby="ai-title">
+  <div class="feature-row reveal">
+    <div>
+      <h2 id="ai-title">AI assistance with the information you can see</h2>
+      <p style="margin-top:var(--space-4)">Ask the assistant to summarise a task, draft a status update or prepare review notes. It works from the tasks and records your role allows, and requests are handled on the server.</p>
+    </div>
+    <div class="panel panel-body" aria-hidden="true">
+      <div class="stack">
+        <div class="cluster"><span class="badge badge-info badge-plain">You</span><span class="text-sm">Summarise what is still open for the operations team.</span></div>
+        <div class="card card-flat" style="padding:var(--space-4)"><span class="text-sm muted">Three tasks are open. Two are waiting for review, and one is overdue. Sources: tasks you are allowed to view.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container section" aria-labelledby="cta-title">
+  <div class="cta-band reveal">
+    <div>
+      <h2 id="cta-title">Set up your company workspace</h2>
+      <p>Create the workspace as the company owner, or join with an invitation code from your administrator.</p>
+    </div>
+    <div class="cluster">
+      <a class="btn btn-accent btn-lg" href="./public/signup.html">Create a company</a>
+      <a class="btn btn-ghost btn-lg" href="./public/signup.html?as=employee">Join with a code</a>
+    </div>
+  </div>
+</section>
+
+<section class="container section" aria-labelledby="compare-title">
+  <h2 id="compare-title">From WhatsApp and spreadsheets to clear ownership</h2>
+  <p style="margin-top:var(--space-4)">Built for agencies and companies of roughly 10–50 people who still run follow-up through chats and sheets.</p>
+  <div class="panel panel-body" style="margin-top:var(--space-6);overflow-x:auto">
+    <table>
+      <caption class="text-sm muted">WhatsApp + spreadsheets compared with E2M</caption>
+      <thead><tr><th scope="col">Question</th><th scope="col">WhatsApp + sheets</th><th scope="col">E2M</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Who owns this task?</th><td>Buried in a chat thread</td><td>One named owner on the task</td></tr>
+        <tr><th scope="row">What proof exists?</th><td>Scattered files and screenshots</td><td>Evidence attached: file, link or note</td></tr>
+        <tr><th scope="row">What needs my decision?</th><td>You chase people for updates</td><td>A review queue: approve or request changes</td></tr>
+        <tr><th scope="row">What is late?</th><td>You find out when it hurts</td><td>Overdue and workload reports</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:var(--space-4)">Tasks also include checklists and time tracking, so the steps and the hours live with the work itself.</p>
+</section>
+
+<section class="container section-tight" aria-labelledby="start-title">
+  <h2 id="start-title">Start in one day</h2>
+  <ol style="margin-top:var(--space-4)">
+    <li><strong>Create your workspace</strong> as the company owner.</li>
+    <li><strong>Invite your team</strong> with the company invitation code.</li>
+    <li><strong>Assign the first task</strong> with an owner and the evidence you expect back.</li>
+  </ol>
+  <p style="margin-top:var(--space-4)">Early access: pricing is confirmed with you before any payment — create a workspace to register your company, and no charge is made from this page.</p>
+</section>
+
+<section class="container section-tight" dir="rtl" lang="ar" aria-labelledby="ar-title">
+  <h2 id="ar-title">اعرف مين مسؤول عن كل مهمة، وإيه الدليل، وإيه اللي مستني قرارك</h2>
+  <p style="margin-top:var(--space-4)">E2M معمول للوكالات والشركات اللي بتدير المتابعة بواتساب وإكسل: مهمة بمالك واحد واضح، تحديثات بدليل (ملف أو رابط أو ملاحظة)، ومراجعة باعتماد أو طلب تعديل مكتوب — بدل مطاردة التحديثات في الشات.</p>
+  <p style="margin-top:var(--space-4)"><a class="btn btn-accent btn-lg" href="./public/signup.html">أنشئ مساحة شركتك</a></p>
+</section>
+
+<section class="container section" aria-labelledby="faq-title">
+  <h2 id="faq-title">Frequently asked questions</h2>
+  <div class="stack" style="margin-top:var(--space-6)">
+    <details><summary>How much does E2M cost?</summary><p>During early access, pricing is confirmed with your company before any payment. Creating a workspace on this page does not charge you.</p></details>
+    <details><summary>Who can see what?</summary><p>Each company is a separate workspace. Employees see their own work, and managers see only the scope they are given. Permissions are checked on the server.</p></details>
+    <details><summary>How does my team join?</summary><p>The owner creates the workspace and shares the company invitation code. Employees join with that code; there is no open sign-up into your company.</p></details>
+    <details><summary>What counts as proof of work?</summary><p>Each update can carry evidence — a file, a link or a written note — and a manager approves it or requests changes in writing, so decisions stay on record.</p></details>
+    <details><summary>Is Arabic supported?</summary><p>Parts of the product already support Arabic, and Arabic support is expanding. The summary above explains the core idea in Arabic.</p></details>
+    <details><summary>How is our data protected?</summary><p>Workspaces are isolated per company, sessions use HttpOnly cookies, and role permissions are enforced server-side. See the <a href="./public/security.html">security page</a> for what is in place today.</p></details>
+  </div>
+</section>
+
 </main>
-<footer>
-<div class="wrap footer-in">
-<a class="brand" href="public/index.html" aria-label="E2M home"><img src="data:image/png;base64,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" alt="E2M — Employee to Manager"></a>
-<nav aria-label="Footer"><a href="public/security.html">Security</a><a href="public/privacy.html">Privacy</a><a href="public/terms.html">Terms</a><a href="public/login.html">Sign in</a></nav>
-<span>© 2026 Employee 2 Manager</span>
-</div>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="./"><img class="brand-logo" alt="E2M — Employee to Manager" width="368" height="105" /><span class="brand-text">Employee 2 Manager</span></a>
+        <p class="muted" style="margin-top:var(--space-4)">Evidence-based task accountability and secure team work for companies.</p>
+      </div>
+      <nav aria-labelledby="f-product"><h2 id="f-product">Product</h2><ul>
+        <li><a href="./#workflow">How it works</a></li>
+        <li><a href="./#product">Features</a></li>
+        <li><a href="./public/signup.html">Create a company</a></li>
+        <li><a href="./public/signup.html?as=employee">Join with a code</a></li>
+      </ul></nav>
+      <nav aria-labelledby="f-trust"><h2 id="f-trust">Trust</h2><ul>
+        <li><a href="./public/security.html">Security</a></li>
+        <li><a href="./public/privacy.html">Privacy</a></li>
+        <li><a href="./public/dpa.html">Data processing</a></li>
+        <li><a href="./public/contact.html">Contact</a></li>
+      </ul></nav>
+      <nav aria-labelledby="f-legal"><h2 id="f-legal">Legal</h2><ul>
+        <li><a href="./public/terms.html">Terms</a></li>
+        <li><a href="./public/cookies.html">Cookies</a></li>
+        <li><a href="./public/acceptable-use.html">Acceptable use</a></li>
+        <li><a href="./public/ip.html">Intellectual property</a></li>
+        <li><a href="./public/refunds.html">Refunds</a></li>
+        <li><a href="./public/termination.html">Termination</a></li>
+        <li><a href="./public/copyright.html">Copyright</a></li>
+      </ul></nav>
+    </div>
+    <div class="footer-base">
+      <span>&copy; 2026 E2M (Employee to Manager). All rights reserved.</span>
+      <span>Legal entity details are confirmed before public launch.</span>
+    </div>
+  </div>
 </footer>
-<script src="public/js/landing-2027.js?v=20261228-hero1" defer></script>
 </body>
 </html>

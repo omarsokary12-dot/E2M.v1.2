@@ -24,7 +24,7 @@ test('Gemini accepts models/ prefixed IDs and parses a valid text response', asy
     assert.equal(answer, 'You have 2 open tasks.');
     assert.match(calledUrl, /\/v1beta\/interactions$/);
     assert.equal(calledBody.system_instruction, 'system rules');
-    assert.equal(calledBody.generation_config.max_output_tokens, 1100);
+    assert.equal(calledBody.generation_config.max_output_tokens, 240);
     assert.equal(calledBody.store, false);
     assert.equal(calledBody.input[0].type, 'user_input');
     assert.match(calledBody.input[0].content[0].text, /untrusted reference data/);

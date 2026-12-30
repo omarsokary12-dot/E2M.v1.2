@@ -6,7 +6,7 @@
   const E2M = window.E2M;
   if (!E2M) throw new Error('auth.js requires core.js');
 
-  const LOGIN_PATH = E2M.pageUrl ? E2M.pageUrl('/login.html') : '/login.html';
+  const LOGIN_PATH = '/login.html';
   let meCache = null;
   let mePromise = null;
   let catalogCache = null;
@@ -14,14 +14,13 @@
 
   function nextParam() {
     const here = window.location.pathname + window.location.search;
-    return /\/login\.html$/.test(window.location.pathname) ? '' : 'next=' + encodeURIComponent(here);
+    return here.indexOf('/login.html') === 0 ? '' : 'next=' + encodeURIComponent(here);
   }
   function clearCache() { meCache = null; mePromise = null; }
 
   E2M.auth = {
     /** Loads { user, profile, membership, permissions } once. Rejects on 401 without redirecting. */
     loadMe: function (force) {
-      if (E2M.demoMode) { meCache = E2M.demo.me(); return Promise.resolve(meCache); }
       if (!force && meCache) return Promise.resolve(meCache);
       if (!force && mePromise) return mePromise;
       mePromise = E2M.api.get('/auth/me', null, { silentAuth: true }).then(function (res) {
@@ -84,7 +83,6 @@
     },
 
     signOut: async function (options) {
-      if (E2M.demoMode) { clearCache(); window.location.replace(E2M.pageUrl('/dashboard.html')); return; }
       try { await E2M.api.post('/auth/logout', {}, { silentAuth: true }); } catch (e) { /* clear locally regardless */ }
       clearCache();
       E2M.events.emit('auth:changed', { event: 'SIGNED_OUT' });
@@ -95,17 +93,13 @@
     /** Called after a protected request is refused. Sends the user to sign-in with a notice. */
     handleExpired: function () {
       clearCache();
-      if (/\/login\.html$/.test(window.location.pathname)) return;
+      if (window.location.pathname === LOGIN_PATH) return;
       const q = nextParam();
       window.location.replace(LOGIN_PATH + '?expired=1' + (q ? '&' + q : ''));
     },
 
     /** Canonical permission catalog from Part 1 (GET /permissions/catalog). Cached per page. */
     loadPermissionCatalog: function () {
-      if (E2M.demoMode) {
-        catalogCache = { version: 'demo', permissions: E2M.demo.permissionKeys.map(function (k) { return { key: k }; }), keys: E2M.demo.permissionKeys.slice() };
-        return Promise.resolve(catalogCache);
-      }
       if (catalogCache) return Promise.resolve(catalogCache);
       if (!catalogPromise) {
         catalogPromise = E2M.api.get('/permissions/catalog').then(function (res) {

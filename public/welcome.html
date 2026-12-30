@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-theme="auto">
+<html lang="en" dir="ltr" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="./styles/auth-clickup-flow.css?v=20261221-onboarding-2" />
   <link rel="stylesheet" href="./styles/first-run-onboarding.css?v=20261222-stepper-2" />
   <link rel="stylesheet" href="./styles/onboarding-dark-flow.css?v=20261222-stepper-2" />
-  <link rel="stylesheet" href="./styles/lumina-theme.css?v=20261226-1" />
+  <link rel="stylesheet" href="./styles/lumina-theme.css?v=20261230-1" />
   <script src="./shared/core.js" defer></script>
   <script src="./shared/design-elements.js" defer></script>
   <script src="./shared/i18n.js" defer></script>
@@ -34,22 +34,21 @@
   <script src="./shared/auth.js" defer></script>
   <script src="./shared/pages/form-common.js" defer></script>
   <script src="./shared/pages/welcome.js" defer></script>
-  <link rel="stylesheet" href="./styles/theme-2026.css?v=20261228-dark1" />
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
-<div class="auth-page auth-clickup-inspired auth-signup-page auth-welcome-page">
-  <aside class="auth-aside auth-signup-aside" aria-label="About E2M">
+<div class="auth-page auth-modern-flow auth-signup-page auth-welcome-page">
+  <aside class="auth-aside auth-signup-aside auth-visual--welcome" aria-label="About E2M">
     <a class="brand" href="./"><img class="brand-mark" src="./assets/e2m-logo.png" alt="" width="40" height="40" /><span class="brand-text">Employee 2 Manager</span></a>
-    <div class="auth-aside-copy"><span class="auth-side-kicker">A WORKSPACE THAT FITS</span><h1>Let’s make E2M work for you.</h1><p>Answer a few quick questions so we can point you to the most relevant parts of your workspace.</p></div>
+    <div class="auth-aside-copy"><h1>Let’s make E2M work for you.</h1><p>Answer a few quick questions so we can point you to the most relevant parts of your workspace.</p></div>
     <ul class="auth-points"><li>Choose the way you work.</li><li>Focus on what matters to your team.</li><li>Your answers never change your access permissions.</li></ul>
     <div class="auth-aside-glass-note"><span class="auth-aside-glass-icon">✓</span><span><strong>Your workspace stays yours</strong><small>Only you can update these preferences.</small></span></div>
   </aside>
   <main id="content" class="auth-main" tabindex="-1">
     <div class="auth-card auth-flow-card auth-welcome-card">
-      <section data-state="loading"><div class="auth-flow-kicker"><span class="auth-flow-dot"></span> PERSONALIZE E2M</div><h2>Getting things ready</h2><p class="muted">Checking your account setup…</p></section>
+      <section data-state="loading"><h2>Getting things ready</h2><p class="muted">Checking your account setup…</p></section>
       <section data-state="form" hidden>
-        <div class="auth-flow-kicker"><span class="auth-flow-dot"></span> YOUR E2M EXPERIENCE</div>
+        
         <div class="auth-flow-progress" aria-label="Personalization steps">
           <span class="auth-flow-progress-step is-active" data-welcome-progress="1"></span><span class="auth-flow-progress-step" data-welcome-progress="2"></span><span class="auth-flow-progress-step" data-welcome-progress="3"></span><span class="auth-flow-progress-step" data-welcome-progress="4"></span><span class="auth-flow-progress-step" data-welcome-progress="5"></span>
         </div>
@@ -104,7 +103,7 @@
             <div class="field auth-select-question"><label for="welcome-referral">Where did you hear about E2M?</label><select name="referralSource" id="welcome-referral"><option value="" selected disabled>Select an option</option><option value="search">Search engine</option><option value="social_media">Social media</option><option value="colleague">Friend or colleague</option><option value="video">Video or content</option><option value="event">Event or community</option><option value="other">Other</option><option value="prefer_not_to_say">Prefer not to say</option></select><div class="field-error"></div></div>
             <p class="auth-step-hint">You can continue into E2M after saving. These choices do not create or grant access to any sections.</p>
           </section>
-          <div class="auth-flow-actions"><button class="btn btn-quiet auth-flow-back" type="button" id="welcome-back" hidden>Back</button><button class="btn btn-accent auth-flow-next" type="button" id="welcome-next">Continue <span aria-hidden="true">→</span></button><button class="btn btn-accent auth-flow-create" type="submit" id="welcome-submit" hidden>Save and continue <span aria-hidden="true">→</span></button></div>
+          <div class="auth-flow-actions"><button class="btn btn-quiet auth-flow-back" type="button" id="welcome-back" hidden>Back</button><button class="btn btn-accent auth-flow-next" type="button" id="welcome-next">Continue</button><button class="btn btn-accent auth-flow-create" type="submit" id="welcome-submit" hidden>Save and continue</button></div>
         </form>
         <p class="auth-flow-privacy"><span aria-hidden="true">✦</span> Your answers are private to your account and never change workspace permissions.</p>
       </section>

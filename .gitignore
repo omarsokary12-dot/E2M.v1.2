@@ -1,6 +1,18 @@
+# Dependencies
 node_modules/
+
+# Environment files: never commit real credentials.
+# .env.example is the only env file that may be committed.
 .env
+.env.*
+!.env.example
+
+# Logs
 *.log
+logs/
+npm-debug.log*
+
+# OS / editor noise
 .DS_Store
 Thumbs.db
 tmp/

@@ -38,16 +38,16 @@
      or null. Part 2 ships no hard-coded keys: a null permission means the item is shown to every
      member, and the server decides what data each page receives. Set the key once Part 1 publishes it. */
   const NAV = [
-    { key: 'dashboard', label: t('Dashboard'), href: E2M.pageUrl('/dashboard.html'), icon: 'home', permission: 'dashboard' },
-    { key: 'tasks', label: t('Tasks'), href: E2M.pageUrl('/tasks.html'), icon: 'tasks', permission: 'task_management' },
-    { key: 'team', label: t('Team'), href: E2M.pageUrl('/team.html'), icon: 'team', permission: 'team_management' },
-    { key: 'messages', label: t('Messages'), href: E2M.pageUrl('/messages.html'), icon: 'messages', permission: 'messages' },
-    { key: 'reports', label: t('Reports'), href: E2M.pageUrl('/reports.html'), icon: 'reports', permission: 'reports' },
-    { key: 'analytics', label: t('Analytics'), href: E2M.pageUrl('/analytics.html'), icon: 'analytics', permission: 'analytics' },
-    { key: 'organization', label: t('Organization'), href: E2M.pageUrl('/organization.html'), icon: 'organization', permission: 'organization' },
-    { key: 'notifications', label: t('Notifications'), href: E2M.pageUrl('/notifications.html'), icon: 'notifications', permission: 'notifications' },
-    { key: 'settings', label: t('Settings'), href: E2M.pageUrl('/settings.html'), icon: 'settings', permission: 'settings' },
-    { key: 'profile', label: t('Profile'), href: E2M.pageUrl('/profile.html'), icon: 'profile', permission: 'employee_profiles' },
+    { key: 'dashboard', label: t('Dashboard'), href: './dashboard.html', icon: 'home', permission: 'dashboard' },
+    { key: 'tasks', label: t('Tasks'), href: './tasks.html', icon: 'tasks', permission: 'task_management' },
+    { key: 'team', label: t('Team'), href: './team.html', icon: 'team', permission: 'team_management' },
+    { key: 'messages', label: t('Messages'), href: './messages.html', icon: 'messages', permission: 'messages' },
+    { key: 'reports', label: t('Reports'), href: './reports.html', icon: 'reports', permission: 'reports' },
+    { key: 'analytics', label: t('Analytics'), href: './analytics.html', icon: 'analytics', permission: 'analytics' },
+    { key: 'organization', label: t('Organization'), href: './organization.html', icon: 'organization', permission: 'organization' },
+    { key: 'notifications', label: t('Notifications'), href: './notifications.html', icon: 'notifications', permission: 'notifications' },
+    { key: 'settings', label: t('Settings'), href: './settings.html', icon: 'settings', permission: 'settings' },
+    { key: 'profile', label: t('Profile'), href: './profile.html', icon: 'profile', permission: 'employee_profiles' },
   ];
 
 
@@ -69,8 +69,8 @@
   }
 
   function brandNode() {
-    return h('a', { class: 'brand', href: E2M.pageUrl('/dashboard.html') }, [
-      h('img', { class: 'brand-mark', src: E2M.pageUrl('/assets/e2m-logo.png'), alt: '', width: '40', height: '40' }),
+    return h('a', { class: 'brand', href: './dashboard.html' }, [
+      h('img', { class: 'brand-mark', src: './assets/e2m-logo.png', alt: '', width: '40', height: '40' }),
       h('span', { class: 'brand-text', text: 'Employee 2 Manager' }),
     ]);
   }
@@ -154,13 +154,13 @@
     const initial = await Promise.all([E2M.config.load(), E2M.auth.requireSession()]);
     const me = initial[1];
     if (!me || !me.membership) {
-      window.location.replace(E2M.pageUrl('/onboarding.html'));
+      window.location.replace('./onboarding.html');
       return new Promise(function () {});
     }
     // Existing accounts complete the one-time first-run questions before entering the app.
     if (!me.profile || !me.profile.onboarding_completed_at) {
       const next = window.location.pathname + window.location.search;
-      window.location.replace(E2M.pageUrl('/welcome.html') + '?next=' + encodeURIComponent(next));
+      window.location.replace('./welcome.html?next=' + encodeURIComponent(next));
       return new Promise(function () {});
     }
 
@@ -204,8 +204,8 @@
     /* Profile menu */
     const menuId = E2M.utils.uid('profile-menu');
     const accountItems = [h('div', { class: 'menu-head' }, [h('strong', { text: user.fullName || 'Your account' }), h('span', { text: user.email || '' })])];
-    if (nav.some(function (item) { return item.key === 'profile'; })) accountItems.push(h('a', { class: 'menu-item', role: 'menuitem', href: E2M.pageUrl('/profile.html') }, [svg('profile'), h('span', { text: 'Profile' })]));
-    if (nav.some(function (item) { return item.key === 'settings'; })) accountItems.push(h('a', { class: 'menu-item', role: 'menuitem', href: E2M.pageUrl('/settings.html') }, [svg('settings'), h('span', { text: 'Settings' })]));
+    if (nav.some(function (item) { return item.key === 'profile'; })) accountItems.push(h('a', { class: 'menu-item', role: 'menuitem', href: './profile.html' }, [svg('profile'), h('span', { text: 'Profile' })]));
+    if (nav.some(function (item) { return item.key === 'settings'; })) accountItems.push(h('a', { class: 'menu-item', role: 'menuitem', href: './settings.html' }, [svg('settings'), h('span', { text: 'Settings' })]));
     accountItems.push(h('div', { class: 'menu-sep', role: 'separator' }));
     accountItems.push(h('button', { class: 'menu-item danger', role: 'menuitem', type: 'button', on: { click: function () { E2M.auth.signOut(); } } }, [svg('logout'), h('span', { text: 'Sign out' })]));
     const profileMenu = h('div', { class: 'menu', id: menuId, role: 'menu', 'aria-label': 'Account' }, accountItems);
@@ -221,44 +221,273 @@
     /* Page toolbar below the main navigation rail. */
     toggleEl = h('button', { class: 'icon-btn nav-toggle', type: 'button', 'aria-label': 'Open navigation', 'aria-controls': 'e2m-sidebar', 'aria-expanded': 'false', on: { click: function () { navOpen ? closeNav() : openNav(); } } }, [svg('menu')]);
     sidebarEl.insertBefore(toggleEl, sidebarEl.querySelector('nav'));
+    /* ---- Workspace search: pages/features + tasks/people the role may see.
+     * Relative hrefs throughout, so results work at the server root and under
+     * the GitHub Pages subpath /E2M.v1.2/public/. Demo hosting (no server)
+     * searches clearly-labelled demo records instead of calling the API. ---- */
+    const searchDemo = /(^|\.)github\.io$/i.test(window.location.hostname)
+      || window.E2M_DEMO === true || /[?&]demo(=1)?(&|$)/.test(window.location.search);
+    const navKeys = new Set(nav.map(function (n) { return n.key; }));
+    const FEATURE_INDEX = [
+      { title: 'New task', sub: 'Create and assign work', href: './tasks.html', icon: 'tasks', requires: 'tasks', keywords: 'create add assign task' },
+      { title: 'Review queue', sub: 'Approve or request changes', href: './review.html', icon: 'reports', requires: 'tasks', keywords: 'approve review evidence submitted' },
+      { title: 'Task evidence', sub: 'Proof attached to tasks', href: './tasks.html', icon: 'tasks', requires: 'tasks', keywords: 'evidence proof attachment upload' },
+      { title: 'Invite a member', sub: 'Workspace invitation', href: './organization.html', icon: 'organization', requires: 'organization', keywords: 'invite employee member join' },
+      { title: 'Export report (CSV)', sub: 'Download task report', href: './reports.html', icon: 'reports', requires: 'reports', keywords: 'export csv download report' },
+      { title: 'Terms of Service', sub: 'Legal', href: './terms.html', icon: 'reports', requires: null, keywords: 'legal terms' },
+      { title: 'Privacy Policy', sub: 'Legal', href: './privacy.html', icon: 'reports', requires: null, keywords: 'legal privacy data' },
+      { title: 'Cookie Policy', sub: 'Legal', href: './cookies.html', icon: 'reports', requires: null, keywords: 'legal cookies' },
+      { title: 'Security', sub: 'Legal', href: './security.html', icon: 'reports', requires: null, keywords: 'legal security' },
+      { title: 'Data Processing Addendum', sub: 'Legal', href: './dpa.html', icon: 'reports', requires: null, keywords: 'legal dpa data processing' },
+      { title: 'Acceptable Use', sub: 'Legal', href: './acceptable-use.html', icon: 'reports', requires: null, keywords: 'legal acceptable use' },
+      { title: 'Copyright', sub: 'Legal', href: './copyright.html', icon: 'reports', requires: null, keywords: 'legal copyright' },
+    ];
+    const pageIndex = nav.map(function (n) {
+      return { group: 'Pages', title: n.label, sub: 'Page', href: n.href, icon: n.icon, keywords: n.key };
+    }).concat(FEATURE_INDEX
+      .filter(function (f) { return !f.requires || navKeys.has(f.requires); })
+      .map(function (f) {
+        return { group: f.sub === 'Legal' ? 'Legal' : 'Features', title: f.title, sub: f.sub, href: f.href, icon: f.icon, keywords: f.keywords };
+      }));
+
+    let searchDataPromise = null;
+    function demoSearchData() {
+      const provided = window.E2M_DEMO_DATA || {};
+      const tasks = Array.isArray(provided.tasks) ? provided.tasks : [
+        { id: 'demo-1', title: 'Prepare weekly client report', status: 'in_progress', due_date: '' },
+        { id: 'demo-2', title: 'Review new landing page copy', status: 'submitted_for_review', due_date: '' },
+        { id: 'demo-3', title: 'Onboard new team member', status: 'assigned', due_date: '' },
+      ];
+      const people = Array.isArray(provided.people) ? provided.people : [
+        { full_name: 'Demo Manager' }, { full_name: 'Demo Employee' },
+      ];
+      return { tasks: tasks, people: people, demo: true };
+    }
+    function loadSearchData() {
+      if (searchDataPromise) return searchDataPromise;
+      if (searchDemo || !E2M.api || !E2M.api.get) {
+        searchDataPromise = Promise.resolve(demoSearchData());
+        return searchDataPromise;
+      }
+      const pick = function (data, key) {
+        if (Array.isArray(data)) return data;
+        if (data && Array.isArray(data[key])) return data[key];
+        return [];
+      };
+      searchDataPromise = Promise.allSettled([
+        E2M.api.get('/tasks', { limit: 100 }),
+        navKeys.has('team') || navKeys.has('messages') ? E2M.api.get('/workspace/people') : Promise.resolve(null),
+      ]).then(function (results) {
+        const tasks = results[0].status === 'fulfilled' ? pick(results[0].value && results[0].value.data, 'tasks') : [];
+        const people = results[1].status === 'fulfilled' && results[1].value ? pick(results[1].value.data, 'people') : [];
+        if (!tasks.length && !people.length && results[0].status === 'rejected') {
+          searchDataPromise = null; /* retry next open; pages still searchable now */
+        }
+        return { tasks: tasks, people: people, demo: false };
+      });
+      return searchDataPromise;
+    }
+    function searchEntries(data) {
+      const entries = pageIndex.slice();
+      (data.tasks || []).forEach(function (task) {
+        if (!task || !task.title) return;
+        const bits = [data.demo ? 'Demo task' : 'Task'];
+        if (task.status) bits.push(String(task.status).replace(/_/g, ' '));
+        if (task.due_date) bits.push('due ' + task.due_date);
+        entries.push({
+          group: data.demo ? 'Demo tasks' : 'Tasks', title: String(task.title), sub: bits.join(' · '),
+          href: './task.html?id=' + encodeURIComponent(task.id || ''), icon: 'tasks',
+          keywords: String(task.status || ''),
+        });
+      });
+      if (navKeys.has('team') || searchDemo) {
+        (data.people || []).forEach(function (person) {
+          const name = person && (person.full_name || person.fullName || person.name);
+          if (!name) return;
+          entries.push({
+            group: data.demo ? 'Demo people' : 'People', title: String(name),
+            sub: data.demo ? 'Demo person' : 'Team member', href: './team.html', icon: 'team', keywords: 'employee member person',
+          });
+        });
+      }
+      return entries;
+    }
+    const normalizeSearch = function (value) {
+      return String(value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+    };
+    function filterEntries(entries, query) {
+      const q = normalizeSearch(query);
+      if (!q) return entries.slice(0, 14);
+      const tokens = q.split(/\s+/);
+      return entries.map(function (entry) {
+        const hay = normalizeSearch(entry.title + ' ' + entry.sub + ' ' + (entry.keywords || ''));
+        if (!tokens.every(function (token) { return hay.includes(token); })) return null;
+        const title = normalizeSearch(entry.title);
+        const score = (title.startsWith(q) ? 0 : title.includes(q) ? 1 : 2);
+        return { entry: entry, score: score };
+      }).filter(Boolean)
+        .sort(function (a, b) { return a.score - b.score; })
+        .slice(0, 14)
+        .map(function (r) { return r.entry; });
+    }
+
+    let searchOverlay = null;
+    let searchInput = null;
+    let searchResults = null;
+    let searchActive = 0;
+    let searchCurrent = [];
+    let searchReturnFocus = null;
+    function renderSearchResults(entries, query) {
+      searchCurrent = entries;
+      searchActive = entries.length ? 0 : -1;
+      searchResults.textContent = '';
+      if (!entries.length) {
+        searchResults.appendChild(h('div', { class: 'e2m-search-empty', text: 'No results for “' + query + '”. Try a page, task or person name.' }));
+        searchInput.removeAttribute('aria-activedescendant');
+        return;
+      }
+      let lastGroup = null;
+      entries.forEach(function (entry, i) {
+        if (entry.group !== lastGroup) {
+          lastGroup = entry.group;
+          searchResults.appendChild(h('div', { class: 'e2m-search-group', text: entry.group }));
+        }
+        const item = h('button', {
+          class: 'e2m-search-item' + (i === searchActive ? ' is-active' : ''),
+          type: 'button', role: 'option', id: 'e2m-search-option-' + i,
+          'aria-selected': String(i === searchActive),
+        }, [
+          svg(entry.icon),
+          h('span', { class: 'e2m-search-item__text' }, [
+            h('span', { class: 'e2m-search-item__title', text: entry.title }),
+            h('span', { class: 'e2m-search-item__sub', text: entry.sub }),
+          ]),
+        ]);
+        item.addEventListener('click', function () { goToSearchEntry(entry); });
+        item.addEventListener('pointermove', function () { setSearchActive(i); });
+        searchResults.appendChild(item);
+      });
+      searchInput.setAttribute('aria-activedescendant', 'e2m-search-option-0');
+    }
+    function setSearchActive(index) {
+      if (!searchCurrent.length) return;
+      searchActive = (index + searchCurrent.length) % searchCurrent.length;
+      searchResults.querySelectorAll('.e2m-search-item').forEach(function (el, i) {
+        el.classList.toggle('is-active', i === searchActive);
+        el.setAttribute('aria-selected', String(i === searchActive));
+        if (i === searchActive) el.scrollIntoView({ block: 'nearest' });
+      });
+      searchInput.setAttribute('aria-activedescendant', 'e2m-search-option-' + searchActive);
+    }
+    function goToSearchEntry(entry) {
+      closeSearch(false);
+      window.location.href = entry.href;
+    }
+    function closeSearch(returnFocus) {
+      if (!searchOverlay || searchOverlay.hidden) return;
+      searchOverlay.hidden = true;
+      if (returnFocus !== false && searchReturnFocus) searchReturnFocus.focus({ preventScroll: true });
+    }
+    function buildSearchOverlay() {
+      searchInput = h('input', {
+        class: 'e2m-search-input', type: 'search', autocomplete: 'off', spellcheck: 'false',
+        placeholder: 'Search pages, tasks and people…', 'aria-label': 'Search workspace',
+        role: 'combobox', 'aria-expanded': 'true', 'aria-controls': 'e2m-search-results',
+        'aria-autocomplete': 'list',
+      });
+      searchResults = h('div', { class: 'e2m-search-results', id: 'e2m-search-results', role: 'listbox', 'aria-label': 'Search results' });
+      const escButton = h('button', { class: 'e2m-search-esc', type: 'button', 'aria-label': 'Close search', text: 'esc', on: { click: function () { closeSearch(); } } });
+      const box = h('div', { class: 'e2m-search-box', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Search workspace' }, [
+        h('div', { class: 'e2m-search-head' }, [svg('search'), searchInput, escButton]),
+        searchResults,
+        h('div', { class: 'e2m-search-foot' }, [
+          h('span', {}, [h('kbd', { text: '↑' }), ' ', h('kbd', { text: '↓' }), ' navigate']),
+          h('span', {}, [h('kbd', { text: 'Enter' }), ' open']),
+          h('span', {}, [h('kbd', { text: 'Esc' }), ' close']),
+          searchDemo ? h('span', { text: 'Demo data' }) : null,
+        ]),
+      ]);
+      searchOverlay = h('div', { class: 'e2m-search-overlay' }, [box]);
+      searchOverlay.hidden = true;
+      searchOverlay.addEventListener('pointerdown', function (event) {
+        if (event.target === searchOverlay) closeSearch();
+      });
+      searchInput.addEventListener('input', function () {
+        loadSearchData().then(function (data) {
+          renderSearchResults(filterEntries(searchEntries(data), searchInput.value), searchInput.value);
+        });
+      });
+      searchInput.addEventListener('keydown', function (event) {
+        if (event.key === 'ArrowDown') { event.preventDefault(); setSearchActive(searchActive + 1); }
+        else if (event.key === 'ArrowUp') { event.preventDefault(); setSearchActive(searchActive - 1); }
+        else if (event.key === 'Enter') {
+          event.preventDefault();
+          if (searchCurrent[searchActive]) goToSearchEntry(searchCurrent[searchActive]);
+        } else if (event.key === 'Escape') { event.preventDefault(); closeSearch(); }
+      });
+      document.body.appendChild(searchOverlay);
+    }
     const openSearch = function () {
       if (typeof o.onSearch === 'function') return o.onSearch();
       E2M.events.emit('search:open');
-      E2M.ui.openModal({
-        title: 'Search',
-        body: 'Workspace search is not connected for this page yet.',
-        actions: [{ label: 'Close', variant: 'btn-ghost' }],
+      if (!searchOverlay) buildSearchOverlay();
+      searchReturnFocus = document.activeElement;
+      searchOverlay.hidden = false;
+      searchInput.value = '';
+      renderSearchResults(filterEntries(pageIndex, ''), '');
+      loadSearchData().then(function (data) {
+        if (!searchOverlay.hidden) {
+          renderSearchResults(filterEntries(searchEntries(data), searchInput.value), searchInput.value);
+        }
       });
+      searchInput.focus({ preventScroll: true });
     };
-    const isEmployee = membership.role === 'employee';
-    const searchEntry = h('button', { class: 'search-entry', type: 'button', 'aria-label': 'Search workspace', hidden: isEmployee, on: { click: openSearch } }, [svg('search'), h('span', { text: 'Search' }), h('kbd', { 'aria-hidden': 'true', text: '/' })]);
-    const searchMobile = h('button', { class: 'icon-btn search-trigger-mobile', type: 'button', 'aria-label': 'Search workspace', hidden: isEmployee, on: { click: openSearch } }, [svg('search')]);
-    const notifLink = h('a', { class: 'icon-btn', href: E2M.pageUrl('/notifications.html'), 'aria-label': 'Notifications' }, [svg('notifications')]);
+    document.addEventListener('keydown', function (event) {
+      const target = event.target;
+      const typing = target && (target.isContentEditable
+        || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName || ''));
+      if (typing || (searchOverlay && !searchOverlay.hidden)) return;
+      if (event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey) {
+        event.preventDefault();
+        openSearch();
+      } else if ((event.metaKey || event.ctrlKey) && String(event.key).toLowerCase() === 'k') {
+        event.preventDefault();
+        openSearch();
+      }
+    });
+    const searchEntry = h('button', { class: 'search-entry', type: 'button', 'aria-label': 'Search workspace', on: { click: openSearch } }, [svg('search'), h('span', { text: 'Search' }), h('kbd', { 'aria-hidden': 'true', text: '/' })]);
+    const searchMobile = h('button', { class: 'icon-btn search-trigger-mobile', type: 'button', 'aria-label': 'Search workspace', on: { click: openSearch } }, [svg('search')]);
+    const notifLink = h('a', { class: 'icon-btn', href: './notifications.html', 'aria-label': 'Notifications' }, [svg('notifications')]);
     if (!nav.some(function (item) { return item.key === 'notifications'; })) notifLink.hidden = true;
 
     const crumbs = renderBreadcrumbs(o.breadcrumbs);
     const titleEl = h('div', { class: 'topbar-page-title', text: o.title || '' });
     const isCollapsed = false;
     let shell = null;
-    const themeToggle = h('button', { class: 'icon-btn', type: 'button', 'data-theme-toggle': '', 'aria-label': 'Change theme', title: 'Change theme' }, [svg('sun')]);
     const languageToggle = h('button', { class: 'language-toggle language-toggle--app', type: 'button', 'data-language-toggle': '', 'aria-label': 'Switch language to Arabic', text: 'AR' });
     const topbar = h('header', { class: 'app-topbar' }, [
       h('div', { class: 'topbar-title' }, [crumbs, titleEl]),
-      h('div', { class: 'topbar-actions' }, [searchEntry, searchMobile, themeToggle, languageToggle, notifLink, profileWrap]),
+      h('div', { class: 'topbar-actions' }, [searchEntry, searchMobile, languageToggle, notifLink, profileWrap]),
     ]);
 
     const main = h('main', { id: 'e2m-content', class: 'app-content', tabindex: '-1', 'data-page-root': '' });
-    const demoBanner = E2M.demoMode
-      ? h('div', { class: 'app-status-bar', role: 'status', 'data-visible': 'true',
-          text: 'Demo mode — sample local data, nothing is saved. Connect the Node server for real accounts and data.' })
-      : null;
-    const col = h('div', { class: 'app-main-col' }, [status, demoBanner, topbar, main]);
+    const col = h('div', { class: 'app-main-col' }, [status, topbar, main]);
     shell = h('div', { class: 'app-shell', 'data-collapsed': String(isCollapsed) }, [sidebarEl, col]);
     root.appendChild(skip);
     root.appendChild(shell);
     if (typeof E2M.hydrateAvatars === 'function') E2M.hydrateAvatars(root);
-    if (typeof E2M.mountAssistantWidget === 'function') E2M.mountAssistantWidget(root);
-    if (E2M.theme) E2M.theme.apply(E2M.theme.preference());
+    if (!document.getElementById('e2m-assistant-styles')) {
+      const overlayStyles = document.createElement('link');
+      overlayStyles.id = 'e2m-assistant-styles';
+      overlayStyles.rel = 'stylesheet';
+      overlayStyles.href = './styles/assistant.css';
+      document.head.appendChild(overlayStyles);
+    }
+    if (typeof E2M.mountAssistantWidget === 'function') E2M.mountAssistantWidget(root, { workspaceName: workspaceName });
+    /* Light mode only (Omar, 2026-12-30): no theme switching in the app shell. */
+    document.documentElement.setAttribute('data-theme', 'light');
+    document.documentElement.setAttribute('data-theme-mode', 'light');
+    if (E2M.theme) E2M.theme.apply('light');
     if (E2M.i18n && E2M.i18n.refresh) E2M.i18n.refresh();
 
     window.addEventListener('offline', function () { showOfflineStatus(false); E2M.ui.toast('Connection lost.', 'warn'); });

@@ -4,7 +4,7 @@ window.E2MPages['settings'] = async function () {
   if (!s) return;
   const el = s.page;
   const canRule = E2M.me.role === 'owner' || E2M.lvl(E2M.perms, 'settings') >= 3;
-  const legal = ['terms', 'privacy', 'cookies', 'security', 'acceptable-use', 'dpa'];
+  const legal = ['terms', 'privacy', 'cookies', 'security', 'acceptable-use', 'dpa', 'ip', 'refunds', 'termination', 'contact'];
   el.innerHTML = `
     <header class="page-head reveal"><div><h1>Settings</h1><p>Appearance, security and legal documents.</p></div></header>
     <div class="grid grid-2">
@@ -17,7 +17,7 @@ window.E2MPages['settings'] = async function () {
           <button class="btn" type="submit">Update password</button></form></section>
       <section class="card reveal" id="ws-rule">${E2M.skeleton(2, 40)}</section>
       <section class="card reveal"><h2>Session</h2><p class="muted small">Your session is kept in a secure cookie and expires automatically.</p><button class="btn btn-danger" id="so" type="button">Sign out of E2M</button></section>
-      <section class="card reveal"><h2>Legal</h2><ul class="list">${legal.map((d) => `<li><a href="${E2M.pageUrl('/' + d + '.html')}">${E2M.esc(d.replace(/-/g, ' '))}</a><span class="small muted">v2026-12</span></li>`).join('')}</ul></section>
+      <section class="card reveal"><h2>Legal</h2><ul class="list">${legal.map((d) => `<li><a href="/legal.html?doc=${d}">${E2M.esc(d.replace(/-/g, ' '))}</a><span class="small muted">v2026-12</span></li>`).join('')}</ul></section>
     </div>`;
   E2M.reveal(el);
   el.querySelector('#theme').value = E2M.theme.get();

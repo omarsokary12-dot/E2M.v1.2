@@ -25,7 +25,7 @@
       try {
         const response = await fetch('/api/admin/overview', { method: 'GET', credentials: 'same-origin', headers: { Accept: 'application/json' } });
         const body = await response.json().catch(function () { return {}; });
-        if (response.status === 401) { window.location.replace(E2M.pageUrl('/login.html') + '?next=' + encodeURIComponent(E2M.pageUrl('/admin.html'))); return; }
+        if (response.status === 401) { window.location.replace('/login.html?next=%2Fadmin.html'); return; }
         if (response.status === 404 || response.status === 403) { notice('This account is not enabled for the private platform admin panel.', 'error'); return; }
         if (!response.ok || !body.ok) throw new Error('The admin overview could not be loaded. Check the server and database connection.');
         Object.keys(body.database || {}).forEach(function (key) {
@@ -50,7 +50,7 @@
     refreshButton.addEventListener('click', load);
     signoutButton.addEventListener('click', function () {
       if (window.E2M && window.E2M.auth) window.E2M.auth.signOut();
-      else window.location.replace(E2M.pageUrl('/login.html'));
+      else window.location.replace('/login.html');
     });
     load();
   });

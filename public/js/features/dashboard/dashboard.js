@@ -138,30 +138,21 @@
     const widgetBody = {
       kpis(a) {
         if (!a.total) return '<p class="feat-muted">No tasks in this period.</p>';
-        const days = Array.isArray(a.trend) ? a.trend : [];
-        const max = Math.max(1, ...days.map((d) => d.completed));
-        const pts = days.map((d, i) => `${days.length > 1 ? (i / (days.length - 1)) * 100 : 50},${32 - (d.completed / max) * 28}`).join(' ');
-        const spark = days.length > 1 ? `<svg class="feat-spark" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}"/></svg>` : '';
-        const cell = (label, value, sub, cls) => `<div class="feat-kpi ${cls || ''}"><span class="feat-muted">${esc(label)}</span><strong>${esc(String(value))}</strong><span class="kpi-sub">${esc(sub)}</span></div>`;
+        const cell = (label, value, cls) => `<div class="feat-kpi ${cls || ''}"><span class="feat-muted">${esc(label)}</span><strong>${esc(String(value))}</strong></div>`;
         return `<div class="feat-kpis">
-          ${cell('Tasks', a.total, 'in this period')}
-          ${cell('Completed', a.completionRate + '%', 'completion rate', 'is-good')}
-          ${cell('Overdue', a.overdue, a.overdue ? 'needs attention now' : 'nothing late', a.overdue ? 'is-bad' : '')}
-          ${cell('Awaiting review', a.reviewQueue, a.reviewQueue ? 'waiting for a decision' : 'queue is clear', a.reviewQueue ? 'is-warn' : '')}
-        </div>${spark}`;
+          ${cell('Tasks', a.total)}
+          ${cell('Completed', a.completionRate + '%', 'is-good')}
+          ${cell('Overdue', a.overdue, a.overdue ? 'is-bad' : '')}
+          ${cell('Awaiting review', a.reviewQueue, a.reviewQueue ? 'is-warn' : '')}
+        </div>`;
       },
       status(a) {
         if (!a.total) return '<p class="feat-muted">No tasks yet.</p>';
-        const tones = ['--chart-1', '--chart-2', '--chart-4', '--chart-5', '--chart-3', '--chart-2', '--chart-6'];
-        let acc = 0; const segs = []; const legend = [];
-        Object.entries(STATUS).forEach(([k, label], i) => {
+        return `<ul class="feat-bars">${Object.entries(STATUS).map(([k, label], i) => {
           const n = (a.statusCounts && a.statusCounts[k]) || 0;
-          if (!n) return;
-          const from = (acc / a.total) * 360; acc += n; const to = (acc / a.total) * 360;
-          segs.push(`var(${tones[i % tones.length]}) ${from}deg ${to}deg`);
-          legend.push(`<li><em style="--c:var(${tones[i % tones.length]})"></em>${esc(label)} <strong>${n}</strong> <span class="feat-muted">${pct(n, a.total)}%</span></li>`);
-        });
-        return `<div class="feat-donut-wrap"><div class="feat-donut" style="background:conic-gradient(${segs.join(',')})" role="img" aria-label="Task status donut, ${a.total} tasks"><i>${a.total}</i></div><ul class="feat-legend">${legend.join('')}</ul></div>`;
+          const tones = ['--chart-1', '--chart-2', '--chart-4', '--chart-5', '--chart-3', '--chart-2', '--chart-6'];
+          return `<li><span>${esc(label)}</span><span class="feat-bar-track"><span class="feat-bar-fill" style="--w:${pct(n, a.total)}%;--bar-fill:var(${tones[i % tones.length]});animation-delay:${i * 50}ms"></span></span><strong>${n}</strong></li>`;
+        }).join('')}</ul>`;
       },
       trend(a) {
         const days = Array.isArray(a.trend) ? a.trend : [];
@@ -172,8 +163,7 @@
           const h = Math.max(0, (d.completed / max) * 100);
           return `<rect class="feat-col" x="${i * 10 + 1}" y="${100 - h}" width="8" height="${h}" rx="2" style="--bar-fill:var(--chart-${(i % 6) + 1});animation-delay:${Math.min(i * 12, 600)}ms"><title>${esc(fmtDate(d.day))}: ${d.completed}</title></rect>`;
         }).join('');
-        const tracker = `<div class="feat-tracker" aria-hidden="true">${days.map((d) => `<i style="--o:${d.completed ? 0.35 + 0.65 * (d.completed / max) : 0.12}" title="${esc(fmtDate(d.day))}: ${d.completed}"></i>`).join('')}</div>`;
-        return `<p class="feat-muted">${total} completed in this period</p>${tracker}
+        return `<p class="feat-muted">${total} completed in this period</p>
           <svg class="feat-trend" viewBox="0 0 ${days.length * 10} 100" preserveAspectRatio="none" role="img" aria-label="Completions per day, ${total} in total">${bars}</svg>
           <div class="feat-axis"><span>${esc(fmtDate(days[0].day))}</span><span>${esc(fmtDate(days[days.length - 1].day))}</span></div>`;
       },
@@ -195,7 +185,7 @@
       review(a) {
         const n = a.reviewQueue || 0;
         return `<p class="feat-bigline"><strong>${n}</strong> ${n === 1 ? 'assignment' : 'assignments'} submitted and waiting</p>
-          <a class="feat-btn feat-btn--small" href="${window.E2M && window.E2M.pageUrl ? window.E2M.pageUrl('/tasks.html') : '/tasks.html'}">Open tasks</a>`;
+          <a class="feat-btn feat-btn--small" href="/tasks.html">Open tasks</a>`;
       },
       deadlines() {
         const today = new Date().toISOString().slice(0, 10);
@@ -238,9 +228,7 @@
         grid.innerHTML = '<div class="feat-empty"><p>All widgets are hidden.</p><button type="button" class="feat-btn" data-act="customise">Choose widgets</button></div>';
         return;
       }
-      const a = st.analytics;
-      const insight = a && a.total ? `<div class="feat-insight" role="status"><span aria-hidden="true">◆</span><p style="margin:0"><b>Focus:</b> ${a.overdue ? `${a.overdue} overdue — clear ${a.overdue === 1 ? 'it' : 'them'} first.` : 'nothing overdue.'} ${a.reviewQueue ? `${a.reviewQueue} waiting for your review.` : 'Review queue is clear.'} Completion is at ${a.completionRate}% this period.</p></div>` : '';
-      grid.innerHTML = insight + visible.map((w, i) => {
+      grid.innerHTML = visible.map((w, i) => {
         const def = WIDGETS[w.id];
         let body;
         if (needsAnalytics.has(w.id)) body = st.analytics ? widgetBody[w.id](st.analytics) : errorHtml(st.errors.analytics);
@@ -276,7 +264,7 @@
       try {
         await api.put(`/workspace/dashboards/${LAYOUT_NAME}`, { layout: st.layout.map((w) => ({ id: w.id, visible: w.visible })) });
         layoutNotice.className = 'feat-notice feat-notice--ok';
-        layoutNotice.textContent = window.E2M && window.E2M.demoMode ? 'Layout kept for this demo session only.' : 'Layout saved to your account.';
+        layoutNotice.textContent = 'Layout saved to your account.';
       } catch (err) {
         layoutNotice.className = 'feat-notice feat-notice--error';
         layoutNotice.textContent = 'The layout was not saved: ' + (err.message || 'try again.');

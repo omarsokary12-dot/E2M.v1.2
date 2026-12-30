@@ -45,7 +45,7 @@
 
   function loadScript(src) {
     var url;
-    try { url = new URL((E2M.appRoot || '') + src, location.origin).href; }
+    try { url = new URL(src, location.origin).href; }
     catch (_) { return Promise.reject(new Error('Invalid page asset URL.')); }
     if (loadedScripts.has(url)) return Promise.resolve();
     if (scriptPromises.has(url)) return scriptPromises.get(url);
@@ -72,17 +72,7 @@
     return promise;
   }
 
-  Object.keys(ROUTES).forEach(function (k) { ROUTES[k].path = k; });
-  function routeFor(url) {
-    // Real server: '/dashboard.html'. GitHub Pages: '/<repo>/public/dashboard.html'.
-    // Match by suffix so the initial visit actually fires on static hosting
-    // (an exact-match miss left the boot skeleton spinning forever).
-    var keys = Object.keys(ROUTES);
-    for (var i = 0; i < keys.length; i += 1) {
-      if (url.pathname === keys[i] || url.pathname.slice(-keys[i].length) === keys[i]) return ROUTES[keys[i]];
-    }
-    return null;
-  }
+  function routeFor(url) { return ROUTES[url.pathname] || null; }
   function cacheKey(url, route) {
     if (route.page === 'task') {
       var taskId = new URLSearchParams(url.search).get('id') || 'missing';
@@ -156,9 +146,9 @@
               ['/notifications.html', 'notifications'], ['/profile.html', 'employee_profiles']
             ];
             var fallback = fallbackRoutes.find(function (entry) { return permissionRank(accessMe, entry[1]) >= 1; });
-            if (fallback) return visit(new URL((E2M.appRoot || '') + fallback[0], location.origin).href, { replace: true });
+            if (fallback) return visit(new URL(fallback[0], location.origin).href, { replace: true });
           }
-          if (opts.popstate) history.replaceState({ e2m: true }, '', (E2M.appRoot || '') + '/dashboard.html');
+          if (opts.popstate) history.replaceState({ e2m: true }, '', '/dashboard.html');
           var currentShell = getShell();
           var currentView = currentShell && currentShell.main;
           if (currentView) showError(currentView, new Error('Your workspace owner has not granted access to this section.'), function () { visit(url.href, { replace: true }); });
@@ -170,11 +160,10 @@
         throw accessError;
       }
     }
-    var targetPath = (E2M.appRoot || '') + route.path;
-    if (!opts.popstate && !opts.initial && (targetPath !== location.pathname || url.search !== location.search || url.hash !== location.hash)) {
-      history.pushState({ e2m: true, key: key }, '', targetPath + url.search + url.hash);
+    if (!opts.popstate && !opts.initial && (url.pathname !== location.pathname || url.search !== location.search || url.hash !== location.hash)) {
+      history.pushState({ e2m: true, key: key }, '', url.pathname + url.search + url.hash);
     } else if (opts.replace) {
-      history.replaceState({ e2m: true, key: key }, '', targetPath + url.search + url.hash);
+      history.replaceState({ e2m: true, key: key }, '', url.pathname + url.search + url.hash);
     }
     activeKey = key;
     var requestId = ++activeRequest;
@@ -217,13 +206,7 @@
       var errShell = getShell();
       var errView = errShell && errShell.pageViews && errShell.pageViews.get(key);
       if (errView) { errView.removeAttribute('aria-busy'); showError(errView, error, function () { visit(url.href, { replace: true }); }); }
-      else {
-        // No shell yet (e.g. session/config failed): replace the skeleton with a
-        // clear message instead of leaving it loading forever.
-        var appRootEl = document.getElementById('e2m-app');
-        if (appRootEl) showError(appRootEl, error, function () { location.reload(); });
-        else if (E2M.ui && E2M.ui.toast) E2M.ui.toast(error.message || 'Could not load page.', 'error');
-      }
+      else if (E2M.ui && E2M.ui.toast) E2M.ui.toast(error.message || 'Could not load page.', 'error');
       return false;
     }
   }
@@ -266,22 +249,5 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     if (routeFor(new URL(location.href))) visit(location.href, { initial: true, replace: true });
-    // Watchdog: if the boot skeleton is still up after 7s, say so plainly and
-    // offer a retry / demo instead of an endless loading screen.
-    setTimeout(function () {
-      if (!document.querySelector('.e2m-boot-skeleton')) return;
-      var appRootEl = document.getElementById('e2m-app');
-      if (!appRootEl) return;
-      var demoHref = (E2M.appRoot || '') + '/dashboard.html?demo=1';
-      appRootEl.innerHTML = '<main style="max-width:560px;margin:12vh auto;padding:32px;font-family:system-ui,sans-serif">' +
-        '<h1 style="font-size:28px;margin:0 0 12px">This is taking too long</h1>' +
-        '<p style="line-height:1.6;opacity:.8">The workspace server could not be reached, so your real data cannot load here. ' +
-        'You can retry, or open the instant demo with sample local data.</p>' +
-        '<p style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">' +
-        '<button type="button" id="e2m-retry-load" style="padding:12px 20px;border-radius:10px;border:0;background:#FF6B57;color:#fff;font-weight:700;cursor:pointer">Try again</button>' +
-        '<a href="' + demoHref + '" style="padding:12px 20px;border-radius:10px;border:1px solid currentColor;color:inherit;text-decoration:none;font-weight:700">Open demo dashboard</a></p></main>';
-      var retry = document.getElementById('e2m-retry-load');
-      if (retry) retry.addEventListener('click', function () { location.reload(); });
-    }, 7000);
   }, { once: true });
 })();

@@ -157,7 +157,7 @@
         </dl>
         <div class="feat-actions">
           ${isSelf ? '' : '<button type="button" class="feat-btn" data-act="message">Message</button>'}
-          <a class="feat-btn" href="${E2M.pageUrl('/tasks.html')}">Tasks</a>
+          <a class="feat-btn" href="/tasks.html">Tasks</a>
         </div>
         <div class="feat-notice" data-mnotice role="status" aria-live="polite"></div>
         ${ctx.can.edit && !isSelf ? memberEditor(p) : ''}
@@ -281,7 +281,7 @@
         const r = await api.post('/messages/conversations', { kind: 'direct', memberIds: [userId] });
         const id = r.data && r.data.id;
         if (!id) throw new Error('The conversation could not be opened.');
-        const target = E2M.pageUrl('/messages.html') + '?c=' + encodeURIComponent(id);
+        const target = '/messages.html?c=' + encodeURIComponent(id);
         if (window.E2MPageRouter) window.E2MPageRouter.navigate(target);
         else window.location.href = target;
       } catch (e) { notifyMember(e.message || 'Could not start a conversation.', 'error'); }
