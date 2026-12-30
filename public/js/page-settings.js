@@ -18,6 +18,16 @@ window.E2MPages['settings'] = async function () {
       <section class="card reveal" id="ws-rule">${E2M.skeleton(2, 40)}</section>
       <section class="card reveal"><h2>Session</h2><p class="muted small">Your session is kept in a secure cookie and expires automatically.</p><button class="btn btn-danger" id="so" type="button">Sign out of E2M</button></section>
       <section class="card reveal"><h2>Legal</h2><ul class="list">${legal.map((d) => `<li><a href="/legal.html?doc=${d}">${E2M.esc(d.replace(/-/g, ' '))}</a><span class="small muted">v2026-12</span></li>`).join('')}</ul></section>
+      <section class="card reveal" style="border:1px solid #e5484d"><h2 style="color:#e5484d">Delete account</h2>
+        <p class="muted small">Permanently delete your E2M account. This cannot be undone. Your request is recorded and your account and personal data are removed.</p>
+        <div class="alert" id="delerr" role="alert"></div><div class="alert alert-ok" id="delok" role="status"></div>
+        <button class="btn btn-danger" id="del-start" type="button">Delete my account</button>
+        <div id="del-confirm" hidden>
+          <p class="strong small">Are you sure? Type DELETE to confirm.</p>
+          <div class="field"><label for="del-type">Type DELETE</label><input id="del-type" type="text" autocomplete="off" placeholder="DELETE" /></div>
+          <button class="btn btn-danger" id="del-yes" type="button" disabled>Yes, delete my account permanently</button>
+          <button class="btn btn-soft" id="del-no" type="button">Cancel</button>
+        </div></section>
     </div>`;
   E2M.reveal(el);
   el.querySelector('#theme').value = E2M.theme.get();
@@ -31,6 +41,19 @@ window.E2MPages['settings'] = async function () {
     catch (err) { E2M.showError(el.querySelector('#pwerr'), err.message); }
   });
   el.querySelector('#so').addEventListener('click', E2M.signOut);
+  const delConfirm = el.querySelector('#del-confirm');
+  el.querySelector('#del-start').addEventListener('click', () => { delConfirm.hidden = false; el.querySelector('#del-type').focus(); });
+  el.querySelector('#del-no').addEventListener('click', () => { delConfirm.hidden = true; el.querySelector('#del-type').value = ''; el.querySelector('#del-yes').disabled = true; });
+  el.querySelector('#del-type').addEventListener('input', (e) => { el.querySelector('#del-yes').disabled = e.target.value.trim() !== 'DELETE'; });
+  el.querySelector('#del-yes').addEventListener('click', async () => {
+    E2M.hideAlert(el.querySelector('#delerr')); E2M.hideAlert(el.querySelector('#delok'));
+    try {
+      const r = await E2M.post('/v1/me/delete-request', {});
+      E2M.showOk(el.querySelector('#delok'), r && r.alreadyRequested ? 'Your account deletion request is already recorded.' : 'Your account deletion request has been recorded. You will be signed out now.');
+      delConfirm.hidden = true;
+      setTimeout(() => E2M.signOut(), 1800);
+    } catch (err) { E2M.showError(el.querySelector('#delerr'), err.message || 'Could not record the deletion request. On the demo site there is no server, so sign in on the real deployment to delete your account.'); }
+  });
   const wsCard = el.querySelector('#ws-rule');
   const ruleText = { all_assignees: 'Complete when every assignee has finished', any_assignee: 'Complete when any assignee has finished' };
   const drawRule = (rule) => {
